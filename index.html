@@ -44,11 +44,11 @@
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 3.8l8 6.7V20a1 1 0 0 1-1 1h-4.6v-6.2H9.6V21H5a1 1 0 0 1-1-1z"/></svg>
             <span class="nav-label">Главная</span>
           </a>
-          <a class="nav-link" href="#">
+          <a class="nav-link" href="bookmarks.html">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg>
             <span class="nav-label">Закладки</span>
           </a>
-          <a class="nav-link" href="#">
+          <a class="nav-link" href="author.html">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
             <span class="nav-label">Автор</span>
           </a>
@@ -66,6 +66,7 @@
       <div class="feed" id="feed">
         <!-- Pinned post -->
         <article class="post">
+          <a class="post-stretch" href="post.html" aria-label="Открыть пост"></a>
           <div class="pinned">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5l-.8 6.2 4.3 3.5v2.3H6v-2.3l4.3-3.5z"/><path d="M12 15.5V21"/></svg>
             <span>Закреплено</span>
@@ -126,13 +127,14 @@
 
         <!-- CSS post -->
         <article class="post">
-          <a class="avatar" href="/" aria-label="Ilya Agarishev">
+          <a class="post-stretch" href="post.html" aria-label="Открыть пост"></a>
+          <a class="avatar" href="author.html" aria-label="Ilya Agarishev">
             <img src="me.webp" alt="" width="46" height="46">
           </a>
           <div class="post-body">
             <header class="post-head">
               <div class="post-meta">
-                <a class="post-name" href="/">Ilya Agarishev</a>
+                <a class="post-name" href="author.html">Ilya Agarishev</a>
                 <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
                   <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
                   <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -196,13 +198,14 @@
 
         <!-- Poll post -->
         <article class="post">
-          <a class="avatar" href="/" aria-label="Ilya Agarishev">
+          <a class="post-stretch" href="post.html" aria-label="Открыть пост"></a>
+          <a class="avatar" href="author.html" aria-label="Ilya Agarishev">
             <img src="me.webp" alt="" width="46" height="46">
           </a>
           <div class="post-body">
             <header class="post-head">
               <div class="post-meta">
-                <a class="post-name" href="/">Ilya Agarishev</a>
+                <a class="post-name" href="author.html">Ilya Agarishev</a>
                 <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
                   <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
                   <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -260,13 +263,14 @@
 
         <!-- TypeScript post -->
         <article class="post">
-          <a class="avatar" href="/" aria-label="Ilya Agarishev">
+          <a class="post-stretch" href="post.html" aria-label="Открыть пост"></a>
+          <a class="avatar" href="author.html" aria-label="Ilya Agarishev">
             <img src="me.webp" alt="" width="46" height="46">
           </a>
           <div class="post-body">
             <header class="post-head">
               <div class="post-meta">
-                <a class="post-name" href="/">Ilya Agarishev</a>
+                <a class="post-name" href="author.html">Ilya Agarishev</a>
                 <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
                   <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
                   <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -330,13 +334,14 @@
 
         <!-- Link card post -->
         <article class="post">
-          <a class="avatar" href="/" aria-label="Ilya Agarishev">
+          <a class="post-stretch" href="post.html" aria-label="Открыть пост"></a>
+          <a class="avatar" href="author.html" aria-label="Ilya Agarishev">
             <img src="me.webp" alt="" width="46" height="46">
           </a>
           <div class="post-body">
             <header class="post-head">
               <div class="post-meta">
-                <a class="post-name" href="/">Ilya Agarishev</a>
+                <a class="post-name" href="author.html">Ilya Agarishev</a>
                 <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
                   <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
                   <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -350,7 +355,7 @@
               </button>
             </header>
             <p class="post-text">Написал разбор: почему INP растёт, когда «ничего не меняли». Спойлер: третий сторонний скрипт снова виноват.</p>
-            <a class="link-card" href="#">
+            <a class="link-card" href="post.html">
               <div class="link-media" aria-hidden="true">
                 <span class="link-glyph">&lt;/&gt;</span>
               </div>
@@ -401,7 +406,7 @@
     <!-- ======================= RIGHT RAIL ======================= -->
     <aside class="rightbar">
       <section class="promo">
-        <a class="promo-stretch" href="/author" aria-label="Открыть страницу автора — Илья Агарышев"></a>
+        <a class="promo-stretch" href="author.html" aria-label="Открыть страницу автора — Илья Агарышев"></a>
         <svg class="promo-arrow icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
         <p class="promo-eyebrow">Twithor Author</p>
         <h2>Илья Агарышев</h2>
@@ -469,12 +474,12 @@
           <a class="btn-follow" href="https://mrale.ph/" target="_blank" rel="noopener">Читать</a>
         </div>
         <div class="who-row">
-          <a class="avatar" href="/" aria-label="Ilya Agarishev">
+          <a class="avatar" href="author.html" aria-label="Ilya Agarishev">
             <img src="me.webp" alt="" width="46" height="46">
           </a>
           <span class="who-meta">
             <span class="who-name">
-              <a href="/">Ilya Agarishev</a>
+              <a href="author.html">Ilya Agarishev</a>
               <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
                 <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
                 <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -511,7 +516,7 @@
     <a class="mobile-link" href="#" aria-label="Уведомления">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 7-3 7h18s-3-1-3-7"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
     </a>
-    <a class="mobile-link" href="#" aria-label="Автор">
+    <a class="mobile-link" href="author.html" aria-label="Автор">
       <span class="avatar av-me avatar-xs">ВЫ</span>
     </a>
   </nav>
