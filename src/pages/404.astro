@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Страница не найдена — Twithor"
+  description="Такой страницы на Twithor нет."
+  noindex
+>
+  <main class="post-page">
+    <div class="article-sub">
+      <a class="page-back" href="/" aria-label="На главную">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
+      </a>
+      <span>Ошибка 404</span>
+    </div>
+    <h1 class="article-title">Страница не найдена</h1>
+    <p class="article-lead">Похоже, такого поста не существует — или он уехал в черновики.</p>
+    <p><a class="hashtag" href="/">← Вернуться на главную</a></p>
+  </main>
+</Base>

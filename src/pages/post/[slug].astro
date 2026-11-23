@@ -1,0 +1,84 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CodeCard from '../../components/react/CodeCard';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const words = post.body ? post.body.split(/\s+/).length : 0;
+const minutes = Math.max(1, Math.round(words / 200));
+const dateFmt = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' }).format(post.data.pubDate);
+---
+
+<Base
+  title={`${post.data.title} — Twithor`}
+  description={post.data.description}
+  image={post.data.cover}
+  type="article"
+>
+  <main class="post-page">
+    <article>
+      <div class="article-sub">
+        <a class="page-back" href="/" aria-label="Назад на главную">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
+        </a>
+        <span>{dateFmt} · {minutes} мин чтения</span>
+      </div>
+
+      <h1 class="article-title">{post.data.title}</h1>
+      <p class="article-lead">{post.data.description}</p>
+
+      {post.data.cover && (
+        <figure class="article-cover">
+          <img src={post.data.cover} alt={post.data.title} width="1280" height="720" fetchpriority="high" />
+        </figure>
+      )}
+
+      <div class="article-body">
+        <Content components={{ pre: CodeCard }} />
+      </div>
+
+      <footer class="article-foot">
+        <div class="post-tags article-tags">
+          {post.data.tags.map((tag) => (
+            <a class="hashtag" href="#">#{tag}</a>
+          ))}
+        </div>
+        <div class="actions article-actions">
+          <span class="actions-end">
+            <button class="action action-bookmark" type="button" aria-label="В закладки">
+              <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
+            </button>
+            <button class="action action-share" type="button" aria-label="Поделиться">
+              <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
+            </button>
+          </span>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.pubDate.toISOString(),
+    image: post.data.cover ? new URL(post.data.cover, Astro.site).toString() : undefined,
+    author: {
+      '@type': 'Person',
+      name: 'Илья Агарышев',
+      url: new URL('/author/', Astro.site).toString(),
+    },
+    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+  })} />
+</Base>
