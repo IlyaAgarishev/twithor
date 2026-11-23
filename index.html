@@ -14,33 +14,35 @@
 <body>
   <input type="checkbox" id="theme-toggle" class="theme-toggle" aria-label="Тёмная тема">
 
+  <!-- ======================= SITE HEADER ======================= -->
+  <header class="site-header">
+    <div class="header-left">
+      <label class="theme-switch" for="theme-toggle">
+        <span class="theme-switch-text">Тёмная тема</span>
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+    </div>
+
+    <a class="header-logo" href="#" aria-label="Twithor — на главную">
+      <img src="logo.png" alt="Twithor" width="500" height="250">
+    </a>
+
+    <div class="header-right">
+      <div class="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <input id="search" type="search" placeholder="Поиск по Twithor" aria-label="Поиск по Twithor">
+      </div>
+    </div>
+  </header>
+
   <div class="app">
     <!-- ======================= LEFT SIDEBAR ======================= -->
     <aside class="sidebar">
       <div class="sidebar-inner">
-        <a class="logo" href="#" aria-label="Twithor — на главную">
-          <span class="logo-mark" aria-hidden="true">
-            <svg viewBox="0 0 44 44">
-              <rect width="44" height="44" rx="14" fill="currentColor"/>
-              <path d="M25 8 13 25h8l-3 11 13-17h-8z" fill="#fff"/>
-            </svg>
-          </span>
-          <span class="logo-word"><span class="logo-twi">Twi</span><span class="logo-thor">thor</span></span>
-        </a>
-
         <nav class="nav" aria-label="Основная навигация">
           <a class="nav-link is-active" href="#" aria-current="page">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 3.8l8 6.7V20a1 1 0 0 1-1 1h-4.6v-6.2H9.6V21H5a1 1 0 0 1-1-1z"/></svg>
             <span class="nav-label">Главная</span>
-          </a>
-          <a class="nav-link" href="#">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-            <span class="nav-label">Поиск</span>
-          </a>
-          <a class="nav-link" href="#">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 7-3 7h18s-3-1-3-7"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
-            <span class="nav-badge">3</span>
-            <span class="nav-label">Уведомления</span>
           </a>
           <a class="nav-link" href="#">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg>
@@ -48,79 +50,19 @@
           </a>
           <a class="nav-link" href="#">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
-            <span class="nav-label">Профиль</span>
+            <span class="nav-label">Автор</span>
           </a>
         </nav>
 
         <button class="compose" type="button">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
-          <span class="compose-text">Написать</span>
+          <span class="compose-text">Написать автору</span>
         </button>
-
-        <div class="sidebar-bottom">
-          <label class="theme-switch" for="theme-toggle">
-            <span class="theme-switch-text">Тёмная тема</span>
-            <span class="switch" aria-hidden="true"></span>
-          </label>
-
-          <button class="account" type="button">
-            <span class="avatar av-me">ВЫ</span>
-            <span class="account-meta">
-              <span class="account-name">Вы</span>
-              <span class="account-handle">@you</span>
-            </span>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
-          </button>
-        </div>
       </div>
     </aside>
 
     <!-- ======================= MAIN FEED ======================= -->
     <main class="main">
-      <div class="main-head">
-        <div class="topbar">
-          <div class="topbar-title">
-            <h1>Главная</h1>
-            <span class="topbar-sub">свежее из мира кода</span>
-          </div>
-          <div class="topbar-actions">
-            <button class="icon-btn" type="button" aria-label="Настроить ленту">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9"/><path d="M19 7h1"/><circle cx="15" cy="7" r="2.2"/><path d="M4 17h3"/><path d="M13 17h7"/><circle cx="9" cy="17" r="2.2"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <nav class="tabs" aria-label="Лента">
-          <a class="tab is-active" href="#" aria-current="page">Для вас</a>
-          <a class="tab" href="#">Подписки</a>
-        </nav>
-      </div>
-
-      <!-- Composer -->
-      <section class="composer" aria-label="Новая запись">
-        <span class="avatar av-me composer-avatar">ВЫ</span>
-        <div class="composer-main">
-          <input class="composer-input" type="text" placeholder="Что нового в вашем коде?" aria-label="Текст новой записи">
-          <div class="composer-bar">
-            <div class="composer-tools">
-              <button class="tool-btn" type="button" aria-label="Добавить изображение">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17.5 5-5 4 4 3-3 4 4"/></svg>
-              </button>
-              <button class="tool-btn" type="button" aria-label="Добавить код">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 8-4.5 4 4.5 4"/><path d="m15.5 8 4.5 4-4.5 4"/><path d="m13.5 5-3 14"/></svg>
-              </button>
-              <button class="tool-btn" type="button" aria-label="Добавить опрос">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20v-6"/><path d="M12 20V5"/><path d="M18 20v-9"/></svg>
-              </button>
-              <button class="tool-btn" type="button" aria-label="Добавить эмодзи">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01"/><path d="M15 9.5h.01"/></svg>
-              </button>
-            </div>
-            <button class="btn-primary" type="button">Запостить</button>
-          </div>
-        </div>
-      </section>
-
       <div class="feed" id="feed">
         <!-- Pinned post -->
         <article class="post">
@@ -184,16 +126,18 @@
 
         <!-- CSS post -->
         <article class="post">
-          <a class="avatar av-1" href="#" aria-label="Анна Ковалёва">АК</a>
+          <a class="avatar" href="/" aria-label="Ilya Agarishev">
+            <img src="me.webp" alt="" width="46" height="46">
+          </a>
           <div class="post-body">
             <header class="post-head">
               <div class="post-meta">
-                <a class="post-name" href="#">Анна Ковалёва</a>
+                <a class="post-name" href="/">Ilya Agarishev</a>
                 <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
                   <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
                   <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span class="post-handle">@annacodes</span>
+                <span class="post-handle">@ilya_agarishev</span>
                 <span class="dot">·</span>
                 <time class="post-time" datetime="2026-11-23T09:46">12 мин</time>
               </div>
@@ -252,12 +196,18 @@
 
         <!-- Poll post -->
         <article class="post">
-          <a class="avatar av-2" href="#" aria-label="Максим Орлов">МО</a>
+          <a class="avatar" href="/" aria-label="Ilya Agarishev">
+            <img src="me.webp" alt="" width="46" height="46">
+          </a>
           <div class="post-body">
             <header class="post-head">
               <div class="post-meta">
-                <a class="post-name" href="#">Максим Орлов</a>
-                <span class="post-handle">@maxbuilds</span>
+                <a class="post-name" href="/">Ilya Agarishev</a>
+                <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
+                  <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
+                  <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="post-handle">@ilya_agarishev</span>
                 <span class="dot">·</span>
                 <time class="post-time" datetime="2026-11-23T09:20">38 мин</time>
               </div>
@@ -310,12 +260,18 @@
 
         <!-- TypeScript post -->
         <article class="post">
-          <a class="avatar av-3" href="#" aria-label="Даша Ким">ДК</a>
+          <a class="avatar" href="/" aria-label="Ilya Agarishev">
+            <img src="me.webp" alt="" width="46" height="46">
+          </a>
           <div class="post-body">
             <header class="post-head">
               <div class="post-meta">
-                <a class="post-name" href="#">Даша Ким</a>
-                <span class="post-handle">@devdasha</span>
+                <a class="post-name" href="/">Ilya Agarishev</a>
+                <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
+                  <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
+                  <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="post-handle">@ilya_agarishev</span>
                 <span class="dot">·</span>
                 <time class="post-time" datetime="2026-11-23T08:55">1 ч</time>
               </div>
@@ -374,16 +330,18 @@
 
         <!-- Link card post -->
         <article class="post">
-          <a class="avatar av-4" href="#" aria-label="Илья Петров">ИП</a>
+          <a class="avatar" href="/" aria-label="Ilya Agarishev">
+            <img src="me.webp" alt="" width="46" height="46">
+          </a>
           <div class="post-body">
             <header class="post-head">
               <div class="post-meta">
-                <a class="post-name" href="#">Илья Петров</a>
+                <a class="post-name" href="/">Ilya Agarishev</a>
                 <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
                   <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
                   <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span class="post-handle">@ilya_perf</span>
+                <span class="post-handle">@ilya_agarishev</span>
                 <span class="dot">·</span>
                 <time class="post-time" datetime="2026-11-23T06:50">3 ч</time>
               </div>
@@ -442,18 +400,25 @@
 
     <!-- ======================= RIGHT RAIL ======================= -->
     <aside class="rightbar">
-      <div class="search-wrap">
-        <div class="search">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-          <input id="search" type="search" placeholder="Поиск по Twithor" aria-label="Поиск по Twithor">
-        </div>
-      </div>
-
       <section class="promo">
-        <p class="promo-eyebrow">Twithor Pro</p>
-        <h2>Код без лишнего шума</h2>
-        <p>Подсветка сниппетов, черновики и длинные треды. Для тех, кто пишет код, а не заголовки.</p>
+        <a class="promo-stretch" href="/author" aria-label="Открыть страницу автора — Илья Агарышев"></a>
+        <svg class="promo-arrow icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+        <p class="promo-eyebrow">Twithor Author</p>
+        <h2>Илья Агарышев</h2>
+        <p>Senior Frontend-разработчик. 8 лет опыта, крупные международные финтех-компании.</p>
+        <div class="promo-links">
+          <a class="promo-link" href="https://github.com/IlyaAgarishev" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" fill="currentColor" stroke="none"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="promo-link" href="mailto:ilyagarishev@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>Email</span>
+          </a>
+        </div>
+        <!-- Кнопка «Попробовать» временно скрыта
         <button class="btn-primary" type="button">Попробовать</button>
+        -->
       </section>
 
       <section class="card" id="trends">
@@ -484,36 +449,41 @@
       <section class="card" id="authors">
         <h2>Кого читать</h2>
         <div class="who-row">
-          <a class="avatar av-5" href="#" aria-label="Лиза Соколова">ЛС</a>
+          <a class="avatar" href="https://overreacted.io/" target="_blank" rel="noopener" aria-label="Dan Abramov">
+            <img src="dan_abramov.jpg" alt="" width="46" height="46">
+          </a>
+          <span class="who-meta">
+            <span class="who-name"><a href="https://overreacted.io/" target="_blank" rel="noopener">Dan Abramov</a></span>
+            <span class="who-handle">@dan_abramov</span>
+          </span>
+          <a class="btn-follow" href="https://overreacted.io/" target="_blank" rel="noopener">Читать</a>
+        </div>
+        <div class="who-row">
+          <a class="avatar" href="https://mrale.ph/" target="_blank" rel="noopener" aria-label="Slava Egorov">
+            <img src="slava_egorov.PNG" alt="" width="46" height="46">
+          </a>
+          <span class="who-meta">
+            <span class="who-name"><a href="https://mrale.ph/" target="_blank" rel="noopener">Slava Egorov</a></span>
+            <span class="who-handle">@mraleph</span>
+          </span>
+          <a class="btn-follow" href="https://mrale.ph/" target="_blank" rel="noopener">Читать</a>
+        </div>
+        <div class="who-row">
+          <a class="avatar" href="/" aria-label="Ilya Agarishev">
+            <img src="me.webp" alt="" width="46" height="46">
+          </a>
           <span class="who-meta">
             <span class="who-name">
-              <a href="#">Лиза Соколова</a>
+              <a href="/">Ilya Agarishev</a>
               <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
                 <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
                 <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <span class="who-handle">@liza_ui</span>
+            <span class="who-handle">@ilya_agarishev</span>
           </span>
-          <button class="btn-follow" type="button">Читать</button>
+          <button class="btn-follow is-following" type="button" disabled>Читаю</button>
         </div>
-        <div class="who-row">
-          <span class="avatar av-6">КО</span>
-          <span class="who-meta">
-            <span class="who-name"><a href="#">Кирилл Орлов</a></span>
-            <span class="who-handle">@kirill_ops</span>
-          </span>
-          <button class="btn-follow" type="button">Читать</button>
-        </div>
-        <div class="who-row">
-          <span class="avatar av-7">ФП</span>
-          <span class="who-meta">
-            <span class="who-name"><a href="#">Фронтенд-подкаст</a></span>
-            <span class="who-handle">@frontcast</span>
-          </span>
-          <button class="btn-follow is-following" type="button">Читаю</button>
-        </div>
-        <a class="show-more" href="#">Показать ещё</a>
       </section>
 
       <footer class="rail-footer">
@@ -541,7 +511,7 @@
     <a class="mobile-link" href="#" aria-label="Уведомления">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 6-3 7-3 7h18s-3-1-3-7"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
     </a>
-    <a class="mobile-link" href="#" aria-label="Профиль">
+    <a class="mobile-link" href="#" aria-label="Автор">
       <span class="avatar av-me avatar-xs">ВЫ</span>
     </a>
   </nav>
