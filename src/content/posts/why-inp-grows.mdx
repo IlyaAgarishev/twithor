@@ -3,9 +3,11 @@ title: "Почему INP растёт на ровном месте"
 description: "340 мс на каждый клик, три виновных скрипта и один график, который всё объясняет. Разбираем на живом примере."
 pubDate: 2026-11-18
 tags: ["Performance", "WebVitals", "INP"]
-cover: "/media/post_cover.jpg"
+cover: "../../assets/post_cover.jpg"
 ---
 import CodeCard from '../../components/react/CodeCard';
+import { Image } from 'astro:assets';
+import postInline from '../../assets/post_inline.jpg';
 
 export const components = { pre: CodeCard };
 
@@ -63,7 +65,7 @@ requestAnimationFrame(() => {
 INP упал с 340 до 120 мс **без изменения дизайна и логики**. Вот как это выглядит на профиле главной вкладки:
 
 <figure class="article-figure">
-  <img src="/media/post_inline.jpg" alt="Профиль главной вкладки до и после оптимизации" width="900" height="600" loading="lazy" />
+  <Image src={postInline} alt="Профиль главной вкладки до и после оптимизации" widths={[600, 900]} sizes="(max-width: 600px) 100vw, 600px" loading="lazy" />
   <figcaption>Профиль главной вкладки: 12 длинных задач до оптимизации → одна после</figcaption>
 </figure>
 

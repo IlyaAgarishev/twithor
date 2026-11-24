@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-const EMAIL = 'ilyagarishev@gmail.com';
+const EMAIL = 'ilyagarishev@gmail.com'; // «Мой email» в модалке
 
 interface Props {
   /** primary — пилюля на странице автора, compose — кнопка в сайдбаре на главной */
@@ -10,7 +10,8 @@ interface Props {
 
 export default function WriteModal({ variant = 'primary' }: Props) {
   const [open, setOpen] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [flash, setFlash] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -26,8 +27,24 @@ export default function WriteModal({ variant = 'primary' }: Props) {
   }, [open]);
 
   const openModal = () => {
-    setSent(false);
+    setCopied(false);
     setOpen(true);
+  };
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = EMAIL;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    setCopied(true);
+    setFlash(true);
+    setTimeout(() => setFlash(false), 1700);
   };
 
   const trigger =
@@ -50,57 +67,31 @@ export default function WriteModal({ variant = 'primary' }: Props) {
     createPortal(
       <div className="modal">
         <label className="modal-overlay" onClick={() => setOpen(false)} aria-label="Закрыть окно" />
-        <div className="modal-dialog" role="dialog" aria-modal="true" aria-label="Написать автору">
-          <label
-            className="modal-close"
-            onClick={() => setOpen(false)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => e.key === 'Enter' && setOpen(false)}
-            aria-label="Закрыть окно"
-          >
-            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="m6 6 12 12" />
-              <path d="m18 6-12 12" />
-            </svg>
-          </label>
-
-          <form
-            className="modal-form"
-            action={`mailto:${EMAIL}`}
-            method="post"
-            encType="text/plain"
-            onSubmit={() => setSent(true)}
-          >
-            <input
-              className="compose-input compose-email"
-              type="email"
-              name="email"
-              placeholder="Email"
-              autoComplete="email"
-              required
-            />
-            <textarea
-              className="compose-input compose-message"
-              name="message"
-              placeholder="Расскажите, о чём хотите написать…"
-              required
-            />
-            {sent && (
-              <p className="compose-note">Открыл почтовый клиент — письмо осталось только отправить.</p>
-            )}
-            <footer className="modal-foot">
-              <p className="modal-alt">
-                Мой email: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              </p>
-              <button className="btn-primary modal-submit" type="submit" aria-label="Отправить">
+        <div className="modal-dialog" role="dialog" aria-modal="true" aria-label="Email автора">
+          <div className="modal-email">
+            <p className="modal-alt">
+              Связь: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </p>
+            <span className="modal-copy-wrap">
+              <button
+                className={`modal-copy${copied ? ' is-copied' : ''}`}
+                type="button"
+                onClick={copyEmail}
+                disabled={copied}
+                aria-label="Скопировать email"
+              >
                 <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <line x1="22" y1="2" x2="11" y2="13" />
-                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path d="M5.5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1" />
                 </svg>
               </button>
-            </footer>
-          </form>
+              {flash && (
+                <span className="copy-flash" aria-hidden="true">
+                  Email скопирован
+                </span>
+              )}
+            </span>
+          </div>
         </div>
       </div>,
       document.body

@@ -1,40 +1,26 @@
 ---
-// Шапка сайта + переключатель темы (localStorage, без мигания)
+// Шапка сайта: логотип по центру (клик — плавный скролл наверх), поиск и тёмная тема выпилены
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
 ---
 
 <header class="site-header">
   <div class="site-header-inner">
-    <div class="header-left">
-      <label class="theme-switch" for="theme-toggle">
-        <span class="theme-switch-text">Тёмная тема</span>
-        <span class="switch" aria-hidden="true"></span>
-      </label>
-    </div>
+    <div class="header-left"></div>
 
-    <a class="header-logo" href="/" aria-label="Twithor — на главную">
-      <img src="/media/logo.png" alt="Twithor" width="500" height="250" />
+    <a class="header-logo" href="#" aria-label="Twithor — наверх">
+      <Image src={logo} alt="Twithor" widths={[112, 224]} sizes="(max-width: 700px) 84px, 112px" />
     </a>
 
-    <div class="header-right">
-      <div class="search">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
-        <input id="search" type="search" placeholder="Поиск по Twithor" aria-label="Поиск по Twithor" />
-      </div>
-    </div>
+    <div class="header-right"></div>
   </div>
 </header>
 
 <script>
-  const checkbox = document.getElementById('theme-toggle') as HTMLInputElement | null;
-
-  if (checkbox) {
-    checkbox.checked = document.documentElement.dataset.theme === 'dark';
-    checkbox.addEventListener('change', () => {
-      const dark = checkbox.checked;
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      try {
-        localStorage.setItem('theme', dark ? 'dark' : 'light');
-      } catch (e) {}
-    });
-  }
+  // Логотип — не ссылка на главную, а якорь: плавно скроллит в самый верх
+  const logo = document.querySelector('.header-logo');
+  logo?.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 </script>

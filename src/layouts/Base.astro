@@ -7,7 +7,31 @@ import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
+// Прелоад woff2 — шрифты качаются параллельно с HTML, без FOUT-скачка текста
+import interCyr400 from '@fontsource/inter/files/inter-cyrillic-400-normal.woff2?url';
+import interLat400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import interCyr500 from '@fontsource/inter/files/inter-cyrillic-500-normal.woff2?url';
+import interLat500 from '@fontsource/inter/files/inter-latin-500-normal.woff2?url';
+import interCyr600 from '@fontsource/inter/files/inter-cyrillic-600-normal.woff2?url';
+import interLat600 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
+import interCyr700 from '@fontsource/inter/files/inter-cyrillic-700-normal.woff2?url';
+import interLat700 from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
+import interCyr800 from '@fontsource/inter/files/inter-cyrillic-800-normal.woff2?url';
+import interLat800 from '@fontsource/inter/files/inter-latin-800-normal.woff2?url';
 import SiteHeader from '../components/SiteHeader.astro';
+
+const fontPreloads = [
+  interCyr400,
+  interLat400,
+  interCyr500,
+  interLat500,
+  interCyr600,
+  interLat600,
+  interCyr700,
+  interLat700,
+  interCyr800,
+  interLat800,
+];
 
 interface Props {
   title: string;
@@ -50,8 +74,10 @@ const ogImage = new URL(image, Astro.site);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafafa" />
+    {fontPreloads.map((href) => (
+      <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
+    ))}
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='14' fill='%231D9BF0'/%3E%3Cpath d='M25 8 13 25h8l-3 11 13-17h-8z' fill='%23fff'/%3E%3C/svg%3E"
@@ -63,15 +89,8 @@ const ogImage = new URL(image, Astro.site);
       name: 'Twithor',
       url: Astro.site,
     })} />
-    <script is:inline>
-      // Тема до первой отрисовки — без мигания
-      try {
-        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-      } catch (e) {}
-    </script>
   </head>
   <body>
-    <input type="checkbox" id="theme-toggle" class="theme-toggle" aria-label="Тёмная тема" />
     <SiteHeader />
     <slot />
     <nav class="mobile-nav" aria-label="Мобильная навигация">

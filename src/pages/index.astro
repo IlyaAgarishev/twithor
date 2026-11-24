@@ -21,11 +21,8 @@ import RightRail from '../components/RightRail.astro';
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5l-.8 6.2 4.3 3.5v2.3H6v-2.3l4.3-3.5z"/><path d="M12 15.5V21"/></svg>
             <span>Закреплено</span>
           </div>
-          <a class="avatar av-team" href="/author/" aria-label="Twithor">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3 5.5 14h5.2L9 21l8.5-11h-5.3z" fill="#fff"/></svg>
-          </a>
           <div class="post-body">
-            <header class="post-head">
+            <header class="post-head post-head-stacked">
               <div class="post-meta">
                 <a class="post-name" href="/author/">Twithor</a>
                 <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
@@ -37,12 +34,7 @@ import RightRail from '../components/RightRail.astro';
                 <time class="post-time" datetime="2026-11-23T09:40">18 мин</time>
               </div>
             </header>
-            <p class="post-text">Мы открыли Twithor — ленту о разработке без SEO-шума: короткие заметки, код и разборы. Никаких «10 фреймворков, которые изменят всё». Только то, что реально пригодится в работе.</p>
-            <div class="post-tags">
-              <a class="hashtag" href="#">#CSS</a>
-              <a class="hashtag" href="#">#TypeScript</a>
-              <a class="hashtag" href="#">#DX</a>
-            </div>
+            <p class="post-text">Добро пожаловать в Twithor — блог Ильи Агарышева о разработке без SEO-шума: короткие заметки, код и разборы. Никаких «10 фреймворков, которые изменят всё». Только то, что реально пригодится в работе.</p>
             <div class="actions">
               <span class="actions-end">
                 <button class="action action-bookmark" type="button" aria-label="В закладки">
@@ -59,21 +51,10 @@ import RightRail from '../components/RightRail.astro';
         <!-- CSS post -->
         <article class="post">
           <a class="post-stretch" href="/post/css-has/" aria-label="Открыть пост"></a>
-          <a class="avatar" href="/author/" aria-label="Ilya Agarishev">
-            <img src="/media/me.webp" alt="" width="46" height="46" />
-          </a>
           <div class="post-body">
             <header class="post-head">
-              <div class="post-meta">
-                <a class="post-name" href="/author/">Ilya Agarishev</a>
-                <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
-                  <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
-                  <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="post-handle">@ilya_agarishev</span>
-                <span class="dot">·</span>
-                <time class="post-time" datetime="2026-11-23T09:46">12 мин</time>
-              </div>
+              <h3 class="post-title">CSS :has() в продакшене</h3>
+              <time class="post-time" datetime="2026-11-23T09:46">12 мин</time>
             </header>
             <p class="post-text">CSS <code>:has()</code> перестал быть экзотикой. Карточка сама понимает, что внутри картинка, и перестраивает сетку без единого класса в разметке:</p>
             <div class="code-card">
@@ -91,10 +72,6 @@ import RightRail from '../components/RightRail.astro';
 
 <span class="tk-key">.card:not</span>(<span class="tk-op">:has</span>(<span class="tk-key">img</span>)) <span class="tk-op">{'{'}</span> <span class="tk-prop">padding</span><span class="tk-op">:</span> <span class="tk-num">24px</span><span class="tk-op">;</span> <span class="tk-op">{'}'}</span></code></pre>
             </div>
-            <div class="post-tags">
-              <a class="hashtag" href="#">#CSS</a>
-              <a class="hashtag" href="#">#Frontend</a>
-            </div>
             <div class="actions">
               <span class="actions-end">
                 <button class="action action-bookmark" type="button" aria-label="В закладки">
@@ -111,21 +88,10 @@ import RightRail from '../components/RightRail.astro';
         <!-- Poll post -->
         <article class="post">
           <a class="post-stretch" href="/post/why-inp-grows/" aria-label="Открыть пост"></a>
-          <a class="avatar" href="/author/" aria-label="Ilya Agarishev">
-            <img src="/media/me.webp" alt="" width="46" height="46" />
-          </a>
           <div class="post-body">
             <header class="post-head">
-              <div class="post-meta">
-                <a class="post-name" href="/author/">Ilya Agarishev</a>
-                <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
-                  <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
-                  <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="post-handle">@ilya_agarishev</span>
-                <span class="dot">·</span>
-                <time class="post-time" datetime="2026-11-23T09:20">38 мин</time>
-              </div>
+              <h3 class="post-title">Опрос: что влияет на DX в 2026</h3>
+              <time class="post-time" datetime="2026-11-23T09:20">38 мин</time>
             </header>
             <p class="post-text">Спор века: что реально влияет на DX в 2026-м?</p>
             <div class="poll">
@@ -157,21 +123,10 @@ import RightRail from '../components/RightRail.astro';
         <!-- TypeScript post -->
         <article class="post">
           <a class="post-stretch" href="/post/ts-satisfies/" aria-label="Открыть пост"></a>
-          <a class="avatar" href="/author/" aria-label="Ilya Agarishev">
-            <img src="/media/me.webp" alt="" width="46" height="46" />
-          </a>
           <div class="post-body">
             <header class="post-head">
-              <div class="post-meta">
-                <a class="post-name" href="/author/">Ilya Agarishev</a>
-                <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
-                  <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
-                  <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="post-handle">@ilya_agarishev</span>
-                <span class="dot">·</span>
-                <time class="post-time" datetime="2026-11-23T08:55">1 ч</time>
-              </div>
+              <h3 class="post-title">satisfies — недооценённая фича TypeScript</h3>
+              <time class="post-time" datetime="2026-11-23T08:55">1 ч</time>
             </header>
             <p class="post-text"><code>satisfies</code> — самая недооценённая фича TypeScript. Проверка типа есть, а литералы никуда не пропадают:</p>
             <div class="code-card">
@@ -190,9 +145,6 @@ import RightRail from '../components/RightRail.astro';
 <span class="tk-com">// theme.accent: "#1D9BF0", а не string</span></code></pre>
             </div>
             <p class="post-text post-note">Автокомплит жив, <code>as const</code> больше не нужен.</p>
-            <div class="post-tags">
-              <a class="hashtag" href="#">#TypeScript</a>
-            </div>
             <div class="actions">
               <span class="actions-end">
                 <button class="action action-bookmark" type="button" aria-label="В закладки">
@@ -209,21 +161,10 @@ import RightRail from '../components/RightRail.astro';
         <!-- Link card post -->
         <article class="post">
           <a class="post-stretch" href="/post/why-inp-grows/" aria-label="Открыть пост"></a>
-          <a class="avatar" href="/author/" aria-label="Ilya Agarishev">
-            <img src="/media/me.webp" alt="" width="46" height="46" />
-          </a>
           <div class="post-body">
             <header class="post-head">
-              <div class="post-meta">
-                <a class="post-name" href="/author/">Ilya Agarishev</a>
-                <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
-                  <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
-                  <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="post-handle">@ilya_agarishev</span>
-                <span class="dot">·</span>
-                <time class="post-time" datetime="2026-11-23T06:50">3 ч</time>
-              </div>
+              <h3 class="post-title">Почему INP растёт на ровном месте</h3>
+              <time class="post-time" datetime="2026-11-23T06:50">3 ч</time>
             </header>
             <p class="post-text">Написал разбор: почему INP растёт, когда «ничего не меняли». Спойлер: третий сторонний скрипт снова виноват.</p>
             <a class="link-card" href="/post/why-inp-grows/">

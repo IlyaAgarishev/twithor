@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import RightRail from '../components/RightRail.astro';
-import WriteModal from '../components/react/WriteModal';
+import { Image } from 'astro:assets';
+import meWide from '../assets/me_wide.png';
+import media1 from '../assets/media_1.jpg';
 ---
 
 <Base
@@ -21,15 +23,23 @@ import WriteModal from '../components/react/WriteModal';
 
       <!-- ======================= PROFILE (ABOUT) ======================= -->
       <section class="profile" aria-label="Профиль автора">
-        <div class="profile-banner" role="img" aria-label="Обложка профиля">
-          <span class="profile-glyph">&lt;/&gt;</span>
+        <div class="profile-banner">
+          <Image
+            class="profile-banner-img"
+            src={meWide}
+            alt="Обложка профиля — Илья Агарышев"
+            widths={[400, 800, 1200]}
+            sizes="(max-width: 500px) 100vw, 596px"
+            loading="eager"
+            fetchpriority="high"
+          />
         </div>
 
         <div class="profile-top">
           <span class="profile-avatar">
-            <img src="/media/me.webp" alt="Аватар — Илья Агарышев" width="116" height="116" />
+            <Image src={media1} alt="Аватар — Илья Агарышев" width={116} height={116} densities={[1, 2]} loading="eager" />
           </span>
-          <WriteModal client:load variant="primary" />
+          <button class="btn-follow is-following" type="button" disabled>Читаю</button>
         </div>
 
         <div class="profile-info">
@@ -57,173 +67,10 @@ import WriteModal from '../components/react/WriteModal';
 
           <p class="profile-stats">
             <span><b>84</b> поста</span>
-            <span><b>1,2 тыс.</b> подписчиков</span>
+            <span><b>1,2 тыс.</b> подписчиков на github</span>
           </p>
         </div>
 
-        <!-- Табы профиля: Медиа / Посты -->
-        <input type="radio" name="profile-tab" id="tab-media" class="tab-radio" checked />
-        <input type="radio" name="profile-tab" id="tab-posts" class="tab-radio" />
-
-        <div class="profile-tabs" role="tablist">
-          <label class="profile-tab" for="tab-media">Медиа</label>
-          <label class="profile-tab" for="tab-posts">Посты</label>
-        </div>
-
-        <div class="profile-panel panel-media">
-          <div class="media-grid">
-            <img src="/media/media_1.jpg" alt="Илья Агарышев — фото 1" width="600" height="600" loading="lazy" />
-            <img src="/media/media_2.jpg" alt="Илья Агарышев — фото 2" width="600" height="600" loading="lazy" />
-          </div>
-        </div>
-
-        <div class="profile-panel panel-posts">
-          <div class="profile-posts">
-            <article class="post">
-              <a class="post-stretch" href="/post/css-has/" aria-label="Открыть пост"></a>
-              <a class="avatar" href="/author/" aria-label="Ilya Agarishev">
-                <img src="/media/me.webp" alt="" width="46" height="46" />
-              </a>
-              <div class="post-body">
-                <header class="post-head">
-                  <div class="post-meta">
-                    <a class="post-name" href="/author/">Ilya Agarishev</a>
-                    <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
-                      <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
-                      <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <span class="post-handle">@ilya_agarishev</span>
-                    <span class="dot">·</span>
-                    <time class="post-time" datetime="2026-11-23T09:46">12 мин</time>
-                  </div>
-                </header>
-                <p class="post-text">CSS <code>:has()</code> перестал быть экзотикой. Карточка сама понимает, что внутри картинка, и перестраивает сетку без единого класса в разметке:</p>
-                <div class="code-card">
-                  <div class="code-head">
-                    <span class="code-lang">css</span>
-                    <button class="code-copy" type="button">
-                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5.5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1"/></svg>
-                      <span>Копировать</span>
-                    </button>
-                  </div>
-                  <pre><code><span class="tk-key">.card</span><span class="tk-op">:has</span>(<span class="tk-op">&gt;</span> <span class="tk-key">img</span>) <span class="tk-op">{'{'}</span>
-  <span class="tk-prop">grid-template-columns</span><span class="tk-op">:</span> <span class="tk-num">120px</span> <span class="tk-num">1fr</span><span class="tk-op">;</span>
-  <span class="tk-prop">gap</span><span class="tk-op">:</span> <span class="tk-num">16px</span><span class="tk-op">;</span>
-<span class="tk-op">{'}'}</span>
-
-<span class="tk-key">.card:not</span>(<span class="tk-op">:has</span>(<span class="tk-key">img</span>)) <span class="tk-op">{'{'}</span> <span class="tk-prop">padding</span><span class="tk-op">:</span> <span class="tk-num">24px</span><span class="tk-op">;</span> <span class="tk-op">{'}'}</span></code></pre>
-                </div>
-                <div class="post-tags">
-                  <a class="hashtag" href="#">#CSS</a>
-                  <a class="hashtag" href="#">#Frontend</a>
-                </div>
-                <div class="actions">
-                  <span class="actions-end">
-                    <button class="action action-bookmark" type="button" aria-label="В закладки">
-                      <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
-                    </button>
-                    <button class="action action-share" type="button" aria-label="Поделиться">
-                      <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-                    </button>
-                  </span>
-                </div>
-              </div>
-            </article>
-
-            <article class="post">
-              <a class="post-stretch" href="/post/ts-satisfies/" aria-label="Открыть пост"></a>
-              <a class="avatar" href="/author/" aria-label="Ilya Agarishev">
-                <img src="/media/me.webp" alt="" width="46" height="46" />
-              </a>
-              <div class="post-body">
-                <header class="post-head">
-                  <div class="post-meta">
-                    <a class="post-name" href="/author/">Ilya Agarishev</a>
-                    <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
-                      <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
-                      <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <span class="post-handle">@ilya_agarishev</span>
-                    <span class="dot">·</span>
-                    <time class="post-time" datetime="2026-11-23T08:55">1 ч</time>
-                  </div>
-                </header>
-                <p class="post-text"><code>satisfies</code> — самая недооценённая фича TypeScript. Проверка типа есть, а литералы никуда не пропадают:</p>
-                <div class="code-card">
-                  <div class="code-head">
-                    <span class="code-lang">ts</span>
-                    <button class="code-copy" type="button">
-                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5.5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1"/></svg>
-                      <span>Копировать</span>
-                    </button>
-                  </div>
-                  <pre><code><span class="tk-key">const</span> theme = {'{'}
-  accent: <span class="tk-str">"#1D9BF0"</span>,
-  radius: <span class="tk-num">12</span>,
-{'}'} <span class="tk-key">satisfies</span> <span class="tk-type">Theme</span><span class="tk-op">;</span>
-
-<span class="tk-com">// theme.accent: "#1D9BF0", а не string</span></code></pre>
-                </div>
-                <p class="post-text post-note">Автокомплит жив, <code>as const</code> больше не нужен.</p>
-                <div class="post-tags">
-                  <a class="hashtag" href="#">#TypeScript</a>
-                </div>
-                <div class="actions">
-                  <span class="actions-end">
-                    <button class="action action-bookmark" type="button" aria-label="В закладки">
-                      <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
-                    </button>
-                    <button class="action action-share" type="button" aria-label="Поделиться">
-                      <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-                    </button>
-                  </span>
-                </div>
-              </div>
-            </article>
-
-            <article class="post">
-              <a class="post-stretch" href="/post/why-inp-grows/" aria-label="Открыть пост"></a>
-              <a class="avatar" href="/author/" aria-label="Ilya Agarishev">
-                <img src="/media/me.webp" alt="" width="46" height="46" />
-              </a>
-              <div class="post-body">
-                <header class="post-head">
-                  <div class="post-meta">
-                    <a class="post-name" href="/author/">Ilya Agarishev</a>
-                    <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
-                      <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
-                      <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <span class="post-handle">@ilya_agarishev</span>
-                    <span class="dot">·</span>
-                    <time class="post-time" datetime="2026-11-23T06:50">3 ч</time>
-                  </div>
-                </header>
-                <p class="post-text">Написал разбор: почему INP растёт, когда «ничего не меняли». Спойлер: третий сторонний скрипт снова виноват.</p>
-                <a class="link-card" href="/post/why-inp-grows/">
-                  <div class="link-media" aria-hidden="true">
-                    <span class="link-glyph">&lt;/&gt;</span>
-                  </div>
-                  <div class="link-body">
-                    <span class="link-domain">twithor.com</span>
-                    <strong class="link-title">Почему INP растёт на ровном месте</strong>
-                    <p class="link-desc">340 мс на клик, три виновных скрипта и один график, который всё объясняет.</p>
-                  </div>
-                </a>
-                <div class="actions">
-                  <span class="actions-end">
-                    <button class="action action-bookmark" type="button" aria-label="В закладки">
-                      <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
-                    </button>
-                    <button class="action action-share" type="button" aria-label="Поделиться">
-                      <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-                    </button>
-                  </span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
       </section>
     </main>
 

@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import CodeCard from '../../components/react/CodeCard';
 
@@ -22,7 +23,7 @@ const dateFmt = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short
 <Base
   title={`${post.data.title} — Twithor`}
   description={post.data.description}
-  image={post.data.cover}
+  image={post.data.cover?.src}
   type="article"
 >
   <main class="post-page">
@@ -39,7 +40,14 @@ const dateFmt = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short
 
       {post.data.cover && (
         <figure class="article-cover">
-          <img src={post.data.cover} alt={post.data.title} width="1280" height="720" fetchpriority="high" />
+          <Image
+            src={post.data.cover}
+            alt={post.data.title}
+            widths={[720, 1280]}
+            sizes="(max-width: 600px) 100vw, 880px"
+            loading="eager"
+            fetchpriority="high"
+          />
         </figure>
       )}
 
@@ -73,7 +81,7 @@ const dateFmt = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short
     headline: post.data.title,
     description: post.data.description,
     datePublished: post.data.pubDate.toISOString(),
-    image: post.data.cover ? new URL(post.data.cover, Astro.site).toString() : undefined,
+    image: post.data.cover ? new URL(post.data.cover.src, Astro.site).toString() : undefined,
     author: {
       '@type': 'Person',
       name: 'Илья Агарышев',

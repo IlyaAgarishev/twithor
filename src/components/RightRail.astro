@@ -1,5 +1,9 @@
 ---
 // Правая колонка: промо автора, тренды, кого читать
+import { Image } from 'astro:assets';
+import danAbramov from '../assets/dan_abramov.jpg';
+import slavaEgorov from '../assets/slava_egorov.png';
+import media1 from '../assets/media_1.jpg';
 ---
 
 <aside class="rightbar">
@@ -46,7 +50,7 @@
     <h2>Кого читать</h2>
     <div class="who-row">
       <a class="avatar" href="https://overreacted.io/" target="_blank" rel="noopener" aria-label="Dan Abramov">
-        <img src="/media/dan_abramov.jpg" alt="" width="46" height="46" />
+        <Image src={danAbramov} alt="" width={46} height={46} densities={[1, 2]} />
       </a>
       <span class="who-meta">
         <span class="who-name"><a href="https://overreacted.io/" target="_blank" rel="noopener">Dan Abramov</a></span>
@@ -56,7 +60,7 @@
     </div>
     <div class="who-row">
       <a class="avatar" href="https://mrale.ph/" target="_blank" rel="noopener" aria-label="Slava Egorov">
-        <img src="/media/slava_egorov.PNG" alt="" width="46" height="46" />
+        <Image src={slavaEgorov} alt="" width={46} height={46} densities={[1, 2]} />
       </a>
       <span class="who-meta">
         <span class="who-name"><a href="https://mrale.ph/" target="_blank" rel="noopener">Slava Egorov</a></span>
@@ -66,7 +70,7 @@
     </div>
     <div class="who-row">
       <a class="avatar" href="/author/" aria-label="Ilya Agarishev">
-        <img src="/media/me.webp" alt="" width="46" height="46" />
+        <Image src={media1} alt="" width={46} height={46} densities={[1, 2]} />
       </a>
       <span class="who-meta">
         <span class="who-name">
