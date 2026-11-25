@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { copyToClipboard } from '../../scripts/clipboard';
 
 const EMAIL = 'ilyagarishev@gmail.com'; // «Мой email» в модалке
 
 interface Props {
-  /** primary — пилюля на странице автора, compose — кнопка в сайдбаре на главной */
-  variant?: 'primary' | 'compose';
+  /** primary — пилюля на странице автора, compose — кнопка в сайдбаре, header — иконка в мобильной шапке */
+  variant?: 'primary' | 'compose' | 'header';
 }
 
 export default function WriteModal({ variant = 'primary' }: Props) {
@@ -32,16 +33,9 @@ export default function WriteModal({ variant = 'primary' }: Props) {
   };
 
   const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-    } catch {
-      const ta = document.createElement('textarea');
-      ta.value = EMAIL;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-    }
+    // копируем через общий хелпер: он прячет textarea, иначе Safari
+    // скроллит страницу к ней и интерфейс прыгает
+    await copyToClipboard(EMAIL);
     setCopied(true);
     setFlash(true);
     setTimeout(() => setFlash(false), 1700);
@@ -55,6 +49,13 @@ export default function WriteModal({ variant = 'primary' }: Props) {
           <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
         </svg>
         <span className="compose-text">Написать автору</span>
+      </button>
+    ) : variant === 'header' ? (
+      <button type="button" className="header-mail" onClick={openModal} aria-label="Написать автору">
+        <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+        </svg>
       </button>
     ) : (
       <button type="button" className="btn-primary" onClick={openModal}>

@@ -1,19 +1,45 @@
 ---
-// Шапка сайта: логотип по центру (клик — плавный скролл наверх), поиск и тёмная тема выпилены
+// Шапка: логотип по центру (клик — плавный скролл наверх).
+// На мобильных: бургер слева (меню: главная, закладки, автор) и кнопка-иконка «Написать» справа,
+// которая открывает модалку с email автора. На страницах постов сайдбара нет — поэтому модалка живёт в шапке.
 import { Image } from 'astro:assets';
+import WriteModal from './react/WriteModal';
 import logo from '../assets/logo.png';
 ---
 
 <header class="site-header">
   <div class="site-header-inner">
-    <div class="header-left"></div>
+    <div class="header-left">
+      <svg class="icon burger" viewBox="0 0 48 48" role="button" tabindex="0" aria-label="Меню" aria-expanded="false" aria-controls="header-menu">
+        <path class="bar bar-1" d="M0 17h24"/>
+        <path class="bar bar-2" d="M0 24h24"/>
+        <path class="bar bar-3" d="M0 31h24"/>
+      </svg>
+    </div>
 
     <a class="header-logo" href="#" aria-label="Twithor — наверх">
       <Image src={logo} alt="Twithor" widths={[112, 224]} sizes="(max-width: 700px) 84px, 112px" />
     </a>
 
-    <div class="header-right"></div>
+    <div class="header-right">
+      <WriteModal client:load variant="header" />
+    </div>
   </div>
+
+  <nav class="header-menu" id="header-menu" aria-label="Меню">
+    <a href="/" aria-label="Главная">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 3.8l8 6.7V20a1 1 0 0 1-1 1h-4.6v-6.2H9.6V21H5a1 1 0 0 1-1-1z"/></svg>
+      <span>Главная</span>
+    </a>
+    <a href="/bookmarks/" aria-label="Закладки">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg>
+      <span>Закладки</span>
+    </a>
+    <a href="/author/" aria-label="Автор">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+      <span>Автор</span>
+    </a>
+  </nav>
 </header>
 
 <script>
@@ -23,4 +49,51 @@ import logo from '../assets/logo.png';
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+
+  // Мобильный бургер: меню закрывается по клику мимо, Esc, скроллу и по ссылке
+  const burger = document.querySelector('.burger');
+  const menu = document.querySelector('.header-menu');
+
+  if (burger && menu) {
+    const close = () => {
+      menu.classList.remove('is-open');
+      burger.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    };
+    const open = () => {
+      menu.classList.add('is-open');
+      burger.classList.add('is-open');
+      burger.setAttribute('aria-expanded', 'true');
+    };
+
+    burger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu.classList.contains('is-open') ? close() : open();
+    });
+
+    // svg-кнопка сама не реагирует на клавиши — обрабатываем вручную
+    burger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        menu.classList.contains('is-open') ? close() : open();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (menu.classList.contains('is-open') && !e.target.closest('.burger, .header-menu')) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+        close();
+        burger.focus();
+      }
+    });
+    document.addEventListener('scroll', close, { passive: true });
+
+    // подсветка текущей страницы
+    menu.querySelectorAll('a').forEach((a) => {
+      if (a.getAttribute('href') === location.pathname) a.classList.add('is-active');
+      a.addEventListener('click', close);
+    });
+  }
 </script>

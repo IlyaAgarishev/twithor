@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { formatDate, readingMinutes } from '../../lib/feed';
+import SharePopover from '../../components/SharePopover.astro';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import CodeCard from '../../components/react/CodeCard';
@@ -17,6 +18,17 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 const minutes = readingMinutes(post.body);
+
+// Ссылки «Поделиться» — собираются на билде из canonical-адреса поста
+const shareUrl = encodeURIComponent(new URL(`/post/${post.id}/`, Astro.site).toString());
+const shareTitle = encodeURIComponent(post.data.title);
+const shareLinks = {
+  telegram: `https://t.me/share/url?url=${shareUrl}&text=${shareTitle}`,
+  x: `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`,
+  whatsapp: `https://wa.me/?text=${shareTitle}%20${shareUrl}`,
+  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`,
+  facebook: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
+};
 ---
 
 <Base
@@ -66,14 +78,80 @@ const minutes = readingMinutes(post.body);
             <button class="action action-bookmark" type="button" aria-label="В закладки">
               <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
             </button>
-            <button class="action action-share" type="button" aria-label="Поделиться">
-              <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-            </button>
+            <SharePopover links={shareLinks} />
           </span>
         </div>
       </footer>
     </article>
   </main>
+
+  <footer class="main-footer">
+    <p>a Ilya Agarishev production.</p>
+    <p>Twithor © 2026</p>
+  </footer>
+
+  <script>
+    import { copyToClipboard } from '../../scripts/clipboard';
+
+    // «Поделиться»: клик открывает поповер с копированием ссылки и соцсетями
+    const shareWrap = document.querySelector('.share-wrap');
+    if (shareWrap) {
+      const shareBtn = shareWrap.querySelector('.action-share');
+      const popover = shareWrap.querySelector('.share-popover');
+      const copyBtn = popover.querySelector('[data-share-copy]');
+
+      const close = () => {
+        popover.classList.remove('is-open');
+        shareBtn.setAttribute('aria-expanded', 'false');
+      };
+      const open = () => {
+        popover.classList.add('is-open');
+        shareBtn.setAttribute('aria-expanded', 'true');
+      };
+
+      shareBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        popover.classList.contains('is-open') ? close() : open();
+      });
+
+      // закрытие по скроллу
+      document.addEventListener(
+        'scroll',
+        () => {
+          if (popover.classList.contains('is-open')) close();
+        },
+        { passive: true }
+      );
+
+      copyBtn.addEventListener('click', async () => {
+        const ok = await copyToClipboard(location.href);
+        if (!ok) return;
+        const label = copyBtn.querySelector('span');
+        label.textContent = 'Скопировано';
+        setTimeout(() => {
+          label.textContent = 'Скопировать ссылку';
+          close();
+        }, 1200);
+      });
+
+      // закрытие по клику мимо
+      document.addEventListener('click', (event) => {
+        if (!popover.classList.contains('is-open') || shareWrap.contains(event.target)) return;
+        close();
+      });
+      // закрытие по Escape
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && popover.classList.contains('is-open')) {
+          close();
+          shareBtn.focus();
+        }
+      });
+      // после перехода в соцсеть поповер не нужен
+      popover.querySelectorAll('a.share-item').forEach((link) => {
+        link.addEventListener('click', close);
+      });
+    }
+  </script>
 
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',

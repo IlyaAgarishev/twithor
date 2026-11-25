@@ -46,13 +46,13 @@ const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
       <button class="load-more" id="bookmarks-more" type="button" hidden>Показать ещё</button>
 
       <footer class="main-footer" id="bookmarks-footer" hidden>
-        <p>Это конец страницы.</p>
-        <p>© 2026 Twithor</p>
+        <p>a Ilya Agarishev production.</p>
+        <p>Twithor © 2026</p>
       </footer>
 
       <footer class="main-footer" id="bookmarks-empty" hidden>
         <p>Закладок пока нет.</p>
-        <p>Тыкни «В закладки» под постом в ленте — он появится здесь.</p>
+        <p>Тыкни на иконку закладки под постом в ленте,<br class="mobile-br" />— он появится здесь.</p>
       </footer>
     </main>
 
@@ -76,26 +76,18 @@ const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
     const itemHtml = (item) => `
       <article class="snippet" data-post-id="${esc(item.id)}">
         <a class="post-stretch" href="/post/${esc(item.id)}/" aria-label="${esc(item.title)}"></a>
-        <div class="snippet-row">
-          <h3 class="snippet-title">${esc(item.title)}</h3>
-        </div>
+        <h3 class="snippet-title">${esc(item.title)}</h3>
         <p class="snippet-desc">${esc(item.desc)}</p>
-        <div class="actions">
-          <time class="post-date" datetime="${item.iso}">${esc(item.date)}</time>
-          <span class="actions-end">
-            <button class="action action-bookmark is-saved" type="button" aria-pressed="true" aria-label="Убрать из закладок">
-              <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
-            </button>
-            <button class="action action-share" type="button" aria-label="Поделиться">
-              <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-            </button>
-          </span>
-        </div>
+        <button class="action action-bookmark is-saved" type="button" aria-pressed="true" aria-label="Убрать из закладок">
+          <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
+        </button>
       </article>`;
 
     function render() {
-      const saved = getBookmarks();
-      const items = manifest.filter((item) => saved.includes(item.id));
+      // Порядок карточек = порядок в хранилище: свежие закладки вверху.
+      // Ищем манифест по id — то, чего нет в манифесте (пост удалён), пропускаем.
+      const byId = new Map(manifest.map((item) => [item.id, item]));
+      const items = getBookmarks().map((id) => byId.get(id)).filter(Boolean);
 
       // Первые 6 видны, остальное открывает «Показать ещё»
       list.innerHTML = items.map(itemHtml).join('');

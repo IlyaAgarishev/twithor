@@ -35,8 +35,8 @@ const INITIAL_POSTS = 3;
       <button class="load-more" type="button">Показать ещё</button>
 
       <footer class="main-footer">
-        <p>Это конец страницы.</p>
-        <p>© 2026 Twithor</p>
+        <p>a Ilya Agarishev production.</p>
+        <p>Twithor © 2026</p>
       </footer>
     </main>
 
@@ -45,6 +45,8 @@ const INITIAL_POSTS = 3;
 </Base>
 
 <script>
+  import { copyToClipboard } from '../scripts/clipboard';
+
   const feed = document.getElementById('feed');
   const loadMore = document.querySelector<HTMLButtonElement>('.load-more');
 
@@ -61,16 +63,58 @@ const INITIAL_POSTS = 3;
     if (!feed?.querySelector('article.post[hidden]')) loadMore.hidden = true;
   });
 
-  // Кнопка «Копировать» на сниппетах в ленте (закладки тогглит глобальный модуль в Base)
+  // «Поделиться» в ленте: тоггл поповера карточки, остальные закрываем
+  const closeAllPopovers = (except = null) => {
+    document.querySelectorAll('.share-popover.is-open').forEach((popover) => {
+      if (popover !== except) {
+        popover.classList.remove('is-open');
+        popover.closest('.share-wrap')?.querySelector('.action-share')?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  };
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeAllPopovers();
+  });
+
+  document.addEventListener('scroll', () => closeAllPopovers(), { passive: true });
+  document.addEventListener('click', () => closeAllPopovers());
+
+  // Кнопки в карточках ленты: «Поделиться», копирование ссылки и код-сниппетов
   feed?.addEventListener('click', async (event) => {
-    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.code-copy');
-    const pre = button?.closest('.code-card')?.querySelector('pre');
-    if (!button || !pre) return;
-    try {
-      await navigator.clipboard.writeText(pre.innerText);
-    } catch {
+    const target = event.target as HTMLElement;
+
+    const shareBtn = target.closest('.action-share');
+    if (shareBtn) {
+      event.stopPropagation(); // чтобы глобальный «клик мимо» не закрыл поповер сразу же
+      const popover = shareBtn.closest('.share-wrap')?.querySelector('.share-popover');
+      if (!popover) return;
+      closeAllPopovers(popover);
+      const isOpen = popover.classList.toggle('is-open');
+      shareBtn.setAttribute('aria-expanded', String(isOpen));
       return;
     }
+
+    const shareCopy = target.closest('[data-share-copy]');
+    if (shareCopy) {
+      event.stopPropagation();
+      const scope = shareCopy.closest('[data-post-id]');
+      const ok = await copyToClipboard(new URL(`/post/${scope?.dataset.postId}/`, location.origin).toString());
+      if (!ok) return;
+      const label = shareCopy.querySelector('span');
+      label.textContent = 'Скопировано';
+      setTimeout(() => {
+        label.textContent = 'Скопировать ссылку';
+        closeAllPopovers();
+      }, 1200);
+      return;
+    }
+
+    const button = target.closest<HTMLButtonElement>('.code-copy');
+    const pre = button?.closest('.code-card')?.querySelector('pre');
+    if (!button || !pre) return;
+    const ok = await copyToClipboard(pre.innerText);
+    if (!ok) return;
     const label = button.querySelector('span');
     if (!label) return;
     const previous = label.textContent;

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import SharePopover from './SharePopover.astro';
 import { formatDate, highlightSnippet, readingMinutes, snippetTextHtml } from '../lib/feed';
 
 interface Props {
@@ -24,6 +25,20 @@ const published = post.data.pubDate.toISOString();
 const codeLang = media?.type === 'code' ? media.lang : '';
 const codeHtml = media?.type === 'code' ? await highlightSnippet(media.code, media.lang) : null;
 const imageMedia = media?.type === 'image' ? media : null;
+
+// Ссылки «Поделиться» — на билде, с текстом сниппета.
+// У welcome-карточки WhatsApp не показываем (только у неё).
+const shareUrl = encodeURIComponent(new URL(`/post/${post.id}/`, Astro.site).toString());
+const shareTitle = encodeURIComponent(title);
+const shareLinks = {
+  telegram: `https://t.me/share/url?url=${shareUrl}&text=${shareTitle}`,
+  x: `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`,
+  whatsapp: post.data.welcome
+    ? undefined
+    : `https://wa.me/?text=${shareTitle}%20${shareUrl}`,
+  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`,
+  facebook: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
+};
 ---
 
 <article class="post" data-post-id={post.id} hidden={hidden || undefined}>
@@ -84,9 +99,7 @@ const imageMedia = media?.type === 'image' ? media : null;
         <button class="action action-bookmark" type="button" aria-label="В закладки">
           <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
         </button>
-        <button class="action action-share" type="button" aria-label="Поделиться">
-          <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-        </button>
+        <SharePopover links={shareLinks} />
       </span>
     </div>
   </div>

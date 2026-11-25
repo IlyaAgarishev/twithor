@@ -5,6 +5,9 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://twithor.com',
+  devToolbar: {
+    enabled: false,
+  },
   markdown: {
     shikiConfig: {
       // Единая тема кода для постов и сниппетов в ленте (lib/feed.ts)

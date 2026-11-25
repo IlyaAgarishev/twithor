@@ -30,6 +30,8 @@
 
 * {
   box-sizing: border-box;
+  /* Убираем системную серую плашку при тапе на тач-устройствах */
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -842,22 +844,34 @@ a.avatar:hover {
   height: 18px;
 }
 
-.action-reply:hover,
-.action-views:hover {
-  color: var(--accent);
-}
+/* Ховер-подсветки только для устройств с настоящим курсором:
+   на тач-экранах :hover прилипает после тапа и фон «застывает» */
+@media (hover: hover) {
+  .action-reply:hover,
+  .action-views:hover {
+    color: var(--accent);
+  }
 
-.action-reply:hover .action-icon,
-.action-views:hover .action-icon {
-  background: var(--accent-soft);
-}
+  .action-reply:hover .action-icon,
+  .action-views:hover .action-icon {
+    background: var(--accent-soft);
+  }
 
-.action-bookmark:hover {
-  color: #a72131;
-}
+  .action-bookmark:hover {
+    color: #a72131;
+  }
 
-.action-bookmark:hover .action-icon {
-  background: rgba(167, 33, 49, 0.12);
+  .action-bookmark:hover .action-icon {
+    background: rgba(167, 33, 49, 0.12);
+  }
+
+  .action-share:hover {
+    color: #a72131;
+  }
+
+  .action-share:hover .action-icon {
+    background: rgba(167, 33, 49, 0.12);
+  }
 }
 
 /* Закладка сохранена — залитая иконка */
@@ -869,12 +883,80 @@ a.avatar:hover {
   fill: currentColor;
 }
 
-.action-share:hover {
-  color: #a72131;
+/* Поповер «Поделиться» (страница поста) */
+
+.share-wrap {
+  position: relative;
 }
 
-.action-share:hover .action-icon {
-  background: rgba(167, 33, 49, 0.12);
+.share-popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  z-index: 45; /* выше шапки (40), чтобы поповер не уезжал под неё */
+  display: flex;
+  flex-direction: column;
+  min-width: 232px;
+  padding: 6px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  /* visibility с задержкой — чтобы fade-out успел проиграться */
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+}
+
+.share-popover.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+}
+
+.share-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.share-item:hover {
+  background: #ececeb;
+}
+
+/* Логотипы соцсетей — заливка фирменной формой (без обводки) */
+.share-item-ico {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Копирование — контурная иконка */
+.share-item-ico-stroke {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .action-repost:hover {
@@ -936,6 +1018,17 @@ a.avatar:hover {
 
 .main-footer p {
   margin: 4px 0;
+}
+
+/* Перенос длинных строк футера только на мобилках */
+.mobile-br {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .mobile-br {
+    display: inline;
+  }
 }
 
 /* Right rail */
@@ -1219,7 +1312,11 @@ a.avatar:hover {
 
 /* Mobile navigation */
 
-.mobile-nav {
+/* Мобильные элементы шапки (бургер, меню, «Написать») — скрыты на десктопе */
+
+.burger,
+.header-mail,
+.header-menu {
   display: none;
 }
 
@@ -1298,10 +1395,6 @@ a.avatar:hover {
 }
 
 @media (max-width: 700px) {
-  body {
-    padding-bottom: 66px;
-  }
-
   .sidebar {
     display: none;
   }
@@ -1334,51 +1427,64 @@ a.avatar:hover {
 
   .header-right {
     flex: 1;
+    display: flex;
     justify-content: flex-end;
   }
 
-  .main {
-    border: 0;
-  }
-
-  .mobile-nav {
-    position: fixed;
-    z-index: 50;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    height: 64px;
-    padding: 0 max(12px, env(safe-area-inset-right)) env(safe-area-inset-bottom)
-      max(12px, env(safe-area-inset-left));
-    background: var(--surface);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-
-  .mobile-link,
-  .mobile-compose {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    place-items: center;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
+  /* Бургер слева — контейнера нет: сама иконка и есть кликабельный элемент.
+     Размер ровно по глифу (24×24), поэтому левый край полосок совпадает
+     с общим паддингом 15px, а по высоте она центрируется flex-ом шапки */
+  .burger {
+    display: block;
+    /* Бокс 40×40 — это зона нажатия. Глиф нарисован в левом краю viewBox (48),
+       поэтому визуально иконка те же ~20px и встаёт точно на паддинг 15px */
+    width: 40px;
+    height: 40px;
+    margin-top: 3px;
     color: var(--text);
+    cursor: pointer;
   }
 
-  .mobile-link.is-active {
-    color: var(--accent);
+  /* Клик мышью не должен подсвечивать элемент — фолбэк для браузеров,
+     которые вешают дефолтный outline на :focus у не-кнопочных элементов */
+  .burger:focus {
+    outline: none;
   }
 
-  .mobile-link.is-active .icon {
-    fill: currentColor;
+  .burger:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
-  .mobile-compose {
+  /* Открытый бургер превращается в крестик.
+     Порядок трансформаций: сначала translateY к центру, потом rotate — иначе
+     повёрнутые полоски уезжают с центра и крестик получается кривой */
+  .burger .bar {
+    transition: transform 0.18s ease, opacity 0.18s ease;
+    transform-origin: 12px 24px;
+  }
+
+  .burger.is-open .bar-1 {
+    transform: rotate(45deg) translateY(7px);
+  }
+
+  .burger.is-open .bar-2 {
+    opacity: 0;
+  }
+
+  .burger.is-open .bar-3 {
+    transform: rotate(-45deg) translateY(-7px);
+  }
+
+  /* «Написать» справа — иконка в фирменном градиенте, открывает модалку */
+  .header-mail {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 30px;
+    padding: 0;
     border: 3px solid var(--border-strong);
     border-radius: 8px;
     background: linear-gradient(
@@ -1387,18 +1493,68 @@ a.avatar:hover {
       #a72131 calc(50% + 1px)
     );
     color: #fff;
+    cursor: pointer;
     box-shadow: 2px 2px 0 var(--shadow-color);
   }
 
-  .mobile-compose .icon {
-    width: 21px;
-    height: 21px;
+  .header-mail .icon {
+    width: 15px;
+    height: 15px;
   }
 
-  .avatar-xs {
-    width: 27px;
-    height: 27px;
-    font-size: 8px;
+  /* Выпадающее меню бургера */
+  .header-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 15px;
+    z-index: 45; /* выше шапки (40) */
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 220px;
+    padding: 6px;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  }
+
+  .header-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+  }
+
+  .header-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .header-menu a:hover,
+  .header-menu a.is-active {
+    background: #ececeb;
+  }
+
+  .header-menu a .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .main {
+    border: 0;
   }
 }
 
@@ -1720,7 +1876,7 @@ a.avatar:hover {
 .snippet {
   position: relative;
   margin: 14px 16px 18px;
-  padding: 13px 14px 6px;
+  padding: 13px 14px 16px;
   border: 3px solid var(--border);
   border-radius: 16px;
   background: var(--surface);
@@ -1732,30 +1888,38 @@ a.avatar:hover {
   background: transparent;
 }
 
-.snippet-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
 .snippet-title {
   margin: 0;
+  overflow: hidden;
+  color: var(--text);
   font-size: 15px;
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.2px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
+/* Описание: ровно две строки, справа — пустое место под иконку закладки */
 .snippet-desc {
   display: -webkit-box;
   overflow: hidden;
   margin: 5px 0 0;
+  padding-right: 44px;
+  min-height: 38px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.45;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+}
+
+/* Кнопка закладки — правый нижний угол, нижний край иконки на уровне
+   нижней строки описания (bottom = нижнему паддингу карточки) */
+.bookmarks-list .snippet .action-bookmark {
+  position: absolute;
+  right: 8px;
+  bottom: 16px;
 }
 
 /* Post page (article) — широкая колонка на всю страницу */

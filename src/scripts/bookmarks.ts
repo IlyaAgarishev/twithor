@@ -17,11 +17,13 @@ export function hasBookmark(id: string): boolean {
   return getBookmarks().includes(id);
 }
 
-/** Переключает закладку, возвращает новое состояние (true = сохранена). */
+/** Переключает закладку, возвращает новое состояние (true = сохранена).
+ *  Свежая закладка кладётся в начало списка — вверху страницы закладок будут
+ *  самые последние нажатия. */
 export function toggleBookmark(id: string): boolean {
   const saved = getBookmarks();
   const willSave = !saved.includes(id);
-  const next = willSave ? [...saved, id] : saved.filter((x) => x !== id);
+  const next = willSave ? [id, ...saved] : saved.filter((x) => x !== id);
   localStorage.setItem(KEY, JSON.stringify(next));
   return willSave;
 }
