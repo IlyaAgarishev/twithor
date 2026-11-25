@@ -1,7 +1,19 @@
 ﻿---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import RightRail from '../components/RightRail.astro';
+import FeedPost from '../components/FeedPost.astro';
+
+// Единственный источник истины — src/content/posts/*.mdx
+// Порядок: welcome-закреп -> закрепы -> остальные, внутри — по дате, свежие сверху
+const tier = (post) => (post.data.welcome ? 0 : post.data.pinned ? 1 : 2);
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => tier(a) - tier(b) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+// Сколько карточек видно сразу, остальное открывает «Показать ещё»
+const INITIAL_POSTS = 3;
 ---
 
 <Base
@@ -15,186 +27,15 @@ import RightRail from '../components/RightRail.astro';
     <!-- ======================= MAIN FEED ======================= -->
     <main class="main">
       <div class="feed" id="feed">
-        <!-- Pinned post -->
-        <article class="post">
-          <div class="pinned">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5l-.8 6.2 4.3 3.5v2.3H6v-2.3l4.3-3.5z"/><path d="M12 15.5V21"/></svg>
-            <span>Закреплено</span>
-          </div>
-          <div class="post-body">
-            <header class="post-head post-head-stacked">
-              <div class="post-meta">
-                <a class="post-name" href="/author/">Twithor</a>
-                <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
-                  <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
-                  <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="post-handle">@twithor</span>
-                <span class="dot">·</span>
-                <time class="post-time" datetime="2026-11-23T09:40">18 мин</time>
-              </div>
-            </header>
-            <p class="post-text">Добро пожаловать в Twithor — блог Ильи Агарышева о разработке без SEO-шума: короткие заметки, код и разборы. Никаких «10 фреймворков, которые изменят всё». Только то, что реально пригодится в работе.</p>
-            <div class="actions">
-              <span class="actions-end">
-                <button class="action action-bookmark" type="button" aria-label="В закладки">
-                  <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
-                </button>
-                <button class="action action-share" type="button" aria-label="Поделиться">
-                  <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-                </button>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <!-- CSS post -->
-        <article class="post">
-          <a class="post-stretch" href="/post/css-has/" aria-label="Открыть пост"></a>
-          <div class="post-body">
-            <header class="post-head">
-              <h3 class="post-title">CSS :has() в продакшене</h3>
-              <time class="post-time" datetime="2026-11-23T09:46">12 мин</time>
-            </header>
-            <p class="post-text">CSS <code>:has()</code> перестал быть экзотикой. Карточка сама понимает, что внутри картинка, и перестраивает сетку без единого класса в разметке:</p>
-            <div class="code-card">
-              <div class="code-head">
-                <span class="code-lang">css</span>
-                <button class="code-copy" type="button">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5.5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1"/></svg>
-                  <span>Копировать</span>
-                </button>
-              </div>
-              <pre><code><span class="tk-key">.card</span><span class="tk-op">:has</span>(<span class="tk-op">&gt;</span> <span class="tk-key">img</span>) <span class="tk-op">{'{'}</span>
-  <span class="tk-prop">grid-template-columns</span><span class="tk-op">:</span> <span class="tk-num">120px</span> <span class="tk-num">1fr</span><span class="tk-op">;</span>
-  <span class="tk-prop">gap</span><span class="tk-op">:</span> <span class="tk-num">16px</span><span class="tk-op">;</span>
-<span class="tk-op">{'}'}</span>
-
-<span class="tk-key">.card:not</span>(<span class="tk-op">:has</span>(<span class="tk-key">img</span>)) <span class="tk-op">{'{'}</span> <span class="tk-prop">padding</span><span class="tk-op">:</span> <span class="tk-num">24px</span><span class="tk-op">;</span> <span class="tk-op">{'}'}</span></code></pre>
-            </div>
-            <div class="actions">
-              <span class="actions-end">
-                <button class="action action-bookmark" type="button" aria-label="В закладки">
-                  <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
-                </button>
-                <button class="action action-share" type="button" aria-label="Поделиться">
-                  <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-                </button>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Poll post -->
-        <article class="post">
-          <a class="post-stretch" href="/post/why-inp-grows/" aria-label="Открыть пост"></a>
-          <div class="post-body">
-            <header class="post-head">
-              <h3 class="post-title">Опрос: что влияет на DX в 2026</h3>
-              <time class="post-time" datetime="2026-11-23T09:20">38 мин</time>
-            </header>
-            <p class="post-text">Спор века: что реально влияет на DX в 2026-м?</p>
-            <div class="poll">
-              <div class="poll-option">
-                <span class="poll-fill" style="width:71%"></span>
-                <span class="poll-label">Скорость сборки и HMR</span>
-                <span class="poll-pct">71%</span>
-              </div>
-              <div class="poll-option">
-                <span class="poll-fill" style="width:29%"></span>
-                <span class="poll-label">Стабильность тулинга</span>
-                <span class="poll-pct">29%</span>
-              </div>
-              <p class="poll-meta">1 184 голоса · осталось 2 дня</p>
-            </div>
-            <div class="actions">
-              <span class="actions-end">
-                <button class="action action-bookmark" type="button" aria-label="В закладки">
-                  <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
-                </button>
-                <button class="action action-share" type="button" aria-label="Поделиться">
-                  <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-                </button>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <!-- TypeScript post -->
-        <article class="post">
-          <a class="post-stretch" href="/post/ts-satisfies/" aria-label="Открыть пост"></a>
-          <div class="post-body">
-            <header class="post-head">
-              <h3 class="post-title">satisfies — недооценённая фича TypeScript</h3>
-              <time class="post-time" datetime="2026-11-23T08:55">1 ч</time>
-            </header>
-            <p class="post-text"><code>satisfies</code> — самая недооценённая фича TypeScript. Проверка типа есть, а литералы никуда не пропадают:</p>
-            <div class="code-card">
-              <div class="code-head">
-                <span class="code-lang">ts</span>
-                <button class="code-copy" type="button">
-                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5.5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1"/></svg>
-                  <span>Копировать</span>
-                </button>
-              </div>
-              <pre><code><span class="tk-key">const</span> theme = {'{'}
-  accent: <span class="tk-str">"#1D9BF0"</span>,
-  radius: <span class="tk-num">12</span>,
-{'}'} <span class="tk-key">satisfies</span> <span class="tk-type">Theme</span><span class="tk-op">;</span>
-
-<span class="tk-com">// theme.accent: "#1D9BF0", а не string</span></code></pre>
-            </div>
-            <p class="post-text post-note">Автокомплит жив, <code>as const</code> больше не нужен.</p>
-            <div class="actions">
-              <span class="actions-end">
-                <button class="action action-bookmark" type="button" aria-label="В закладки">
-                  <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
-                </button>
-                <button class="action action-share" type="button" aria-label="Поделиться">
-                  <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-                </button>
-              </span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Link card post -->
-        <article class="post">
-          <a class="post-stretch" href="/post/why-inp-grows/" aria-label="Открыть пост"></a>
-          <div class="post-body">
-            <header class="post-head">
-              <h3 class="post-title">Почему INP растёт на ровном месте</h3>
-              <time class="post-time" datetime="2026-11-23T06:50">3 ч</time>
-            </header>
-            <p class="post-text">Написал разбор: почему INP растёт, когда «ничего не меняли». Спойлер: третий сторонний скрипт снова виноват.</p>
-            <a class="link-card" href="/post/why-inp-grows/">
-              <div class="link-media" aria-hidden="true">
-                <span class="link-glyph">&lt;/&gt;</span>
-              </div>
-              <div class="link-body">
-                <span class="link-domain">twithor.com</span>
-                <strong class="link-title">Почему INP растёт на ровном месте</strong>
-                <p class="link-desc">340 мс на клик, три виновных скрипта и один график, который всё объясняет.</p>
-              </div>
-            </a>
-            <div class="actions">
-              <span class="actions-end">
-                <button class="action action-bookmark" type="button" aria-label="В закладки">
-                  <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
-                </button>
-                <button class="action action-share" type="button" aria-label="Поделиться">
-                  <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-                </button>
-              </span>
-            </div>
-          </div>
-        </article>
+        {posts.map((post, i) => (
+          <FeedPost post={post} hidden={i >= INITIAL_POSTS} />
+        ))}
       </div>
 
       <button class="load-more" type="button">Показать ещё</button>
 
       <footer class="main-footer">
-        <p>Вы дочитали ленту. Дальше — только код.</p>
+        <p>Это конец страницы.</p>
         <p>© 2026 Twithor</p>
       </footer>
     </main>
@@ -202,3 +43,40 @@ import RightRail from '../components/RightRail.astro';
     <RightRail />
   </div>
 </Base>
+
+<script>
+  const feed = document.getElementById('feed');
+  const loadMore = document.querySelector<HTMLButtonElement>('.load-more');
+
+  // «Показать ещё»: раскрываем до 3 скрытых карточек за клик,
+  // когда скрытых не осталось — прячем кнопку.
+  // Блюрим после клика, чтобы пробел не «прожимал» кнопку повторно.
+  const BATCH = 3;
+  loadMore?.addEventListener('click', () => {
+    const hidden = feed?.querySelectorAll('article.post[hidden]');
+    if (!hidden) return;
+    const batch = [...hidden].slice(0, BATCH);
+    batch.forEach((post) => post.removeAttribute('hidden'));
+    loadMore.blur();
+    if (!feed?.querySelector('article.post[hidden]')) loadMore.hidden = true;
+  });
+
+  // Кнопка «Копировать» на сниппетах в ленте (закладки тогглит глобальный модуль в Base)
+  feed?.addEventListener('click', async (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.code-copy');
+    const pre = button?.closest('.code-card')?.querySelector('pre');
+    if (!button || !pre) return;
+    try {
+      await navigator.clipboard.writeText(pre.innerText);
+    } catch {
+      return;
+    }
+    const label = button.querySelector('span');
+    if (!label) return;
+    const previous = label.textContent;
+    label.textContent = 'Скопировано';
+    setTimeout(() => {
+      label.textContent = previous;
+    }, 2000);
+  });
+</script>

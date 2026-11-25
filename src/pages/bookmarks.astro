@@ -1,7 +1,25 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import RightRail from '../components/RightRail.astro';
+import { formatDate } from '../lib/feed';
+
+// Манифест для клиентского рендера: страница статическая,
+// а актуальный список выбирается из localStorage на клиенте.
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const manifest = posts.map((post) => ({
+  id: post.id,
+  title: post.data.snippet?.title ?? post.data.title,
+  desc: post.data.snippet?.text ?? post.data.description,
+  date: formatDate(post.data.pubDate),
+  iso: post.data.pubDate.toISOString(),
+}));
+
+// </script> в контенте может закрыть тег — экранируем на всякий случай
+const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
 ---
 
 <Base
@@ -23,47 +41,83 @@ import RightRail from '../components/RightRail.astro';
       </header>
 
       <!-- ======================= BOOKMARKS LIST ======================= -->
-      <div class="bookmarks-list">
-        <article class="snippet">
-          <a class="post-stretch" href="/post/css-has/" aria-label="Открыть пост"></a>
-          <div class="snippet-row">
-            <h3 class="snippet-title">CSS :has() в продакшене</h3>
-            <time class="snippet-date" datetime="2026-11-23">23 ноя</time>
-          </div>
-          <p class="snippet-desc">CSS :has() перестал быть экзотикой. Карточка сама понимает, что внутри картинка, и перестраивает сетку без единого класса в разметке.</p>
-          <div class="actions">
-            <span class="actions-end">
-              <button class="action action-bookmark" type="button" aria-label="Убрать из закладок">
-                <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
-              </button>
-              <button class="action action-share" type="button" aria-label="Поделиться">
-                <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-              </button>
-            </span>
-          </div>
-        </article>
+      <div class="bookmarks-list" id="bookmarks-list"></div>
 
-        <article class="snippet">
-          <a class="post-stretch" href="/post/why-inp-grows/" aria-label="Открыть пост"></a>
-          <div class="snippet-row">
-            <h3 class="snippet-title">Почему INP растёт на ровном месте</h3>
-            <time class="snippet-date" datetime="2026-11-23">23 ноя</time>
-          </div>
-          <p class="snippet-desc">Написал разбор: почему INP растёт, когда «ничего не меняли». Спойлер: третий сторонний скрипт снова виноват.</p>
-          <div class="actions">
-            <span class="actions-end">
-              <button class="action action-bookmark" type="button" aria-label="Убрать из закладок">
-                <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
-              </button>
-              <button class="action action-share" type="button" aria-label="Поделиться">
-                <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
-              </button>
-            </span>
-          </div>
-        </article>
-      </div>
+      <button class="load-more" id="bookmarks-more" type="button" hidden>Показать ещё</button>
+
+      <footer class="main-footer" id="bookmarks-footer" hidden>
+        <p>Это конец страницы.</p>
+        <p>© 2026 Twithor</p>
+      </footer>
+
+      <footer class="main-footer" id="bookmarks-empty" hidden>
+        <p>Закладок пока нет.</p>
+        <p>Тыкни «В закладки» под постом в ленте — он появится здесь.</p>
+      </footer>
     </main>
 
     <RightRail />
   </div>
+
+  <script type="application/json" id="bookmarks-manifest" set:html={manifestJson} />
+
+  <script>
+    import { getBookmarks } from '../scripts/bookmarks';
+
+    const manifest = JSON.parse(document.getElementById('bookmarks-manifest').textContent);
+    const list = document.getElementById('bookmarks-list');
+    const empty = document.getElementById('bookmarks-empty');
+    const footer = document.getElementById('bookmarks-footer');
+    const more = document.getElementById('bookmarks-more');
+
+    const esc = (s) =>
+      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const itemHtml = (item) => `
+      <article class="snippet" data-post-id="${esc(item.id)}">
+        <a class="post-stretch" href="/post/${esc(item.id)}/" aria-label="${esc(item.title)}"></a>
+        <div class="snippet-row">
+          <h3 class="snippet-title">${esc(item.title)}</h3>
+        </div>
+        <p class="snippet-desc">${esc(item.desc)}</p>
+        <div class="actions">
+          <time class="post-date" datetime="${item.iso}">${esc(item.date)}</time>
+          <span class="actions-end">
+            <button class="action action-bookmark is-saved" type="button" aria-pressed="true" aria-label="Убрать из закладок">
+              <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
+            </button>
+            <button class="action action-share" type="button" aria-label="Поделиться">
+              <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4"/><path d="m8 8 4-4 4 4"/><path d="M5 14v5.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg></span>
+            </button>
+          </span>
+        </div>
+      </article>`;
+
+    function render() {
+      const saved = getBookmarks();
+      const items = manifest.filter((item) => saved.includes(item.id));
+
+      // Первые 6 видны, остальное открывает «Показать ещё»
+      list.innerHTML = items.map(itemHtml).join('');
+      [...list.children].forEach((card, i) => {
+        card.hidden = i >= 6;
+      });
+
+      more.hidden = items.length <= 6;
+      footer.hidden = items.length === 0;
+      empty.hidden = items.length > 0;
+    }
+
+    // Клик по закладке меняет только окрас кнопки —
+    // состав карточек обновится после перезагрузки страницы.
+    // «Показать ещё»: до 6 карточек за клик, блюр — чтобы пробел не прожимал кнопку.
+    more.addEventListener('click', () => {
+      const hidden = [...list.querySelectorAll('.snippet[hidden]')];
+      hidden.slice(0, 6).forEach((card) => card.removeAttribute('hidden'));
+      more.blur();
+      if (!list.querySelector('.snippet[hidden]')) more.hidden = true;
+    });
+
+    render();
+  </script>
 </Base>

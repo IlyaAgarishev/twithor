@@ -2,7 +2,21 @@
 title: "satisfies — самая недооценённая фича TypeScript"
 description: "Проверка типа есть, а литералы никуда не пропадают: автокомплит жив, as const больше не нужен."
 pubDate: 2026-11-23
+category: "Разработка"
 tags: ["TypeScript"]
+snippet:
+  title: "satisfies — недооценённая фича TypeScript"
+  text: "`satisfies` — самая недооценённая фича TypeScript. Проверка типа есть, а литералы никуда не пропадают:"
+  media:
+    type: code
+    lang: ts
+    code: |
+      const theme = {
+        accent: "#1D9BF0",
+        radius: 12,
+      } satisfies Theme;
+
+      // theme.accent: "#1D9BF0", а не string
 ---
 import CodeCard from '../../components/react/CodeCard';
 

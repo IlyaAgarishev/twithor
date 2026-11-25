@@ -110,5 +110,9 @@ const ogImage = new URL(image, Astro.site);
         <span class="avatar av-me avatar-xs">ВЫ</span>
       </a>
     </nav>
+    <script>
+      import { initBookmarks } from '../scripts/bookmarks';
+      initBookmarks();
+    </script>
   </body>
 </html>

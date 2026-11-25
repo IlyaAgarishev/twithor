@@ -5,6 +5,12 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   site: 'https://twithor.com',
+  markdown: {
+    shikiConfig: {
+      // Единая тема кода для постов и сниппетов в ленте (lib/feed.ts)
+      theme: 'github-dark-default',
+    },
+  },
   integrations: [
     react(),
     mdx(),

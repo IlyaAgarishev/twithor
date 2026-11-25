@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { formatDate, readingMinutes } from '../../lib/feed';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import CodeCard from '../../components/react/CodeCard';
@@ -15,9 +16,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
-const words = post.body ? post.body.split(/\s+/).length : 0;
-const minutes = Math.max(1, Math.round(words / 200));
-const dateFmt = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' }).format(post.data.pubDate);
+const minutes = readingMinutes(post.body);
 ---
 
 <Base
@@ -27,12 +26,13 @@ const dateFmt = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short
   type="article"
 >
   <main class="post-page">
-    <article>
+    <article data-post-id={post.id}>
       <div class="article-sub">
         <a class="page-back" href="/" aria-label="Назад на главную">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
         </a>
-        <span>{dateFmt} · {minutes} мин чтения</span>
+        <span>{formatDate(post.data.pubDate)} · {minutes} мин чтения</span>
+        <span class="article-cat">{post.data.category}</span>
       </div>
 
       <h1 class="article-title">{post.data.title}</h1>

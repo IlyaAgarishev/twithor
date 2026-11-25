@@ -221,7 +221,7 @@ svg {
 }
 
 .nav-link:hover {
-  background: var(--surface-hover);
+  background: #ececeb;
 }
 
 .nav-link.is-active {
@@ -423,7 +423,7 @@ a.avatar:hover {
 
 .post-title {
   margin: 0;
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.3px;
@@ -509,6 +509,34 @@ a.avatar:hover {
 
 .post-note {
   margin-top: 10px;
+}
+
+/* Скрытые карточки ленты (открывает «Показать ещё») */
+
+[hidden] {
+  display: none !important;
+}
+
+/* Медиа в сниппете ленты.
+   Баннер всегда на всю ширину карточки, высота едет пропорционально.
+   Лимит 260px — предохранитель для нестандартных пропорций: упёршись
+   в него, object-fit: cover мягко кадрирует (без сплющивания).
+   Рекомендованный размер исходника — 490×211. */
+
+.feed-media {
+  margin: 12px 0 0;
+}
+
+.feed-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  object-fit: cover;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-sm);
 }
 
 .post-tags {
@@ -775,7 +803,16 @@ a.avatar:hover {
   justify-content: flex-end;
   gap: 2px;
   margin-top: 9px;
-  margin-left: -9px;
+}
+
+/* Дата в сниппете: слева в строке действий, выравнивается дефолтно по паддингу карточки */
+
+.post-date {
+  margin-left: 2px;
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
 }
 
 .action {
@@ -806,17 +843,38 @@ a.avatar:hover {
 }
 
 .action-reply:hover,
-.action-views:hover,
-.action-bookmark:hover,
-.action-share:hover {
+.action-views:hover {
   color: var(--accent);
 }
 
 .action-reply:hover .action-icon,
-.action-views:hover .action-icon,
-.action-bookmark:hover .action-icon,
-.action-share:hover .action-icon {
+.action-views:hover .action-icon {
   background: var(--accent-soft);
+}
+
+.action-bookmark:hover {
+  color: #a72131;
+}
+
+.action-bookmark:hover .action-icon {
+  background: rgba(167, 33, 49, 0.12);
+}
+
+/* Закладка сохранена — залитая иконка */
+.action-bookmark.is-saved {
+  color: #a72131;
+}
+
+.action-bookmark.is-saved .icon {
+  fill: currentColor;
+}
+
+.action-share:hover {
+  color: #a72131;
+}
+
+.action-share:hover .action-icon {
+  background: rgba(167, 33, 49, 0.12);
 }
 
 .action-repost:hover {
@@ -853,17 +911,20 @@ a.avatar:hover {
 }
 
 .load-more {
-  width: 100%;
+  width: calc(100% - 32px);
+  margin: 0 16px;
   padding: 16px;
   border: 0;
+  border-radius: 12px;
   background: transparent;
-  color: var(--accent);
+  color: #0f1419;
   font-size: 14px;
   font-weight: 700;
+  transition: background-color 0.18s ease;
 }
 
 .load-more:hover {
-  background: var(--surface);
+  background: #ececeb;
 }
 
 .main-footer {
@@ -1027,7 +1088,7 @@ a.avatar:hover {
 
 .trend:hover,
 .who-row:hover {
-  background: var(--surface-hover);
+  background: #ececeb;
 }
 
 .trend-cat,
@@ -1376,10 +1437,6 @@ a.avatar:hover {
     font-size: 14px;
   }
 
-  .actions {
-    margin-left: -7px;
-  }
-
   .action-icon {
     width: 30px;
     height: 30px;
@@ -1452,7 +1509,7 @@ a.avatar:hover {
 }
 
 .page-back:hover {
-  background: var(--surface-hover);
+  background: #ececeb;
 }
 
 .page-head h1 {
@@ -1487,8 +1544,11 @@ a.avatar:hover {
   z-index: 1;
 }
 
-/* Interactive elements stay above the stretched link */
+/* Interactive elements stay above the stretched link.
+   Сам пост-оверлей (.post-stretch) из правила исключён — он должен остаться
+   абсолютным на всю карточку, иначе клик по ней не ведёт в статью. */
 .post-body :is(a, button),
+.snippet :is(a, button):not(.post-stretch),
 .post > .avatar {
   position: relative;
   z-index: 2;
@@ -1655,20 +1715,11 @@ a.avatar:hover {
 
 /* Bookmarks page */
 
-/* Закладка внутри сохранённого сниппета — «активная» */
-.bookmarks-list .action-bookmark {
-  color: var(--accent);
-}
-
-.bookmarks-list .action-bookmark .icon {
-  fill: var(--accent);
-}
-
 /* Миниатюрные сниппеты закладок */
 
 .snippet {
   position: relative;
-  margin: 14px 16px 0;
+  margin: 14px 16px 18px;
   padding: 13px 14px 6px;
   border: 3px solid var(--border);
   border-radius: 16px;
@@ -1678,7 +1729,7 @@ a.avatar:hover {
 }
 
 .snippet:hover {
-  background: var(--bg);
+  background: transparent;
 }
 
 .snippet-row {
@@ -1694,13 +1745,6 @@ a.avatar:hover {
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.2px;
-}
-
-.snippet-date {
-  flex: 0 0 auto;
-  color: var(--muted);
-  font-size: 12px;
-  white-space: nowrap;
 }
 
 .snippet-desc {
@@ -1741,6 +1785,12 @@ a.avatar:hover {
 .article-sub .page-back .icon {
   width: 18px;
   height: 18px;
+}
+
+/* Категория — прижата к правому краю строки */
+
+.article-cat {
+  margin-left: auto;
 }
 
 .article-title {
@@ -1805,7 +1855,7 @@ a.avatar:hover {
   margin: 8px 0;
 }
 
-.article-body code {
+.article-body :not(pre) > code {
   padding: 2px 5px;
   border: 1px solid var(--border);
   border-radius: 5px;
@@ -1832,6 +1882,7 @@ a.avatar:hover {
 .article-figure img {
   display: block;
   width: 100%;
+  height: auto;
   border: 2px solid var(--border);
   border-radius: 14px;
   background: var(--surface-hover);
