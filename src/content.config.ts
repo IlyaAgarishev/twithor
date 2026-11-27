@@ -33,12 +33,15 @@ const posts = defineCollection({
     z.object({
       title: z.string(),
       description: z.string(),
+      // Лид статьи под заголовком (HTML разрешён). Не задан -> берём description.
+      lead: z.string().optional(),
       pubDate: z.coerce.date(),
-      // Категория поста (например «Разработка») — показывается в шапке поста справа
+      // Категория поста (например «Разработка») — показывается в трендах
       category: z.string(),
-      tags: z.array(z.string()).default([]),
       // Закреп — пост поднимается наверх ленты, сразу после приветственной карточки
       pinned: z.boolean().default(false),
+      // Тренд — пост попадает в блок «В тренде» (максимум 3 таких поста)
+      trend: z.boolean().default(false),
       // Карточка-закреп: бейдж «Закреплено», шапка с автором вместо заголовка,
       // всегда самый первый пост ленты
       welcome: z.boolean().default(false),

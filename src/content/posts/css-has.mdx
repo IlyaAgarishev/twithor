@@ -3,20 +3,14 @@ title: "CSS :has() перестал быть экзотикой"
 description: "Карточка сама понимает, что внутри картинка, и перестраивает сетку без единого класса в разметке."
 pubDate: 2026-11-23
 category: "Разработка"
-tags: ["CSS", "Frontend"]
+trend: true
 snippet:
   title: "CSS :has() в продакшене"
   text: "CSS `:has()` перестал быть экзотикой. Карточка сама понимает, что внутри картинка, и перестраивает сетку без единого класса в разметке:"
   media:
-    type: code
-    lang: css
-    code: |
-      .card:has(> img) {
-        grid-template-columns: 120px 1fr;
-        gap: 16px;
-      }
-
-      .card:not(:has(img)) { padding: 24px; }
+    type: image
+    image: "../../assets/me_but_gif.gif"
+    alt: "Гифка: я и этот проект"
 ---
 import CodeCard from '../../components/react/CodeCard';
 

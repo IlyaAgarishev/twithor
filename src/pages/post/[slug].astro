@@ -44,11 +44,15 @@ const shareLinks = {
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
         </a>
         <span>{formatDate(post.data.pubDate)} · {minutes} мин чтения</span>
-        <span class="article-cat">{post.data.category}</span>
+        {post.data.trend && (
+          <span class="article-trend" role="img" aria-label="Тренд" title="Это трендовая статья">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          </span>
+        )}
       </div>
 
       <h1 class="article-title">{post.data.title}</h1>
-      <p class="article-lead">{post.data.description}</p>
+      <p class="article-lead" set:html={post.data.lead ?? post.data.description} />
 
       {post.data.cover && (
         <figure class="article-cover">
@@ -68,11 +72,6 @@ const shareLinks = {
       </div>
 
       <footer class="article-foot">
-        <div class="post-tags article-tags">
-          {post.data.tags.map((tag) => (
-            <a class="hashtag" href="#">#{tag}</a>
-          ))}
-        </div>
         <div class="actions article-actions">
           <span class="actions-end">
             <button class="action action-bookmark" type="button" aria-label="В закладки">

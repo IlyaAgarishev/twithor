@@ -1,0 +1,44 @@
+---
+// Каркас текстовых страниц (О проекте, Правила, Конфиденциальность, Доступность):
+// та же типографика, что у статей — подзаголовок со стрелкой «назад»,
+// заголовок, лид и тело на подложке .post-page.
+import Base from './Base.astro';
+
+interface Props {
+  /** Полный <title> в шапке браузера */
+  title: string;
+  /** Крупный h1 на странице */
+  heading: string;
+  /** Подпись рядом со стрелкой «назад» */
+  label: string;
+  /** Подзаголовок под h1. Он же description в <head>, если не задан отдельно */
+  lead: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, heading, label, lead, description, noindex = false } = Astro.props;
+---
+
+<Base title={title} description={description ?? lead} noindex={noindex}>
+  <main class="post-page">
+    <div class="article-sub">
+      <a class="page-back" href="/" aria-label="Назад на главную">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
+      </a>
+      <span>{label}</span>
+    </div>
+
+    <h1 class="article-title">{heading}</h1>
+    <p class="article-lead" set:html={lead} />
+
+    <div class="article-body">
+      <slot />
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <p>a Ilya Agarishev production.</p>
+    <p>Twithor © 2026</p>
+  </footer>
+</Base>

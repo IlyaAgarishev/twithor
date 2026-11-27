@@ -1,4 +1,7 @@
 import { codeToHtml } from 'shiki';
+import type { CollectionEntry } from 'astro:content';
+
+type Post = CollectionEntry<'posts'>;
 
 const MONTHS_GENITIVE = [
   'Января',
@@ -21,10 +24,26 @@ export function formatDate(date: Date): string {
   return `${date.getUTCDate()} ${MONTHS_GENITIVE[date.getUTCMonth()]}, ${date.getUTCFullYear()}`;
 }
 
-/** Время чтения: ~200 слов в минуту, минимум 1. */
+/**
+ * Время чтения статьи. Считается на билде, в браузере не работает.
+ * Прозу считаем по ~170 слов/мин (норма для русского текста),
+ * код-блоки — отдельно построчно: ~3 сек на строку.
+ * Import/export-строки MDX из словесного подсчёта исключены — их никто не читает.
+ */
 export function readingMinutes(body: string | undefined): number {
-  const words = body ? body.split(/\s+/).length : 0;
-  return Math.max(1, Math.round(words / 200));
+  if (!body) return 1;
+
+  const codeFences = body.match(/```[\s\S]*?```/g) ?? [];
+  const codeLines = codeFences.join('\n').split('\n').length;
+
+  const prose = body
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/^(import|export) .*$/gm, '');
+
+  const words = prose.split(/\s+/).filter(Boolean).length;
+  const seconds = (words / 170) * 60 + codeLines * 3;
+
+  return Math.max(1, Math.ceil(seconds / 60));
 }
 
 /**
@@ -37,6 +56,17 @@ export function relativeTime(date: Date, now = new Date()): string {
   const hours = Math.round(minutes / 60);
   if (hours < 24) return `${hours} ч`;
   return `${Math.round(hours / 24)} дн`;
+}
+
+/**
+ * Тренды для блока «В тренде»: посты с trend:true, максимум 3 (может быть 1–2).
+ * Пока постов с трендом нет — берём последние 3 статьи (закреп не считаем).
+ */
+export function pickTrends(posts: Post[], limit = 3): Post[] {
+  const sorted = [...posts].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const marked = sorted.filter((post) => post.data.trend && !post.data.welcome);
+  if (marked.length) return marked.slice(0, limit);
+  return sorted.filter((post) => !post.data.welcome).slice(0, limit);
 }
 
 /**
