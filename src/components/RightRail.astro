@@ -1,9 +1,16 @@
 ---
 // Правая колонка: промо автора, тренды, кого читать
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { pickTrends, readingMinutes } from '../lib/feed';
 import danAbramov from '../assets/dan_abramov.jpg';
 import slavaEgorov from '../assets/slava_egorov.png';
 import media1 from '../assets/media_1.jpg';
+
+// Тренды привязаны к статьям: посты с trend:true (максимум 3),
+// пока таких нет — последние 3 статьи. Черновики не участвуют.
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+const trends = pickTrends(posts);
 ---
 
 <aside class="rightbar">
@@ -29,21 +36,13 @@ import media1 from '../assets/media_1.jpg';
 
   <section class="card" id="trends">
     <h2>В тренде</h2>
-    <a class="trend" href="#">
-      <span class="trend-cat">Технологии · в тренде</span>
-      <strong class="trend-name">#TypeScript</strong>
-      <span class="trend-count">8 731 пост</span>
-    </a>
-    <a class="trend" href="#">
-      <span class="trend-cat">Разработка · в тренде</span>
-      <strong class="trend-name">Vite 7</strong>
-      <span class="trend-count">4 210 постов</span>
-    </a>
-    <a class="trend" href="#">
-      <span class="trend-cat">Разработка · в тренде</span>
-      <strong class="trend-name">Core Web Vitals</strong>
-      <span class="trend-count">2 986 постов</span>
-    </a>
+    {trends.map((post) => (
+      <a class="trend" href={`/post/${post.id}/`}>
+        <span class="trend-cat">{post.data.category}</span>
+        <strong class="trend-name">{post.data.title}</strong>
+        <span class="trend-time">{readingMinutes(post.body)} мин чтения</span>
+      </a>
+    ))}
   </section>
 
   <section class="card" id="authors">
@@ -87,11 +86,11 @@ import media1 from '../assets/media_1.jpg';
   </section>
 
   <footer class="rail-footer">
-    <a href="#">О проекте</a>
-    <a href="#">Правила</a>
-    <a href="#">Помощь</a>
-    <a href="#">Конфиденциальность</a>
-    <a href="#">Cookies</a>
+    <a href="/about/">О проекте</a>
+    <a href="/rules/">Правила</a>
+    <a href="/contacts/">Контакты</a>
+    <a href="/privacy/">Конфиденциальность</a>
+    <a href="/accessibility/">Специальные возможности</a>
     <span>© 2026 Twithor</span>
   </footer>
 </aside>

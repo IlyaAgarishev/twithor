@@ -41,20 +41,33 @@ html {
 body {
   margin: 0;
   background-color: #fafafa;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
-    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-  background-attachment: fixed;
-  background-size:
-    auto,
-    8px 8px,
-    8px 8px;
   color: var(--text);
   font-family: var(--font);
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Фон «бумаги» (шум + клетка) — отдельным fixed-слоем под контентом.
+   В отличие от background-attachment: fixed этот слой растеризуется один раз
+   и живёт в композиторе: hover и скролл не заставляют браузер перерисовывать
+   его заново (раньше из-за этого проседал FPS при движении мыши). */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #fafafa;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size:
+    auto,
+    8px 8px,
+    8px 8px;
 }
 
 button,
@@ -119,28 +132,46 @@ svg {
   min-height: 100vh;
 }
 
-/* Site header — «бумажный» фон как у страницы (сетка fixed, швов нет) */
+/* Site header — «бумажный» фон как у страницы. Хедер sticky и всегда прижат
+   к верху вьюпорта, поэтому обычный фон внутри него всегда совпадает с
+   fixed-слоем body — швов нет, а пере-растеризаций на скролле нет. */
 
 .site-header {
   position: sticky;
   z-index: 40;
   top: 0;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background-color: #fafafa;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
     linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
     linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-  background-attachment: fixed;
   background-size:
     auto,
     8px 8px,
     8px 8px;
 }
 
-/* При скролле плавно проявляется мягкая тень снизу, наверху — исчезает */
+/* При скролле плавно проявляется мягкая тень снизу, наверху — исчезает.
+   Анимируем opacity ::after с заготовленной тенью: это композитное свойство,
+   скролл-таймлайн крутится без перерисовок box-shadow на main thread. */
 
 @supports (animation-timeline: scroll()) {
-  .site-header {
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    box-shadow:
+      0 1px 2px rgba(15, 20, 25, 0.06),
+      0 10px 24px -12px rgba(15, 20, 25, 0.18);
     animation: header-shadow linear both;
     animation-timeline: scroll(root block);
     animation-range: 0 60px;
@@ -149,9 +180,7 @@ svg {
 
 @keyframes header-shadow {
   to {
-    box-shadow:
-      0 1px 2px rgba(15, 20, 25, 0.06),
-      0 10px 24px -12px rgba(15, 20, 25, 0.18);
+    opacity: 1;
   }
 }
 
@@ -240,6 +269,13 @@ svg {
 .nav-link .icon {
   width: 25px;
   height: 25px;
+}
+
+/* «В тренде» в сайдбаре — только на компактных ширинах (≤1200px), где правой
+   колонки с трендами нет. На широком десктопе тренды видны в правой колонке. */
+
+.nav-trending {
+  display: none;
 }
 
 .compose,
@@ -500,6 +536,9 @@ a.avatar:hover {
 }
 
 .post-text code {
+  /* Инлайновый код не переносится внутри токена («aria-» / «current="page"») —
+     чип целиком уходит на новую строку. Код-блоки здесь не внутри .post-text. */
+  white-space: nowrap;
   padding: 2px 5px;
   border: 1px solid var(--border);
   border-radius: 5px;
@@ -539,13 +578,6 @@ a.avatar:hover {
   border-radius: 14px;
   background: var(--surface-hover);
   box-shadow: var(--shadow-sm);
-}
-
-.post-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px 9px;
-  margin-top: 7px;
 }
 
 .hashtag,
@@ -1191,7 +1223,7 @@ a.avatar:hover {
 }
 
 .trend-cat,
-.trend-count {
+.trend-time {
   color: var(--muted);
   font-size: 11.5px;
 }
@@ -1348,6 +1380,10 @@ a.avatar:hover {
 
   .nav {
     align-items: center;
+  }
+
+  .nav-trending {
+    display: inline-flex;
   }
 
   .nav-link {
@@ -1585,6 +1621,10 @@ a.avatar:hover {
     padding: 13px 12px 10px;
   }
 
+  .page-main .card {
+    margin: 12px 12px 0;
+  }
+
   .post:has(.pinned) {
     padding-top: 35px;
   }
@@ -1656,6 +1696,39 @@ a.avatar:hover {
 
 .page-main {
   grid-column: 2;
+}
+
+/* Карточки на страничных лентах (тренды) — те же боковые отступы, что у постов */
+
+.page-main .card {
+  margin: 14px 16px 0;
+}
+
+/* Блок трендов на /trending/: без рамки и фона — просто список над «Кого читать» */
+
+.trends-card {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-top: 0;
+}
+
+/* Скруглённый hover у трендов — только на странице /trending/,
+   в правой колонке строки прижаты к краям карточки, там подсветка квадратная */
+
+.page-main .trend {
+  border-radius: 12px;
+}
+
+/* Иконка-график после заголовка «В тренде» */
+
+.page-head h1 .icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  vertical-align: -3px;
+  color: var(--text);
 }
 
 .page-head {
@@ -1858,6 +1931,11 @@ a.avatar:hover {
   color: var(--text);
 }
 
+/* «github» в строке подписчиков: обычная ссылка с родным подчёркиванием */
+.profile-github {
+  text-decoration: underline;
+}
+
 @media (max-width: 500px) {
   .profile-banner {
     height: 140px;
@@ -1937,12 +2015,14 @@ a.avatar:hover {
   -webkit-line-clamp: 2;
 }
 
-/* Кнопка закладки — правый нижний угол, нижний край иконки на уровне
-   нижней строки описания (bottom = нижнему паддингу карточки) */
+/* Кнопка закладки — правый нижний угол. bottom подобран так, чтобы видимый
+   глиф закладки стоял на базовой линии последней строки описания:
+   внутри 33px круга глиф (18px svg) заканчивается на ~9.75px выше его края,
+   поэтому от 16px паддинга карточки отнимаем эту разницу */
 .bookmarks-list .snippet .action-bookmark {
   position: absolute;
   right: 8px;
-  bottom: 16px;
+  bottom: 9px;
 }
 
 /* Post page (article) — широкая колонка на всю страницу */
@@ -1974,10 +2054,18 @@ a.avatar:hover {
   height: 18px;
 }
 
-/* Категория — прижата к правому краю строки */
+/* Огонёк у трендовых статей — сразу после «N мин чтения» в шапке */
 
-.article-cat {
-  margin-left: auto;
+.article-trend {
+  display: inline-flex;
+  align-items: center;
+}
+
+.article-trend .icon {
+  width: 16px;
+  height: 16px;
+  fill: #f59336;
+  stroke: #a72131;
 }
 
 .article-title {
@@ -1993,6 +2081,16 @@ a.avatar:hover {
   color: var(--muted);
   font-size: 19px;
   line-height: 1.5;
+}
+
+/* Ссылки внутри лида (например, имя автора на /about/) — акцентные */
+
+.article-lead a {
+  color: var(--accent);
+}
+
+.article-lead a:hover {
+  text-decoration: underline;
 }
 
 .article-cover {
@@ -2043,6 +2141,8 @@ a.avatar:hover {
 }
 
 .article-body :not(pre) > code {
+  /* Как и в ленте: инлайновый код не рвётся посреди токена при переносе строк */
+  white-space: nowrap;
   padding: 2px 5px;
   border: 1px solid var(--border);
   border-radius: 5px;
@@ -2060,6 +2160,16 @@ a.avatar:hover {
   padding: 2px 0 2px 18px;
   border-left: 3px solid var(--accent);
   color: var(--muted);
+}
+
+/* Ссылки внутри статей — акцентные, читаются как ссылки */
+
+.article-body a {
+  color: var(--accent);
+}
+
+.article-body a:hover {
+  text-decoration: underline;
 }
 
 .article-figure {
@@ -2083,18 +2193,42 @@ a.avatar:hover {
   text-align: center;
 }
 
+/* Крупные отступы вокруг гифки в закрепе */
+.article-figure-gif {
+  margin: 40px 0;
+}
+
+/* Ролики YouTube в статьях: адаптивный 16:9 */
+
+.article-video {
+  margin: 26px 0;
+}
+
+.article-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.article-video figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+
 .article-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   margin-top: 34px;
   padding-top: 16px;
   border-top: 2px solid var(--border);
-}
-
-.article-tags {
-  margin: 0;
 }
 
 .article-actions {
@@ -2116,6 +2250,34 @@ a.avatar:hover {
 
   .article-body {
     font-size: 15px;
+  }
+}
+
+/* Страница «Контакты»: строка «email + кнопка копирования» внутри тела статьи.
+   Кнопка — та же .modal-copy, что в модалке «Написать автору». */
+
+.contacts-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.contacts-email a,
+a.contacts-link {
+  color: var(--accent);
+}
+
+.contacts-email a:hover,
+a.contacts-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .contacts-email {
+    font-size: 16px;
   }
 }
 
@@ -2166,12 +2328,21 @@ a.avatar:hover {
   }
 }
 
+/* Модалка: колонка из двух рядов — телеграм и почта.
+   Кнопка копирования лежит в ряду почты (.modal-email-row) и выровнена по ней. */
+
 .modal-email {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+}
+
+.modal-email-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  padding: 18px 20px;
 }
 
 .modal-alt {
@@ -2199,12 +2370,12 @@ a.avatar:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   flex: 0 0 auto;
   padding: 0;
   border: 0;
-  border-radius: 9px;
+  border-radius: 8px;
   background: rgba(29, 155, 240, 0.14);
   color: var(--accent);
   cursor: pointer;
@@ -2234,8 +2405,8 @@ a.avatar:hover {
 }
 
 .modal-copy .icon {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 .modal-copy-wrap {

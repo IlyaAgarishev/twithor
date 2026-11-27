@@ -1,0 +1,69 @@
+---
+// Контакты: текстовая страница с телеграмом и email автора (с кнопкой копирования —
+// та же кнопка, что в модалке «Написать автору», WriteModal.tsx).
+import TextPage from '../layouts/TextPage.astro';
+
+const EMAIL = 'ilyagarishev@gmail.com';
+---
+
+<TextPage
+  title="Контакты — Twithor"
+  heading="Контакты"
+  label="Контакты"
+  lead="По вопросам сотрудничества писать сюда:"
+>
+  <p class="contacts-email">
+    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    <span class="modal-copy-wrap">
+      <button class="modal-copy" type="button" data-copy-email aria-label="Скопировать email">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="9" y="9" width="11" height="11" rx="2" />
+          <path d="M5.5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1" />
+        </svg>
+      </button>
+    </span>
+  </p>
+
+  <p>
+    Код и проекты —
+    <a class="contacts-link" href="https://github.com/IlyaAgarishev" target="_blank" rel="noopener">
+      github.com/IlyaAgarishev
+    </a>.
+  </p>
+</TextPage>
+
+<script>
+  import { copyToClipboard } from '../scripts/clipboard';
+
+  // Копирование email — то же поведение, что у кнопки в модалке:
+  // кнопка зелёная и заблокирована, из неё вылетает плашка «Email скопирован».
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+
+  if (btn) {
+    btn.addEventListener('click', async () => {
+      const wrap = btn.closest('.modal-copy-wrap');
+      const link = btn.closest('.contacts-email')?.querySelector<HTMLAnchorElement>('a');
+      if (!link) return;
+
+      const ok = await copyToClipboard(link.textContent ?? '');
+      if (!ok) return;
+
+      btn.classList.add('is-copied');
+      btn.disabled = true;
+
+      if (wrap) {
+        const flash = document.createElement('span');
+        flash.className = 'copy-flash';
+        flash.setAttribute('aria-hidden', 'true');
+        flash.textContent = 'Email скопирован';
+        wrap.appendChild(flash);
+        setTimeout(() => flash.remove(), 1700);
+      }
+
+      setTimeout(() => {
+        btn.classList.remove('is-copied');
+        btn.disabled = false;
+      }, 1700);
+    });
+  }
+</script>

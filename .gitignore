@@ -2,3 +2,6 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+# Front Matter CMS: локальная база медиа-файлов
+.frontmatter/database/

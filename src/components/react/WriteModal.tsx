@@ -70,28 +70,30 @@ export default function WriteModal({ variant = 'primary' }: Props) {
         <label className="modal-overlay" onClick={() => setOpen(false)} aria-label="Закрыть окно" />
         <div className="modal-dialog" role="dialog" aria-modal="true" aria-label="Email автора">
           <div className="modal-email">
-            <p className="modal-alt">
-              Связь: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            </p>
-            <span className="modal-copy-wrap">
-              <button
-                className={`modal-copy${copied ? ' is-copied' : ''}`}
-                type="button"
-                onClick={copyEmail}
-                disabled={copied}
-                aria-label="Скопировать email"
-              >
-                <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="9" y="9" width="11" height="11" rx="2" />
-                  <path d="M5.5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1" />
-                </svg>
-              </button>
-              {flash && (
-                <span className="copy-flash" aria-hidden="true">
-                  Email скопирован
-                </span>
-              )}
-            </span>
+            <div className="modal-email-row">
+              <p className="modal-alt">
+                Почта: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              </p>
+              <span className="modal-copy-wrap">
+                <button
+                  className={`modal-copy${copied ? ' is-copied' : ''}`}
+                  type="button"
+                  onClick={copyEmail}
+                  disabled={copied}
+                  aria-label="Скопировать email"
+                >
+                  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" />
+                    <path d="M5.5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5v1" />
+                  </svg>
+                </button>
+                {flash && (
+                  <span className="copy-flash" aria-hidden="true">
+                    Email скопирован
+                  </span>
+                )}
+              </span>
+            </div>
           </div>
         </div>
       </div>,

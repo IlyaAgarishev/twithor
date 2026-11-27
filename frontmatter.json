@@ -1,0 +1,127 @@
+{
+  "$schema": "https://frontmatter.codes/frontmatter.schema.json",
+  "frontMatter.framework.id": "astro",
+  "frontMatter.content.supportedFileTypes": ["md", "markdown", "mdx"],
+  "frontMatter.preview.host": "http://localhost:4321",
+  "frontMatter.content.draftField": {
+    "type": "boolean",
+    "name": "draft"
+  },
+  "frontMatter.content.pageFolders": [
+    {
+      "title": "Посты",
+      "path": "[[workspace]]/src/content/posts",
+      "filePrefix": null,
+      "contentTypes": ["post"]
+    }
+  ],
+  "frontMatter.media.folders": [
+    {
+      "title": "Медиа постов",
+      "path": "[[workspace]]/src/assets"
+    }
+  ],
+  "frontMatter.taxonomy.contentTypes": [
+    {
+      "name": "post",
+      "pageBundle": false,
+      "previewPath": "'post'",
+      "filePrefix": null,
+      "fileType": "mdx",
+      "fields": [
+        {
+          "title": "Заголовок",
+          "name": "title",
+          "type": "string",
+          "single": true,
+          "required": true
+        },
+        {
+          "title": "Описание (лид в ленте и мета-тегах)",
+          "name": "description",
+          "type": "string"
+        },
+        {
+          "title": "Лид статьи под заголовком (необязательно, HTML нельзя)",
+          "name": "lead",
+          "type": "string"
+        },
+        {
+          "title": "Дата публикации",
+          "name": "pubDate",
+          "type": "datetime",
+          "default": "{{now}}",
+          "isPublishDate": true,
+          "dateFormat": "yyyy-MM-dd"
+        },
+        {
+          "title": "Категория",
+          "name": "category",
+          "type": "string",
+          "choices": ["Разработка", "Бизнес", "Психология"],
+          "single": true,
+          "required": true
+        },
+        {
+          "title": "Закреп в ленте",
+          "name": "pinned",
+          "type": "boolean"
+        },
+        {
+          "title": "В блок «В тренде»",
+          "name": "trend",
+          "type": "boolean"
+        },
+        {
+          "title": "Приветственная карточка (только одна)",
+          "name": "welcome",
+          "type": "boolean"
+        },
+        {
+          "title": "Черновик (не публикуется)",
+          "name": "draft",
+          "type": "boolean"
+        },
+        {
+          "title": "Обложка поста",
+          "name": "cover",
+          "type": "image"
+        },
+        {
+          "title": "Сниппет для ленты",
+          "name": "snippet",
+          "type": "fields",
+          "fields": [
+            {
+              "title": "Свой заголовок сниппета (пусто = заголовок поста)",
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "title": "Текст сниппета (пусто = description)",
+              "name": "text",
+              "type": "string"
+            },
+            {
+              "title": "Тип медиа",
+              "name": "media.type",
+              "type": "string",
+              "choices": ["none", "image"],
+              "single": true
+            },
+            {
+              "title": "Картинка сниппета",
+              "name": "media.image",
+              "type": "image"
+            },
+            {
+              "title": "Alt-текст картинки сниппета",
+              "name": "media.alt",
+              "type": "string"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
