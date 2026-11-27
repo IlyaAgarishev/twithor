@@ -5,6 +5,9 @@ import RightRail from '../components/RightRail.astro';
 import { Image } from 'astro:assets';
 import meWide from '../assets/me_wide.png';
 import media1 from '../assets/media_1.jpg';
+import media2 from '../assets/media_2.jpg';
+import media3 from '../assets/media_3.jpg';
+import media4 from '../assets/media_4.jpg';
 ---
 
 <Base
@@ -36,9 +39,9 @@ import media1 from '../assets/media_1.jpg';
         </div>
 
         <div class="profile-top">
-          <span class="profile-avatar">
+          <button class="profile-avatar" id="profile-avatar" type="button" aria-haspopup="dialog" aria-controls="lightbox" aria-label="Открыть фото — Илья Агарышев">
             <Image src={media1} alt="Аватар — Илья Агарышев" width={116} height={116} densities={[1, 2]} loading="eager" />
-          </span>
+          </button>
           <button class="btn-follow is-following" type="button" disabled>Читаю</button>
         </div>
 
@@ -73,6 +76,29 @@ import media1 from '../assets/media_1.jpg';
 
       </section>
 
+      <!-- ======================= LIGHTBOX: СЛАЙДЕР ФОТО ======================= -->
+      <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="modal-overlay" data-lightbox-close></div>
+
+        <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="Предыдущее фото">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="Следующее фото">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+
+        <span class="lightbox-counter" id="lightbox-counter">1 / 4</span>
+
+        <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Фото — Илья Агарышев">
+          <div class="lightbox-track" id="lightbox-track">
+            <figure class="lightbox-slide"><Image src={media1} alt="Илья Агарышев — фото 1" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+            <figure class="lightbox-slide"><Image src={media2} alt="Илья Агарышев — фото 2" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+            <figure class="lightbox-slide"><Image src={media3} alt="Илья Агарышев — фото 3" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+            <figure class="lightbox-slide"><Image src={media4} alt="Илья Агарышев — фото 4" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+          </div>
+        </div>
+      </div>
+
       <footer class="main-footer">
         <p>a Ilya Agarishev production.</p>
         <p>Twithor © 2026</p>
@@ -82,3 +108,131 @@ import media1 from '../assets/media_1.jpg';
     <RightRail />
   </div>
 </Base>
+
+<script>
+  // Lightbox-слайдер фото автора: открывается по аватарке.
+  // Минимализм как в Twitter: тёмный фон и фото. Управление: свайп,
+  // стрелки клавиатуры, Esc, клик по тёмному фону. Листается по кругу.
+  const avatar = document.getElementById('profile-avatar');
+  const lightbox = document.getElementById('lightbox');
+  const track = document.getElementById('lightbox-track');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+  const counter = document.getElementById('lightbox-counter');
+
+  if (avatar && lightbox && track && prevBtn && nextBtn && counter) {
+    const total = track.children.length;
+    let index = 0;
+    let lastFocused: Element | null = null;
+
+    const goTo = (i: number) => {
+      index = (i + total) % total;
+      track.style.transform = `translateX(-${index * 100}%)`;
+      counter.textContent = `${index + 1} / ${total}`;
+    };
+
+    const open = () => {
+      lastFocused = document.activeElement;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      goTo(index);
+    };
+
+    const close = () => {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocused instanceof HTMLElement) lastFocused.focus();
+    };
+
+    avatar.addEventListener('click', open);
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', close);
+    });
+    prevBtn.addEventListener('click', () => goTo(index - 1));
+    nextBtn.addEventListener('click', () => goTo(index + 1));
+
+    // Клик по любому пустому месту (не по фото и не по кнопкам) закрывает слайдер.
+    // Click после свайпа пропускаем — он не «клик мимо»
+    lightbox.addEventListener('click', (e) => {
+      if (suppressClick) {
+        suppressClick = false;
+        return;
+      }
+      if (e.target instanceof Element && !e.target.closest('button') && !e.target.closest('img')) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') goTo(index - 1);
+      if (e.key === 'ArrowRight') goTo(index + 1);
+    });
+
+    // Свайп: тянешь влево — следующее фото, вправо — предыдущее.
+    // Touch-события вместо pointer: браузеры не обрывают их посреди жеста,
+    // из-за pointercancel второй свайп на мобилке не долетал
+    let startX = 0;
+    let startY = 0;
+    let swiping = false;
+    // после жеста браузер шлёт click — гасим его, чтобы не сработал «клик мимо»
+    let suppressClick = false;
+
+    track.addEventListener(
+      'touchstart',
+      (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        swiping = false;
+      },
+      { passive: true },
+    );
+
+    track.addEventListener(
+      'touchmove',
+      (e) => {
+        // горизонтальный жест перехватываем, вертикальный — отдаём скроллу
+        if (Math.abs(e.touches[0].clientX - startX) > Math.abs(e.touches[0].clientY - startY)) {
+          swiping = true;
+        }
+      },
+      { passive: true },
+    );
+
+    track.addEventListener(
+      'touchend',
+      (e) => {
+        if (!swiping) return;
+        swiping = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          suppressClick = true;
+          goTo(index + (dx < 0 ? 1 : -1));
+        }
+      },
+      { passive: true },
+    );
+
+    // Мышь: drag по картинке. На touch pointer-события игнорируем —
+    // свайп там обрабатывают touch-события, иначе жест срабатывает дважды
+    let dragX: number | null = null;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      dragX = e.clientX;
+    });
+    track.addEventListener('pointerup', (e) => {
+      if (dragX === null) return;
+      const dx = e.clientX - dragX;
+      dragX = null;
+      if (Math.abs(dx) > 40) {
+        suppressClick = true;
+        goTo(index + (dx < 0 ? 1 : -1));
+      }
+    });
+    track.addEventListener('pointercancel', () => {
+      dragX = null;
+    });
+  }
+</script>
