@@ -5,6 +5,9 @@ import RightRail from '../components/RightRail.astro';
 import { Image } from 'astro:assets';
 import meWide from '../assets/me_wide.png';
 import media1 from '../assets/media_1.jpg';
+import media2 from '../assets/media_2.jpg';
+import media3 from '../assets/media_3.jpg';
+import media4 from '../assets/media_4.jpg';
 ---
 
 <Base
@@ -36,9 +39,9 @@ import media1 from '../assets/media_1.jpg';
         </div>
 
         <div class="profile-top">
-          <span class="profile-avatar">
+          <button class="profile-avatar" id="profile-avatar" type="button" aria-haspopup="dialog" aria-controls="lightbox" aria-label="Открыть фото — Илья Агарышев">
             <Image src={media1} alt="Аватар — Илья Агарышев" width={116} height={116} densities={[1, 2]} loading="eager" />
-          </span>
+          </button>
           <button class="btn-follow is-following" type="button" disabled>Читаю</button>
         </div>
 
@@ -73,6 +76,29 @@ import media1 from '../assets/media_1.jpg';
 
       </section>
 
+      <!-- ======================= LIGHTBOX: СЛАЙДЕР ФОТО ======================= -->
+      <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="modal-overlay" data-lightbox-close></div>
+
+        <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="Предыдущее фото">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="Следующее фото">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+
+        <span class="lightbox-counter" id="lightbox-counter">1 / 4</span>
+
+        <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Фото — Илья Агарышев">
+          <div class="lightbox-track" id="lightbox-track">
+            <figure class="lightbox-slide"><Image src={media1} alt="Илья Агарышев — фото 1" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+            <figure class="lightbox-slide"><Image src={media2} alt="Илья Агарышев — фото 2" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+            <figure class="lightbox-slide"><Image src={media3} alt="Илья Агарышев — фото 3" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+            <figure class="lightbox-slide"><Image src={media4} alt="Илья Агарышев — фото 4" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+          </div>
+        </div>
+      </div>
+
       <footer class="main-footer">
         <p>a Ilya Agarishev production.</p>
         <p>Twithor © 2026</p>
@@ -82,3 +108,213 @@ import media1 from '../assets/media_1.jpg';
     <RightRail />
   </div>
 </Base>
+
+<script>
+  // Lightbox-слайдер фото автора: открывается по аватарке.
+  // Минимализм как в Twitter: тёмный фон и фото. Управление: свайп/драг,
+  // стрелки клавиатуры, Esc, клик по тёмному фону.
+  const avatar = document.getElementById('profile-avatar');
+  const lightbox = document.getElementById('lightbox');
+  const track = document.getElementById('lightbox-track');
+  const prevBtn = document.getElementById('lightbox-prev') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('lightbox-next') as HTMLButtonElement | null;
+  const counter = document.getElementById('lightbox-counter');
+
+  if (avatar && lightbox && track && prevBtn && nextBtn && counter) {
+    // В dev показываем маленький бейдж версии: так сразу видно, загрузилась
+    // ли новая версия слайдера или браузер отдал старую из кэша.
+    if (import.meta.env.DEV) {
+      const badge = document.createElement('span');
+      badge.className = 'lightbox-version';
+      badge.textContent = 'slider v3';
+      lightbox.appendChild(badge);
+    }
+
+    const total = track.children.length;
+    const LAST = Math.max(total - 1, 0);
+
+    let index = 0;
+    let width = 1;
+    let lastFocused: Element | null = null;
+    // после свайпа браузер может прислать click — гасим «клик мимо»
+    let ignoreClickUntil = 0;
+
+    const measure = () => {
+      width = track.clientWidth || window.innerWidth || 1;
+    };
+
+    const clampIndex = (i: number) => Math.min(LAST, Math.max(0, i));
+
+    const updateUI = () => {
+      counter.textContent = `${index + 1} / ${total}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === LAST;
+    };
+
+    // Свайп делает сам браузер: трек — обычный горизонтальный скролл-контейнер
+    // со scroll-snap. Поэтому жест, инерция и доводка работают одинаково в
+    // Safari, Chrome и Firefox, и жест не может «залипнуть» после первого раза.
+    let syncBlockUntil = 0;
+
+    const syncFromScroll = (force = false) => {
+      // пока идёт программная доводка после клика по стрелке — не мешаем ей
+      if (!force && Date.now() < syncBlockUntil) return;
+      measure();
+      const next = clampIndex(Math.round(track.scrollLeft / width));
+      if (next !== index) {
+        index = next;
+        updateUI();
+      }
+    };
+
+    // Страховка: событие scroll в некоторых браузерах/состояниях приходит
+    // с задержкой, а счётчик и стрелки должны совпадать с позицией всегда.
+    let syncTimer: number | undefined;
+
+    const goTo = (i: number, smooth = true) => {
+      index = clampIndex(i);
+      measure();
+      updateUI();
+      syncBlockUntil = Date.now() + 700;
+      const left = index * width;
+      if (smooth) {
+        try {
+          track.scrollTo({ left, behavior: 'smooth' });
+        } catch {
+          track.scrollLeft = left;
+        }
+      } else {
+        track.scrollLeft = left;
+      }
+    };
+
+    const open = () => {
+      lastFocused = document.activeElement;
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      measure();
+      track.scrollLeft = index * width;
+      updateUI();
+      if (syncTimer === undefined) {
+        syncTimer = window.setInterval(() => syncFromScroll(false), 200);
+      }
+    };
+
+    const close = () => {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+      if (syncTimer !== undefined) {
+        clearInterval(syncTimer);
+        syncTimer = undefined;
+      }
+      if (lastFocused instanceof HTMLElement) lastFocused.focus();
+    };
+
+    avatar.addEventListener('click', open);
+    lightbox.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', close);
+    });
+    prevBtn.addEventListener('click', () => goTo(index - 1));
+    nextBtn.addEventListener('click', () => goTo(index + 1));
+
+    track.addEventListener('scroll', () => syncFromScroll(true), { passive: true });
+
+    // Клик по любому пустому месту (не по фото и не по кнопкам) закрывает слайдер.
+    // Click сразу после жеста пропускаем — это не «клик мимо».
+    lightbox.addEventListener('click', (e) => {
+      if (Date.now() < ignoreClickUntil) return;
+      if (e.target instanceof Element && !e.target.closest('button') && !e.target.closest('img')) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') goTo(index - 1);
+      if (e.key === 'ArrowRight') goTo(index + 1);
+    });
+
+    // Палец двигался — значит это был свайп, а не тап: следующий click
+    // (он может прийти по пустому месту) не должен закрыть лайтбокс.
+    let touchDownX = 0;
+    let touchDownY = 0;
+
+    lightbox.addEventListener(
+      'touchstart',
+      (e) => {
+        const touch = e.touches[0];
+        if (!touch) return;
+        touchDownX = touch.clientX;
+        touchDownY = touch.clientY;
+      },
+      { passive: true },
+    );
+
+    lightbox.addEventListener(
+      'touchend',
+      (e) => {
+        const touch = e.changedTouches[0];
+        if (!touch) return;
+        if (Math.hypot(touch.clientX - touchDownX, touch.clientY - touchDownY) > 8) {
+          ignoreClickUntil = Date.now() + 400;
+        }
+      },
+      { passive: true },
+    );
+
+    // Мышь: нативный скролл-контейнер сам не тянется мышью, добавляем drag.
+    let dragPointer: number | null = null;
+    let dragStartX = 0;
+    let dragStartScroll = 0;
+    let dragged = false;
+
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragPointer = e.pointerId;
+      dragStartX = e.clientX;
+      dragStartScroll = track.scrollLeft;
+      dragged = false;
+      try {
+        track.setPointerCapture(e.pointerId);
+      } catch {
+        /* capture не критичен: просто не поймаем pointerup за пределами */
+      }
+    });
+
+    track.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== dragPointer) return;
+      const dx = e.clientX - dragStartX;
+      if (!dragged && Math.abs(dx) < 4) return;
+      if (!dragged) {
+        dragged = true;
+        track.classList.add('is-dragging');
+      }
+      track.scrollLeft = dragStartScroll - dx;
+    });
+
+    const endMouseDrag = (e: PointerEvent) => {
+      if (e.pointerId !== dragPointer) return;
+      dragPointer = null;
+      if (!dragged) return;
+      dragged = false;
+      track.classList.remove('is-dragging');
+      ignoreClickUntil = Date.now() + 400;
+      // доводим до ближайшего слайда
+      goTo(Math.round(track.scrollLeft / width));
+    };
+
+    track.addEventListener('pointerup', endMouseDrag);
+    track.addEventListener('pointercancel', endMouseDrag);
+
+    // Поворот экрана/ресайз — держим текущее фото на месте.
+    window.addEventListener('resize', () => {
+      if (!lightbox.classList.contains('is-open')) return;
+      measure();
+      track.scrollLeft = index * width;
+    });
+  }
+</script>

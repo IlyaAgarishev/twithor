@@ -1760,9 +1760,18 @@ a.avatar:hover {
   display: block;
   width: 116px;
   height: 116px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
+  background: none;
   overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease;
+}
+
+/* Ховер: равномерное мягкое свечение по кругу (offset 0, только blur) */
+.profile-avatar:hover {
+  box-shadow: 0 0 22px rgba(15, 20, 25, 0.35);
 }
 
 .profile-avatar img {
@@ -2265,4 +2274,181 @@ a.avatar:hover {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+/* ========================================
+   Lightbox — просмотр фото автора (как в Twitter):
+   тёмный фон, фото по центру, стрелки по бокам, счётчик снизу
+   ======================================== */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.lightbox.is-open {
+  display: block;
+}
+
+/* Фон заметно темнее, чем у модалки email */
+.lightbox .modal-overlay {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.lightbox-dialog {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: pan-x;
+}
+
+/* Трек — нативный горизонтальный скролл со снапом: жест, инерцию и доводку
+   до слайда делает сам браузер. Работает одинаково в Safari, Chrome, Firefox
+   и не может «залипнуть» после первого свайпа, как ручная обработка touch. */
+.lightbox-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.lightbox-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* пока тянем мышью — снап не мешает */
+.lightbox-track.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+.lightbox-slide {
+  flex: 0 0 100%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lightbox-slide img {
+  cursor: grab;
+}
+
+.lightbox-slide img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 128px);
+  max-height: calc(100vh - 120px);
+  border-radius: 40px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: dialog-in 0.18s ease;
+}
+
+@media (max-width: 700px) {
+  .lightbox-slide img {
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 110px);
+  }
+}
+
+/* Стрелки — белые иконки без плашек */
+.lightbox-nav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.lightbox-nav:hover:not(:disabled) {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.12);
+}
+
+/* на первом/последнем фото стрелка «погашена» — листать некуда */
+.lightbox-nav:disabled {
+  opacity: 0.25;
+  cursor: default;
+  pointer-events: none;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev {
+  left: 10px;
+}
+
+.lightbox-next {
+  right: 10px;
+}
+
+.lightbox-nav .icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+/* На тач-устройствах стрелки не нужны: свайп нативный, а кнопки только
+   перекрывают фото и могут перехватывать начало жеста. */
+@media (hover: none) and (pointer: coarse) {
+  .lightbox-nav {
+    display: none;
+  }
+}
+
+/* dev-only бейдж версии слайдера */
+.lightbox-version {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+  z-index: 3;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font: 600 11px/1 var(--mono, monospace);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
 }
