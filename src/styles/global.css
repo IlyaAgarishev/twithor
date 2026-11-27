@@ -906,14 +906,20 @@ a.avatar:hover {
   visibility: hidden;
   transform: translateY(6px);
   /* visibility с задержкой — чтобы fade-out успел проиграться */
-  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0s linear 0.18s;
 }
 
 .share-popover.is-open {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
-  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0s;
 }
 
 .share-item {
@@ -1461,7 +1467,9 @@ a.avatar:hover {
      Порядок трансформаций: сначала translateY к центру, потом rotate — иначе
      повёрнутые полоски уезжают с центра и крестик получается кривой */
   .burger .bar {
-    transition: transform 0.18s ease, opacity 0.18s ease;
+    transition:
+      transform 0.18s ease,
+      opacity 0.18s ease;
     transform-origin: 12px 24px;
   }
 
@@ -1520,14 +1528,20 @@ a.avatar:hover {
     opacity: 0;
     visibility: hidden;
     transform: translateY(6px);
-    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease,
+      visibility 0s linear 0.18s;
   }
 
   .header-menu.is-open {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
-    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease,
+      visibility 0s;
   }
 
   .header-menu a {
@@ -2380,7 +2394,9 @@ a.avatar:hover {
   color: #fff;
   cursor: pointer;
   opacity: 0.85;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
 }
 
 .lightbox-nav:hover:not(:disabled) {
