@@ -13,7 +13,9 @@ snippet:
       git commit --fixup HEAD~2
       git rebase -i --autosquash HEAD~5
 ---
-import CodeCard from '../../components/react/CodeCard';
+import CodeCard from '../../components/CodeCard.astro';
+
+export const components = { pre: CodeCard };
 
 Забыл добавить файл в коммит, который был три коммита назад? Классический путь — `reset` и пересобирать всё руками, молясь, что не потеряешь правки. Правильный путь:
 

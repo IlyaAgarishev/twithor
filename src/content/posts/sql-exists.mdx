@@ -19,7 +19,9 @@ snippet:
       WHERE EXISTS (SELECT 1 FROM customers c
                     WHERE c.id = o.customer_id AND c.country = 'DE');
 ---
-import CodeCard from '../../components/react/CodeCard';
+import CodeCard from '../../components/CodeCard.astro';
+
+export const components = { pre: CodeCard };
 
 На маленьких таблицах `IN` и `EXISTS` неотличимы — планировщик сам всё развернёт. Разница проявляется, когда подзапрос возвращает сотни тысяч строк: `IN` собирает весь список, чтобы потом сверять, а `EXISTS` спрашивает «есть ли хоть один?» и останавливается на первом совпадении.
 

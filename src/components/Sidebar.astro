@@ -1,5 +1,5 @@
 ---
-import WriteModal from './react/WriteModal';
+import WriteModal from './WriteModal.astro';
 
 interface Props {
   active?: 'home' | 'bookmarks' | 'author' | 'trending';
@@ -45,6 +45,6 @@ const { active = 'home' } = Astro.props;
       </a>
     </nav>
 
-    <WriteModal client:load variant="compose" />
+    <WriteModal variant="compose" />
   </div>
 </aside>

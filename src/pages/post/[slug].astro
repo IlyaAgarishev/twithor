@@ -4,7 +4,7 @@ import { formatDate, readingMinutes } from '../../lib/feed';
 import SharePopover from '../../components/SharePopover.astro';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import CodeCard from '../../components/react/CodeCard';
+import CodeCard from '../../components/CodeCard.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -150,6 +150,23 @@ const shareLinks = {
         link.addEventListener('click', close);
       });
     }
+
+    // «Копировать» в карточках кода статей — делегированный клик
+    // (CodeCard рендерится на сервере, живых обработчиков у него нет)
+    document.addEventListener('click', async (event) => {
+      const button = event.target.closest('.code-copy');
+      const pre = button?.closest('.code-card')?.querySelector('pre');
+      if (!button || !pre) return;
+      const ok = await copyToClipboard(pre.innerText);
+      if (!ok) return;
+      const label = button.querySelector('span');
+      if (!label) return;
+      const previous = label.textContent;
+      label.textContent = 'Скопировано';
+      setTimeout(() => {
+        label.textContent = previous;
+      }, 2000);
+    });
   </script>
 
   <script type="application/ld+json" set:html={JSON.stringify({

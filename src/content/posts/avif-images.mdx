@@ -16,7 +16,9 @@ snippet:
         <img src="hero.jpg" alt="Баннер" width="1280" height="640">
       </picture>
 ---
-import CodeCard from '../../components/react/CodeCard';
+import CodeCard from '../../components/CodeCard.astro';
+
+export const components = { pre: CodeCard };
 
 JPEG выглядит вечным, но весит как вечность. Тот же кадр в WebP — минус 25–35%, в AVIF — минус 50–70%, и это не «сгенерируй и молись», а конвертация на сборке одной командой. Браузер выбирает первый поддерживаемый источник и идёт по цепочке:
 

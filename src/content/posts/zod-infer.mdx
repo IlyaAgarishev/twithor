@@ -16,7 +16,9 @@ snippet:
 
       type User = z.infer<typeof User>;
 ---
-import CodeCard from '../../components/react/CodeCard';
+import CodeCard from '../../components/CodeCard.astro';
+
+export const components = { pre: CodeCard };
 
 Схема валидации и тип из неё — это одни и те же знания, записанные дважды. Классический сценарий: интерфейс `User` в одном файле, проверка полей в другом, и в какой-то момент они разъезжаются — валидация требует поле, которого в типе нет, а компилятор молчит, потому что не знает о второй половине.
 

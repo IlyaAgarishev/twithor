@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
@@ -10,15 +9,14 @@ export default defineConfig({
   },
   markdown: {
     shikiConfig: {
-      // Единая тема кода для постов и сниппетов в ленте (lib/feed.ts)
+      // Тема кода совпадает с палитрой сайта (lib/feed.ts)
       theme: 'github-dark-default',
     },
   },
   integrations: [
-    react(),
     mdx(),
     sitemap({
-      // Закладки — приватная страница, не для поисковиков
+      // Закладки — приватная страница, не индексируем её в sitemap
       filter: (page) => !page.includes('/bookmarks'),
     }),
   ],

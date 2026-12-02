@@ -25,6 +25,9 @@ const published = post.data.pubDate.toISOString();
 const codeLang = media?.type === 'code' ? media.lang : '';
 const codeHtml = media?.type === 'code' ? await highlightSnippet(media.code, media.lang) : null;
 const imageMedia = media?.type === 'image' ? media : null;
+// Анимированные форматы (gif/webp) не прогоняем через <Image>: astro/sharp
+// перекодирует их заново и создаёт лишнюю копию. Отдаём файл как есть.
+const animatedMedia = imageMedia && (imageMedia.image.format === 'webp' || imageMedia.image.format === 'gif');
 
 // Ссылки «Поделиться» — на билде, с текстом сниппета.
 // У welcome-карточки WhatsApp не показываем (только у неё).
@@ -83,13 +86,22 @@ const shareLinks = {
 
     {imageMedia && (
       <figure class="feed-media">
-        <Image
-          src={imageMedia.image}
-          alt={imageMedia.alt}
-          widths={[480, 720]}
-          sizes="(max-width: 600px) 100vw, 480px"
-          loading="lazy"
-        />
+        {animatedMedia ? (
+          <img
+            src={imageMedia.image.src}
+            alt={imageMedia.alt}
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <Image
+            src={imageMedia.image}
+            alt={imageMedia.alt}
+            widths={[480, 720]}
+            sizes="(max-width: 600px) 100vw, 480px"
+            loading="lazy"
+          />
+        )}
       </figure>
     )}
 
