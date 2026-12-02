@@ -1,5 +1,6 @@
 ---
 import TextPage from '../layouts/TextPage.astro';
+import catPainting from '../assets/optimized_animated/cat_painting.webp';
 ---
 
 <TextPage
@@ -16,4 +17,9 @@ import TextPage from '../layouts/TextPage.astro';
     <li><strong>Бизнес-решения</strong> — почему системы устроены именно так: стоимость, риски, процессы и деньги за кодом.</li>
     <li><strong>Психология пользователя</strong> — почему человек вообще что-то покупает, как удержать его на сайте, подсадить на дофамин и забрать его внимание.</li>
   </ul>
+
+  <figure class="article-figure">
+    <img src={catPainting.src} width={catPainting.width} height={catPainting.height} alt="Кот с картиной" loading="lazy" />
+    <figcaption>Типо я</figcaption>
+  </figure>
 </TextPage>
