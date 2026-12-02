@@ -1625,6 +1625,11 @@ a.avatar:hover {
     margin: 12px 12px 0;
   }
 
+  /* /trending/: полоса тренда тянется к краю карточки «Кого читать» (12px) */
+  .trends-page .trend::before {
+    left: -34px;
+  }
+
   .post:has(.pinned) {
     padding-top: 35px;
   }
@@ -1704,6 +1709,56 @@ a.avatar:hover {
   margin: 14px 16px 0;
 }
 
+/* /trending/: список трендов выровнен по заголовку «В тренде» с поправкой −16px.
+   62px — позиция заголовка (16px паддинг шапки − 8px сдвиг стрелки назад
+   + 38px стрелка + 16px flex-gap), минус 16px по дизайну */
+
+.trends-page .trends-card {
+  margin-left: 46px;
+}
+
+/* /trending/: голубая полоса слева у каждого тренда, как у blockquote.
+   Псевдоэлементом, чтобы не сдвигать содержимое строки (border двигал бы) */
+
+.trends-page .trend {
+  position: relative;
+}
+
+.trends-page .trend::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: var(--accent);
+}
+
+/* Полосы трендов в цветах логотипа, сверху вниз */
+
+.trends-page .trend:nth-child(1)::before {
+  background: #F59336;
+  /* заполняет стык под диагональю красной, чтобы не было щели */
+  bottom: -6px;
+}
+
+/* Стыки цветов — резкая диагональ 45°, как на кнопке «Написать автору»:
+   следующая полоса заезжает в предыдущий ряд (top: -6px), а её верхний край
+   срезан clip-path'ом в другую сторону — 10px ширины = 10px перепада высоты */
+
+.trends-page .trend:nth-child(2)::before {
+  background: #A72131;
+  top: -6px;
+  bottom: -6px;
+  clip-path: polygon(0 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+.trends-page .trend:nth-child(3)::before {
+  background: #000000;
+  top: -6px;
+  clip-path: polygon(0 0, 100% 10px, 100% 100%, 0 100%);
+}
+
 /* Блок трендов на /trending/: без рамки и фона — просто список над «Кого читать» */
 
 .trends-card {
@@ -1711,13 +1766,6 @@ a.avatar:hover {
   background: transparent;
   box-shadow: none;
   padding-top: 0;
-}
-
-/* Скруглённый hover у трендов — только на странице /trending/,
-   в правой колонке строки прижаты к краям карточки, там подсветка квадратная */
-
-.page-main .trend {
-  border-radius: 12px;
 }
 
 /* Иконка-график после заголовка «В тренде» */
