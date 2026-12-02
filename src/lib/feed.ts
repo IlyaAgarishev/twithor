@@ -75,13 +75,13 @@ export function relativeTime(date: Date, now = new Date()): string {
 
 /**
  * Тренды для блока «В тренде»: посты с trend:true, максимум 3 (может быть 1–2).
- * Пока постов с трендом нет — берём последние 3 статьи (закреп не считаем).
+ * Пока постов с трендом нет — берём последние 3 статьи.
  */
 export function pickTrends(posts: Post[], limit = 3): Post[] {
   const sorted = [...posts].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-  const marked = sorted.filter((post) => post.data.trend && !post.data.welcome);
+  const marked = sorted.filter((post) => post.data.trend);
   if (marked.length) return marked.slice(0, limit);
-  return sorted.filter((post) => !post.data.welcome).slice(0, limit);
+  return sorted.slice(0, limit);
 }
 
 /**

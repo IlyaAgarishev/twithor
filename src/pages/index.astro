@@ -33,7 +33,7 @@ const INITIAL_POSTS = 3;
         ))}
       </div>
 
-      <button class="load-more" type="button">Показать ещё</button>
+      {posts.length > INITIAL_POSTS && <button class="load-more" type="button">Показать ещё</button>}
 
       <footer class="main-footer">
         <p>a Ilya Agarishev production.</p>
