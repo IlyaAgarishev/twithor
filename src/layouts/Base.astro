@@ -95,7 +95,9 @@ const ogImage = new URL(image, Astro.site);
     <slot />
     <script>
       import { initBookmarks } from '../scripts/bookmarks';
+      import { initBackLinks } from '../scripts/back';
       initBookmarks();
+      initBackLinks();
     </script>
   </body>
 </html>

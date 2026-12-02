@@ -37,14 +37,10 @@
           "required": true
         },
         {
-          "title": "Описание (лид в ленте и мета-тегах)",
-          "name": "description",
-          "type": "string"
-        },
-        {
-          "title": "Лид статьи под заголовком (необязательно, HTML нельзя)",
+          "title": "Лид — текст статьи, мета-тегов и ленты (в статье можно HTML)",
           "name": "lead",
-          "type": "string"
+          "type": "string",
+          "required": true
         },
         {
           "title": "Дата публикации",
@@ -83,8 +79,8 @@
           "type": "boolean"
         },
         {
-          "title": "Обложка поста",
-          "name": "cover",
+          "title": "OG-картинка для превью при шаринге (пусто = дефолтный логотип)",
+          "name": "ogImage",
           "type": "image"
         },
         {
@@ -98,15 +94,15 @@
               "type": "string"
             },
             {
-              "title": "Текст сниппета (пусто = description)",
+              "title": "Текст сниппета (пусто = лид)",
               "name": "text",
               "type": "string"
             },
             {
-              "title": "Тип медиа",
+              "title": "Тип медиа (none = без медиа)",
               "name": "media.type",
               "type": "string",
-              "choices": ["none", "image"],
+              "choices": ["none", "image", "code"],
               "single": true
             },
             {

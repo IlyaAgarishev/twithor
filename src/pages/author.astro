@@ -10,6 +10,7 @@ import media3 from '../assets/media_3.jpg';
 import media4 from '../assets/media_4.jpg';
 import { getCollection } from 'astro:content';
 import { getGithubFollowers } from '../lib/github';
+import { isPublished } from '../lib/feed';
 import { followersWord, formatFollowers, postsWord } from '../lib/format';
 
 // Число подписчиков берём из GitHub API на этапе сборки.
@@ -19,7 +20,7 @@ const followersWordText = followers === null ? 'подписчиков' : follow
 
 // Статьи считаем из коллекции content (src/content/posts) — она же «база данных» статей.
 // Черновики не считаем: их нигде на сайте не видно.
-const postsCount = (await getCollection('posts', ({ data }) => !data.draft)).length;
+const postsCount = (await getCollection('posts', isPublished)).length;
 const postsWordText = postsWord(postsCount);
 ---
 
@@ -31,7 +32,7 @@ const postsWordText = postsWord(postsCount);
     <Sidebar active="author" />
     <main class="main page-main">
       <header class="page-head">
-        <a class="page-back" href="/" aria-label="Назад на главную">
+        <a class="page-back" href="/" aria-label="Назад">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
         </a>
         <h1>Автор</h1>

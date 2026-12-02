@@ -5,14 +5,14 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
-import { pickTrends, readingMinutes } from '../lib/feed';
+import { pickTrends, readingMinutes, isPublished } from '../lib/feed';
 import danAbramov from '../assets/dan_abramov.jpg';
 import slavaEgorov from '../assets/slava_egorov.png';
 import media1 from '../assets/media_1.jpg';
 
 // Тренды привязаны к статьям: посты с trend:true (максимум 3),
 // пока таких нет — последние 3 статьи. Черновики не участвуют.
-const posts = await getCollection('posts', ({ data }) => !data.draft);
+const posts = await getCollection('posts', isPublished);
 const trends = pickTrends(posts);
 ---
 
@@ -23,9 +23,9 @@ const trends = pickTrends(posts);
   <div class="app">
     <Sidebar active="trending" />
 
-    <main class="main page-main">
+    <main class="main page-main trends-page">
       <header class="page-head">
-        <a class="page-back" href="/" aria-label="Назад на главную">
+        <a class="page-back" href="/" aria-label="Назад">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
         </a>
         <div class="page-titles">

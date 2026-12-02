@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import SharePopover from './SharePopover.astro';
-import { formatDate, highlightSnippet, snippetTextHtml } from '../lib/feed';
+import { formatDate, highlightSnippet, snippetTextHtml, stripTags } from '../lib/feed';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -16,7 +16,7 @@ const isWelcome = post.data.welcome;
 
 // Фолбэки: не задано в snippet -> берём общие заголовок и описание поста
 const title = snippet?.title ?? post.data.title;
-const text = snippet?.text ?? post.data.description;
+const text = snippet?.text ?? stripTags(post.data.lead);
 const media = snippet?.media;
 
 const href = `/post/${post.id}/`;
@@ -24,7 +24,7 @@ const published = post.data.pubDate.toISOString();
 
 const codeLang = media?.type === 'code' ? media.lang : '';
 const codeHtml = media?.type === 'code' ? await highlightSnippet(media.code, media.lang) : null;
-const imageMedia = media?.type === 'image' ? media : null;
+const imageMedia = media?.type === 'image' && media.image ? media : null;
 // Анимированные форматы (gif/webp) не прогоняем через <Image>: astro/sharp
 // перекодирует их заново и создаёт лишнюю копию. Отдаём файл как есть.
 const animatedMedia = imageMedia && (imageMedia.image.format === 'webp' || imageMedia.image.format === 'gif');

@@ -2,14 +2,14 @@
 // Правая колонка: промо автора, тренды, кого читать
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import { pickTrends, readingMinutes } from '../lib/feed';
+import { pickTrends, readingMinutes, isPublished } from '../lib/feed';
 import danAbramov from '../assets/dan_abramov.jpg';
 import slavaEgorov from '../assets/slava_egorov.png';
 import media1 from '../assets/media_1.jpg';
 
 // Тренды привязаны к статьям: посты с trend:true (максимум 3),
 // пока таких нет — последние 3 статьи. Черновики не участвуют.
-const posts = await getCollection('posts', ({ data }) => !data.draft);
+const posts = await getCollection('posts', isPublished);
 const trends = pickTrends(posts);
 ---
 

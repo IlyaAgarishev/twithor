@@ -4,11 +4,12 @@ import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import RightRail from '../components/RightRail.astro';
 import FeedPost from '../components/FeedPost.astro';
+import { isPublished } from '../lib/feed';
 
 // Единственный источник истины — src/content/posts/*.mdx
 // Порядок: welcome-закреп -> закрепы -> остальные, внутри — по дате, свежие сверху
 const tier = (post) => (post.data.welcome ? 0 : post.data.pinned ? 1 : 2);
-const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+const posts = (await getCollection('posts', isPublished)).sort(
   (a, b) => tier(a) - tier(b) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 

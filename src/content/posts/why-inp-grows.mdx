@@ -1,10 +1,9 @@
 ---
 title: "Почему INP растёт на ровном месте"
-description: "340 мс на каждый клик, три виновных скрипта и один график, который всё объясняет. Разбираем на живом примере."
+lead: "340 мс на каждый клик, три виновных скрипта и один график, который всё объясняет. Разбираем на живом примере."
 pubDate: 2026-11-18
 pinned: true
 category: "Разработка"
-cover: "../../assets/post_cover.jpg"
 snippet:
   text: "Написал разбор: почему INP растёт, когда «ничего не меняли». Спойлер: третий сторонний скрипт снова виноват."
   media:
@@ -14,9 +13,15 @@ snippet:
 ---
 import CodeCard from '../../components/CodeCard.astro';
 import { Image } from 'astro:assets';
+import postCover from '../../assets/post_cover.jpg';
 import postInline from '../../assets/post_inline.jpg';
 
 export const components = { pre: CodeCard };
+
+<figure class="article-figure">
+  <Image src={postCover} alt="Профайлер: длинные задачи на каждый клик" widths={[720, 1280]} sizes="(max-width: 600px) 100vw, 880px" loading="eager" />
+  <figcaption>Обложка: профайлер до и после</figcaption>
+</figure>
 
 Interaction to Next Paint — метрика, которая измеряет, **насколько быстро страница реагирует на действия пользователя**. Если раньше смотрели на первый ввод (FID), то теперь Core Web Vitals считает именно INP — и он беспощаднее: учитывает *все* взаимодействия за всю сессию, а берёт худший из них.
 

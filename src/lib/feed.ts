@@ -3,6 +3,21 @@ import type { CollectionEntry } from 'astro:content';
 
 type Post = CollectionEntry<'posts'>;
 
+/**
+ * Лид может содержать HTML (ссылка на автора в закрепе).
+ * Для мета-тегов, RSS и ленты теги срезаем — там нужен голый текст.
+ */
+export function stripTags(html: string): string {
+  return html.replace(/<[^>]*>/g, '');
+}
+
+/**
+ * Публикуемость поста: draft скрывает пост только с прод-сборки.
+ * На dev-сервере (локальное превью) черновики видны — иначе их не написать.
+ */
+export const isPublished = ({ data }: Pick<Post, 'data'>) =>
+  !data.draft || import.meta.env.DEV;
+
 const MONTHS_GENITIVE = [
   'Января',
   'Февраля',

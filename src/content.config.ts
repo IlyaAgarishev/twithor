@@ -22,7 +22,8 @@ const snippetMedia = ({ image }) =>
     }),
     z.object({
       type: z.literal('image'),
-      image: image(),
+      // пустая строка от формы Front Matter трактуем как «картинки нет»
+      image: z.preprocess((v) => (v === '' ? undefined : v), image().optional()),
       alt: z.string().default(''),
     }),
   ]);
@@ -32,9 +33,9 @@ const posts = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      description: z.string(),
-      // Лид статьи под заголовком (HTML разрешён). Не задан -> берём description.
-      lead: z.string().optional(),
+      // Лид — единственный описательный текст: статья под заголовком,
+      // мета-теги, RSS и фолбэк текста ленты (HTML разрешён, на билде срезается)
+      lead: z.string(),
       pubDate: z.coerce.date(),
       // Категория поста (например «Разработка») — показывается в трендах
       category: z.string(),
@@ -45,7 +46,9 @@ const posts = defineCollection({
       // Карточка-закреп: бейдж «Закреплено», шапка с автором вместо заголовка,
       // всегда самый первый пост ленты
       welcome: z.boolean().default(false),
-      cover: image().optional(),
+      // OG-картинка для превью при шаринге. Не задана ->
+      // дефолтный логотип (public/media/logo.png)
+      ogImage: z.preprocess((v) => (v === '' ? undefined : v), image().optional()),
       draft: z.boolean().default(false),
       // Сниппет для ленты на главной. Всё опционально:
       // title -> падает на title, text -> на description, media -> карточка без медиа.
@@ -53,7 +56,11 @@ const posts = defineCollection({
         .object({
           title: z.string().optional(),
           text: z.string().optional(),
-          media: snippetMedia({ image }).optional(),
+          // пустые поля медиа от формы Front Matter (media.type: "") -> без медиа
+          media: z.preprocess(
+            (v) => (v && typeof v === 'object' && 'type' in v && v.type === '' ? undefined : v),
+            snippetMedia({ image }).optional(),
+          ),
         })
         .optional(),
     }),

@@ -3,17 +3,17 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import RightRail from '../components/RightRail.astro';
-import { formatDate } from '../lib/feed';
+import { formatDate, isPublished, stripTags } from '../lib/feed';
 
 // Манифест для клиентского рендера: страница статическая,
 // а актуальный список выбирается из localStorage на клиенте.
-const posts = (await getCollection('posts', ({ data }) => !data.draft))
+const posts = (await getCollection('posts', isPublished))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const manifest = posts.map((post) => ({
   id: post.id,
   title: post.data.snippet?.title ?? post.data.title,
-  desc: post.data.snippet?.text ?? post.data.description,
+  desc: post.data.snippet?.text ?? stripTags(post.data.lead),
   date: formatDate(post.data.pubDate),
   iso: post.data.pubDate.toISOString(),
 }));
@@ -31,7 +31,7 @@ const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
     <Sidebar active="bookmarks" />
     <main class="main page-main">
       <header class="page-head">
-        <a class="page-back" href="/" aria-label="Назад на главную">
+        <a class="page-back" href="/" aria-label="Назад">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
         </a>
         <div class="page-titles">
