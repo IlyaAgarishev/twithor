@@ -2206,8 +2206,8 @@ a.avatar:hover {
 .article-body blockquote {
   margin: 22px 0;
   padding: 2px 0 2px 18px;
-  border-left: 3px solid var(--accent);
-  color: var(--muted);
+  border-left: 3px solid #F59336;
+  color: #c16a17;
 }
 
 /* Ссылки внутри статей — акцентные, читаются как ссылки */
