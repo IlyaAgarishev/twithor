@@ -1210,6 +1210,15 @@ a.avatar:hover {
   text-transform: uppercase;
 }
 
+/* Иконка-график перед тайтлом «В тренде» в карточке райтрейла — в строку с текстом */
+.card h2 .icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  vertical-align: -3px;
+}
+
 .trend {
   display: flex;
   flex-direction: column;
@@ -2206,8 +2215,8 @@ a.avatar:hover {
 .article-body blockquote {
   margin: 22px 0;
   padding: 2px 0 2px 18px;
-  border-left: 3px solid #F59336;
-  color: #c16a17;
+  border-left: 3px solid #7e1623;
+  color: #7e1623;
 }
 
 /* Ссылки внутри статей — акцентные, читаются как ссылки */
