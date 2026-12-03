@@ -7,36 +7,28 @@ import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
-// Прелоад woff2 — шрифты качаются параллельно с HTML, без FOUT-скачка текста
+// Прелоад woff2 — шрифты качаются параллельно с HTML, без FOUT-скачка текста.
+// Прелоадим только 400 (текст) и 700 (заголовки) — самого верха страницы хватает;
+// 500/600/800 догружаются сами через @font-face, когда попадаются в тексте.
 import interCyr400 from '@fontsource/inter/files/inter-cyrillic-400-normal.woff2?url';
 import interLat400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
-import interCyr500 from '@fontsource/inter/files/inter-cyrillic-500-normal.woff2?url';
-import interLat500 from '@fontsource/inter/files/inter-latin-500-normal.woff2?url';
-import interCyr600 from '@fontsource/inter/files/inter-cyrillic-600-normal.woff2?url';
-import interLat600 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
 import interCyr700 from '@fontsource/inter/files/inter-cyrillic-700-normal.woff2?url';
 import interLat700 from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
-import interCyr800 from '@fontsource/inter/files/inter-cyrillic-800-normal.woff2?url';
-import interLat800 from '@fontsource/inter/files/inter-latin-800-normal.woff2?url';
 import SiteHeader from '../components/SiteHeader.astro';
+import type { ImageMetadata } from 'astro';
 
 const fontPreloads = [
   interCyr400,
   interLat400,
-  interCyr500,
-  interLat500,
-  interCyr600,
-  interLat600,
   interCyr700,
   interLat700,
-  interCyr800,
-  interLat800,
 ];
 
 interface Props {
   title: string;
   description: string;
-  image?: string;
+  /** OG-картинка (ImageMetadata из astro:assets). Не задана -> og/default.png из assets/og */
+  image?: import('astro').ImageMetadata;
   type?: 'website' | 'article';
   noindex?: boolean;
   isHome?: boolean;
@@ -45,14 +37,23 @@ interface Props {
 const {
   title,
   description,
-  image = '/media/logo.png',
+  image,
   type = 'website',
   noindex = false,
   isHome = false,
 } = Astro.props;
 
+// Дефолтная OG-картинка всего сайта: src/assets/og/default.png|jpg.
+// Кладёшь/меняешь файл — меняется превью всех страниц без своей картинки.
+// Паттерн абсолютный от корня проекта: у скомпилированного лейаута
+// относительные пути import.meta.glob резолвятся мимо файловой системы.
+const ogDefaults = import.meta.glob<{ default: ImageMetadata }>('/src/assets/og/default.{png,jpg,jpeg}', {
+  eager: true,
+});
+const ogDefault = Object.values(ogDefaults)[0]?.default;
+
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image, Astro.site);
+const ogImageMeta = image ?? ogDefault;
 ---
 
 <!DOCTYPE html>
@@ -66,14 +67,21 @@ const ogImage = new URL(image, Astro.site);
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Twithor" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
+    {ogImageMeta && (
+      <>
+        <meta property="og:image" content={new URL(ogImageMeta.src, Astro.site)} />
+        <meta property="og:image:width" content={String(ogImageMeta.width)} />
+        <meta property="og:image:height" content={String(ogImageMeta.height)} />
+        <meta name="twitter:image" content={new URL(ogImageMeta.src, Astro.site)} />
+      </>
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#fafafa" />
     {fontPreloads.map((href) => (
       <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />

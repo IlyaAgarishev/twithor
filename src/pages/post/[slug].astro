@@ -1,25 +1,45 @@
 ---
 import { getCollection, render } from 'astro:content';
+import type { ImageMetadata } from 'astro';
 import { formatDate, readingMinutes, isPublished, stripTags } from '../../lib/feed';
 import SharePopover from '../../components/SharePopover.astro';
 import Base from '../../layouts/Base.astro';
 import CodeCard from '../../components/CodeCard.astro';
 
+// OG-картинки по конвенции: src/assets/og/<slug>.png|jpg — кладёшь файл с
+// именем слага статьи, и он подхватывается сам, без правок frontmatter.
+// Форматы только png/jpg: og:image качают краулеры соцсетей, а Facebook/LinkedIn
+// webp не рендерят. Webp в glob не включён специально — иначе молчаливый фолбэк
+// на логотип, и непонятно почему. Паттерн абсолютный от корня проекта — так
+// не зависим от того, как Astro резолвит относительные пути скомпилированных модулей.
+// Glob объявлен внутри getStaticPaths: Astro компилирует её в отдельный скоуп,
+// верхнеуровневые константы фронматтера туда не видны.
 export async function getStaticPaths() {
+  const ogFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/og/*.{png,jpg,jpeg}', {
+    eager: true,
+  });
+
+  const findOgImage = (id: string): ImageMetadata | undefined => {
+    const entry = Object.entries(ogFiles).find(([path]) =>
+      path.startsWith(`/src/assets/og/${id}.`),
+    );
+    return entry?.[1].default;
+  };
+
   const posts = await getCollection('posts', isPublished);
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, ogAuto: findOgImage(post.id) },
   }));
 }
 
-const { post } = Astro.props;
+const { post, ogAuto } = Astro.props;
 const { Content } = await render(post);
 
 // Лид — единственный описательный текст; в мета-теги идёт без HTML
 const metaDescription = stripTags(post.data.lead);
-// OG-картинка для меты; не задана — Base подставит дефолтный логотип
-const ogImage = post.data.ogImage;
+// OG-картинка: assets/og/<slug>.*, нет своей — og/default.png (его ищет сам Base)
+const ogImage = ogAuto;
 
 const minutes = readingMinutes(post.body);
 
@@ -38,7 +58,7 @@ const shareLinks = {
 <Base
   title={`${post.data.title} — Twithor`}
   description={metaDescription}
-  image={ogImage?.src}
+  image={ogImage}
   type="article"
 >
   <main class="post-page">

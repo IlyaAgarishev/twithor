@@ -27,6 +27,7 @@ const INITIAL_POSTS = 3;
 
     <!-- ======================= MAIN FEED ======================= -->
     <main class="main">
+      <h1 class="sr-only">Twithor — a blog about development</h1>
       <div class="feed" id="feed">
         {posts.map((post, i) => (
           <FeedPost post={post} hidden={i >= INITIAL_POSTS} />

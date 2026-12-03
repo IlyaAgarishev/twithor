@@ -1,0 +1,27 @@
+
+> twithor@0.1.0 predev
+> node scripts/compress-animated.mjs --check
+
+– cat_painting.webp: выход уже есть, пропускаю
+– me_but.gif: выход уже есть, пропускаю
+compress-animated: выходы на месте у 2/2, дожато 0, статичных пропущено 0
+
+> twithor@0.1.0 dev
+> astro dev --host --port 4399
+
+[2m13:02:36[22m [34m[types][39m Generated [2m1ms[22m
+[2m13:02:37[22m [34m[content][39m Syncing content
+[2m13:02:37[22m [34m[content][39m Astro config changed
+[2m13:02:37[22m [34m[content][39m Clearing content store
+[2m13:02:37[22m [34m[content][39m Synced content
+[2m13:02:37[22m [34m[vite][39m Re-optimizing dependencies because vite config has changed
+
+[42m[1m astro [22m[49m [32mv5.18.2[39m [2mready in[22m 1008 [2mms[22m
+
+[2m┃[22m Local    [36mhttp://localhost:4399/[39m
+[2m┃[22m Network  [36mhttp://198.18.0.1:4399/[39m
+           [36mhttp://172.18.25.97:4399/[39m
+           [36mhttp://192.168.0.103:4399/[39m
+
+[2m13:02:37[22m [32mwatching for file changes...[39m
+[2m13:02:45[22m [34m[200][39m /post/welcome/ [2m242ms[22m

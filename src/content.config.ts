@@ -46,9 +46,6 @@ const posts = defineCollection({
       // Карточка-закреп: бейдж «Закреплено», шапка с автором вместо заголовка,
       // всегда самый первый пост ленты
       welcome: z.boolean().default(false),
-      // OG-картинка для превью при шаринге. Не задана ->
-      // дефолтный логотип (public/media/logo.png)
-      ogImage: z.preprocess((v) => (v === '' ? undefined : v), image().optional()),
       draft: z.boolean().default(false),
       // Сниппет для ленты на главной. Всё опционально:
       // title -> падает на title, text -> на description, media -> карточка без медиа.

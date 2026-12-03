@@ -17,6 +17,10 @@
   ],
   "frontMatter.media.folders": [
     {
+      "title": "OG-картинки (og)",
+      "path": "[[workspace]]/src/assets/og"
+    },
+    {
       "title": "Статичные картинки (static_raw)",
       "path": "[[workspace]]/src/assets/static_raw"
     },
@@ -85,11 +89,6 @@
           "title": "Черновик (не публикуется)",
           "name": "draft",
           "type": "boolean"
-        },
-        {
-          "title": "OG-картинка для превью при шаринге (пусто = дефолтный логотип)",
-          "name": "ogImage",
-          "type": "image"
         },
         {
           "title": "Сниппет для ленты",
