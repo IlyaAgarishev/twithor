@@ -18,8 +18,8 @@ const INITIAL_POSTS = 3;
 ---
 
 <Base
-  title="Twithor — блог о разработке"
-  description="Twithor — минималистичная лента о разработке: код, разборы и короткие заметки без SEO-шума."
+  title="Twithor — a blog about development"
+  description="Twithor — a minimal feed about development: code, deep dives, and short notes without the SEO noise."
   isHome
 >
   <div class="app">
@@ -33,7 +33,7 @@ const INITIAL_POSTS = 3;
         ))}
       </div>
 
-      {posts.length > INITIAL_POSTS && <button class="load-more" type="button">Показать ещё</button>}
+      {posts.length > INITIAL_POSTS && <button class="load-more" type="button">Show more</button>}
 
       <footer class="main-footer">
         <p>a Ilya Agarishev production.</p>
@@ -103,9 +103,9 @@ const INITIAL_POSTS = 3;
       const ok = await copyToClipboard(new URL(`/post/${scope?.dataset.postId}/`, location.origin).toString());
       if (!ok) return;
       const label = shareCopy.querySelector('span');
-      label.textContent = 'Скопировано';
+      label.textContent = 'Copied';
       setTimeout(() => {
-        label.textContent = 'Скопировать ссылку';
+        label.textContent = 'Copy link';
         closeAllPopovers();
       }, 1200);
       return;
@@ -119,7 +119,7 @@ const INITIAL_POSTS = 3;
     const label = button.querySelector('span');
     if (!label) return;
     const previous = label.textContent;
-    label.textContent = 'Скопировано';
+    label.textContent = 'Copied';
     setTimeout(() => {
       label.textContent = previous;
     }, 2000);

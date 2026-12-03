@@ -1,70 +1,70 @@
 ---
-title: "Эталонная статья: все фишки Twithor в одном посте"
-lead: "Шпаргалка для автора: что и как вставляется в статью — код, гифки, видео, цитаты, таблицы. Пост-черновик, на прод не попадает."
+title: "Reference article: every Twithor feature in one post"
+lead: "The author's cheat sheet: what can be embedded in an article and how — code, gifs, video, quotes, tables. A draft post, it never goes to production."
 pubDate: 2026-12-02
-category: "Разработка"
+category: "Development"
 draft: true
 snippet:
-  text: "Шпаргалка по всем фишкам статьи: код, гифки, видео, цитаты, таблицы. Смотри исходник и копируй."
+  text: "A cheat sheet of every article feature: code, gifs, video, quotes, tables. Open the source and copy."
   media:
     type: image
     image: "../../assets/optimized_animated/me_but.webp"
-    alt: "Я и этот проект"
+    alt: "Me and this project"
 ---
 import CodeCard from '../../components/CodeCard.astro';
 import meButGif from '../../assets/optimized_animated/me_but.webp';
 
 export const components = { pre: CodeCard };
 
-Это эталонная статья: тут собраны все элементы оформления, которые понимает Twithor. Смотри на исходник (`src/content/posts/etalon.mdx`) — и копируй оттуда.
+This is the reference article: it contains every formatting element Twithor understands. Look at the source (`src/content/posts/etalon.mdx`) — and copy from there.
 
-## Заголовки
+## Headings
 
-Заголовки начинай с `##` (второго уровня) — `#` зарезервирован под тайтл статьи.
+Start headings with `##` (second level) — `#` is reserved for the article title.
 
-### Третий уровень
+### Third level
 
-#### Четвёртый уровень
+#### Fourth level
 
-## Текст: жирный, курсив и прочее
+## Text: bold, italic, and more
 
-Обычный текст, **жирный**, *курсив*, ***жирный курсив***, ~~зачёркнутый~~ и `инлайн-код`. Эмодзи тоже работают: 🍾 🚀 💀.
+Plain text, **bold**, *italic*, ***bold italic***, ~~strikethrough~~, and `inline code`. Emojis work too: 🍾 🚀 💀.
 
-Ссылки: [внутренняя — на страницу автора](/author/) и [внешняя — на MDN](https://developer.mozilla.org/ru/), а ещё авто-ссылки: https://twithor.com
+Links: [an internal one — to the author page](/author/) and [an external one — to MDN](https://developer.mozilla.org/en/), plus auto-links: https://twithor.com
 
-## Списки
+## Lists
 
-Обычный:
+Plain:
 
-- первый пункт
-- второй пункт
-  - вложенный пункт
+- first item
+- second item
+  - nested item
 
-Нумерованный:
+Numbered:
 
-1. Написал пост
-2. Проверил превью
-3. Задеплоил
+1. Wrote the post
+2. Checked the preview
+3. Deployed it
 
-Чеклист:
+Checklist:
 
-- [x] Настроил CMS
-- [x] Прикрутил деплой
-- [ ] Отстрелил SEO-шум
+- [x] Set up the CMS
+- [x] Hooked up the deploy
+- [ ] Shot the SEO noise
 
-## Цитаты
+## Quotes
 
-> Это цитата — серый текст с голубой полосой слева. Хороша для выдержек из чужих статей и комментариев под кодом.
+> This is a quote — gray text with a blue bar on the left. Good for excerpts from other articles and comments under code.
 
-> Цитаты могут быть **многострочными**.
+> Quotes can be **multiline**.
 >
-> И с вложенными списками внутри:
-> - пункт раз
-> - пункт два
+> And contain nested lists:
+> - item one
+> - item two
 
-## Код
+## Code
 
-Код-блок сам становится тёмной карточкой с ярлыком языка и кнопкой «Копировать»:
+A code block automatically becomes a dark card with a language tag and a «Copy» button:
 
 ```ts
 type Theme = {
@@ -77,7 +77,7 @@ const theme = {
   radius: 12,
 } satisfies Theme;
 
-// theme.accent: "#1D9BF0", а не string
+// theme.accent is "#1D9BF0", not string
 console.log(theme);
 ```
 
@@ -92,61 +92,61 @@ console.log(theme);
 
 ```html
 <figure class="article-figure">
-  <img src="/media/oblozhka.webp" alt="Что на картинке" loading="lazy" />
-  <figcaption>Подпись под картинкой</figcaption>
+  <img src="/media/cover.webp" alt="What's on the picture" loading="lazy" />
+  <figcaption>A caption under the picture</figcaption>
 </figure>
 ```
 
-## Картинки и гифки
+## Images and gifs
 
-Своя гифка из проекта (`src/assets/`, грузится через импорт — отдаётся оптимизированным webp):
-
-<figure class="article-figure">
-  <img src={meButGif.src} width={meButGif.width} height={meButGif.height} alt="Я и этот проект" loading="lazy" />
-  <figcaption>Единственная реальная причина, зачем мне этот проект.</figcaption>
-</figure>
-
-Гифка с внешнего сайта (тянется с giphy напрямую):
+Your own gif from the project (`src/assets/`, loaded via import — served as an optimized webp):
 
 <figure class="article-figure">
-  <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Кот стучит по клавиатуре" loading="lazy" />
-  <figcaption>Внешняя гифка — просто ссылка в src</figcaption>
+  <img src={meButGif.src} width={meButGif.width} height={meButGif.height} alt="Me and this project" loading="lazy" />
+  <figcaption>The only real reason I built this project.</figcaption>
 </figure>
 
-## Видео с YouTube
+A gif from an external site (pulled straight from giphy):
 
-Вставляется через iframe-embed (берётся из «Поделиться → Встроить»):
+<figure class="article-figure">
+  <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="A cat typing on a keyboard" loading="lazy" />
+  <figcaption>An external gif — just a link in src</figcaption>
+</figure>
+
+## YouTube video
+
+Embedded via iframe-embed (taken from «Share → Embed»):
 
 <figure class="article-video">
-  <iframe src="https://www.youtube.com/embed/OFpnlfB7yVQ" title="Кот с Цыплятами!" allowfullscreen loading="lazy"></iframe>
-  <figcaption>Ролик с YouTube — адаптивные 16:9 без единого скрипта</figcaption>
+  <iframe src="https://www.youtube.com/embed/OFpnlfB7yVQ" title="Cat with Chicks!" allowfullscreen loading="lazy"></iframe>
+  <figcaption>A YouTube video — responsive 16:9 without a single script</figcaption>
 </figure>
 
-## Таблица
+## Table
 
-| Приём        | Зачем нужен                          | Цена          |
-| ------------ | ------------------------------------ | ------------- |
-| `memo()`     | кешировать тяжёлые вычисления        | память        |
-| `lazy()`     | грузить остров по мере необходимости | задержка      |
-| `preconnect` | ускорить сторонние запросы           | TCP-сокет     |
+| Trick       | What it's for                        | Cost        |
+| ----------- | ------------------------------------ | ----------- |
+| `memo()`    | caching heavy computations           | memory      |
+| `lazy()`    | loading an island on demand          | latency     |
+| `preconnect`| speeding up third-party requests     | TCP socket  |
 
-## Разделитель
+## Divider
 
 ---
 
-## Сноски
+## Footnotes
 
-У Twithor[^1] есть ещё и RSS[^rss], если тебе удобнее читать через читалку.
+Twithor[^1] also has an RSS[^rss] feed, if you prefer reading via a reader.
 
-[^1]: Личный блог Ильи Агарышева — twithor.com
-[^rss]: /rss.xml — фид, который собирается на билде
+[^1]: Ilya Agarishev's personal blog — twithor.com
+[^rss]: /rss.xml — the feed, generated at build time
 
-## Что НЕ вставляется
+## What does NOT embed
 
-- Формы и инпуты — сайт статический, отправлять некуда.
-- Комментарии — обсуждение живёт в соцсетях.
-- Куча скриптов — каждый килобайт JS на счету.
+- Forms and inputs — the site is static, there's nowhere to send them.
+- Comments — the discussion lives on social media.
+- A pile of scripts — every kilobyte of JS counts.
 
-## Итог
+## Wrap-up
 
-Эталон лежит рядом: `src/content/posts/etalon.mdx`. Новый пост — копируй его и вычищай лишнее.
+The reference lives nearby: `src/content/posts/etalon.mdx`. For a new post — copy it and strip what you don't need.

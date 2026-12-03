@@ -18,25 +18,25 @@ export function stripTags(html: string): string {
 export const isPublished = ({ data }: Pick<Post, 'data'>) =>
   !data.draft || import.meta.env.DEV;
 
-const MONTHS_GENITIVE = [
-  'Января',
-  'Февраля',
-  'Марта',
-  'Апреля',
-  'Мая',
-  'Июня',
-  'Июля',
-  'Августа',
-  'Сентября',
-  'Октября',
-  'Ноября',
-  'Декабря',
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
-/** Дата в формате «18 Сентября, 2026». pubDate без времени, поэтому берём UTC-части —
+/** Дата в формате «September 18, 2026». pubDate без времени, поэтому берём UTC-части —
  *  чтобы дата не уехала на день назад на билд-машине в другом часовом поясе. */
 export function formatDate(date: Date): string {
-  return `${date.getUTCDate()} ${MONTHS_GENITIVE[date.getUTCMonth()]}, ${date.getUTCFullYear()}`;
+  return `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 }
 
 /**
@@ -67,10 +67,10 @@ export function readingMinutes(body: string | undefined): number {
  */
 export function relativeTime(date: Date, now = new Date()): string {
   const minutes = Math.max(1, Math.round((now.getTime() - date.getTime()) / 60000));
-  if (minutes < 60) return `${minutes} мин`;
+  if (minutes < 60) return `${minutes} min`;
   const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours} ч`;
-  return `${Math.round(hours / 24)} дн`;
+  if (hours < 24) return `${hours} h`;
+  return `${Math.round(hours / 24)} d`;
 }
 
 /**

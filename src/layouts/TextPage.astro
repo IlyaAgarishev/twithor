@@ -23,7 +23,7 @@ const { title, heading, label, lead, description, noindex = false } = Astro.prop
 <Base title={title} description={description ?? lead} noindex={noindex}>
   <main class="post-page">
     <div class="article-sub">
-      <a class="page-back" href="/" aria-label="Назад">
+      <a class="page-back" href="/" aria-label="Back">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
       </a>
       <span>{label}</span>

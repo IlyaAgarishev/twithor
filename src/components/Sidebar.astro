@@ -10,14 +10,14 @@ const { active = 'home' } = Astro.props;
 
 <aside class="sidebar">
   <div class="sidebar-inner">
-    <nav class="nav" aria-label="Основная навигация">
+    <nav class="nav" aria-label="Main navigation">
       <a
         class:list={['nav-link', { 'is-active': active === 'home' }]}
         href="/"
         aria-current={active === 'home' ? 'page' : undefined}
       >
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 3.8l8 6.7V20a1 1 0 0 1-1 1h-4.6v-6.2H9.6V21H5a1 1 0 0 1-1-1z"/></svg>
-        <span class="nav-label">Главная</span>
+        <span class="nav-label">Home</span>
       </a>
       <a
         class:list={['nav-link', 'nav-trending', { 'is-active': active === 'trending' }]}
@@ -25,7 +25,7 @@ const { active = 'home' } = Astro.props;
         aria-current={active === 'trending' ? 'page' : undefined}
       >
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-        <span class="nav-label">В тренде</span>
+        <span class="nav-label">Trending</span>
       </a>
       <a
         class:list={['nav-link', { 'is-active': active === 'bookmarks' }]}
@@ -33,7 +33,7 @@ const { active = 'home' } = Astro.props;
         aria-current={active === 'bookmarks' ? 'page' : undefined}
       >
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg>
-        <span class="nav-label">Закладки</span>
+        <span class="nav-label">Bookmarks</span>
       </a>
       <a
         class:list={['nav-link', { 'is-active': active === 'author' }]}
@@ -41,7 +41,7 @@ const { active = 'home' } = Astro.props;
         aria-current={active === 'author' ? 'page' : undefined}
       >
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
-        <span class="nav-label">Автор</span>
+        <span class="nav-label">Author</span>
       </a>
     </nav>
 

@@ -3,49 +3,48 @@ import TextPage from '../layouts/TextPage.astro';
 ---
 
 <TextPage
-  title="Специальные возможности — Twithor"
-  heading="Специальные возможности"
-  label="Специальные возможности"
-  lead="Сайт рассчитан на всех: им управляет клавиатура, его читают скринридеры, а системная настройка «уменьшить движение» реально работает."
+  title="Accessibility — Twithor"
+  heading="Accessibility"
+  label="Accessibility"
+  lead="The site is built for everyone: it is keyboard-operable, screen-reader friendly, and the system's 'reduce motion' setting actually works."
 >
-  <h2>Управление с клавиатуры</h2>
+  <h2>Keyboard control</h2>
   <p>
-    Все интерактивные элементы — настоящие <code>button</code> и <code>a</code>, а не кликабельные
-    <code>div</code>: по ним можно пройтись Tab'ом в порядке чтения страницы. Фокус всегда виден —
-    вокруг элемента появляется контрастная рамка (никаких «невидимых» состояний). Кнопка «назад»,
-    меню, закладки, «поделиться» и код-копирование работают без мыши, а Escape закрывает
-    открытое: поповер «Поделиться», модальное окно и лайтбокс с фото.
+    All interactive elements are real <code>button</code> and <code>a</code> elements, not clickable
+    <code>div</code>s: you can Tab through them in the page's reading order. Focus is always visible —
+    a contrasting outline appears around the element (no "invisible" states). The back button,
+    the menu, bookmarks, sharing, and code copying all work without a mouse, and Escape closes
+    whatever is open: the Share popover, the modal window, and the photo lightbox.
   </p>
 
-  <h2>Скринридеры и семантика</h2>
+  <h2>Screen readers and semantics</h2>
   <p>
-    Разметка семантическая: <code>nav</code>, <code>main</code>, заголовки в иерархии, активный
-    пункт меню помечен <code>aria-current="page"</code>. Иконки-кнопки подписаны
-    (<code>aria-label</code>: «В закладки», «Поделиться», «Скопировать код»), декоративные
-    картинки скрыты через <code>aria-hidden</code> и <code>alt=""</code>, а состояние передаётся
-    атрибутами: <code>aria-pressed</code> у закладок и <code>aria-expanded</code> у меню с поповером.
-    Модальные окна объявлены как <code>role="dialog"</code> с <code>aria-modal</code>.
+    The markup is semantic: <code>nav</code>, <code>main</code>, headings in a hierarchy, and the active
+    menu item is marked with <code>aria-current="page"</code>. Icon buttons are labeled
+    (<code>aria-label</code>: "Add to bookmarks", "Share", "Copy code"), decorative images are hidden
+    with <code>aria-hidden</code> and <code>alt=""</code>, and state is conveyed through attributes:
+    <code>aria-pressed</code> on bookmarks and <code>aria-expanded</code> on the menu and popover.
+    Modal windows are declared as <code>role="dialog"</code> with <code>aria-modal</code>.
   </p>
 
-  <h2>Меньше движения</h2>
+  <h2>Reduced motion</h2>
   <p>
-    Если в системе включено «уменьшить анимацию» (<code>prefers-reduced-motion</code>),
-    сайт её уважает: плавные скроллы и переходы отключаются, интерфейс отвечает мгновенно.
-    Автопроигрывающихся каруселей и мигающих блоков здесь нет и без этой настройки.
+    If "reduce motion" (<code>prefers-reduced-motion</code>) is enabled in your system, the site
+    respects it: smooth scrolling and transitions are disabled, and the interface responds instantly.
+    There are no auto-playing carousels or flashing blocks here even without that setting.
   </p>
 
-  <h2>Контраст и текст</h2>
+  <h2>Contrast and text</h2>
   <p>
-    Основной текст — почти чёрный на светлом фоне, контраст с большим запасом относительно
-    нормы WCAG AA. Размеры и отступы заданы так, чтобы страница не разваливалась при
-    системном масштабировании, а на узких экранах перестраивается мобильная версия.
+    Body text is near-black on a light background, with contrast well above the WCAG AA threshold.
+    Sizes and spacing are set so the page doesn't fall apart under system-level scaling, and on
+    narrow screens the mobile layout takes over.
   </p>
 
-  <h2>Изображения и шрифты</h2>
+  <h2>Images and fonts</h2>
   <p>
-    Содержательные картинки имеют осмысленный <code>alt</code> (обложка поста — её название,
-    фото в лайтбоксе подписаны), декоративные аватарки скринридеры игнорируют. Шрифты
-    лежат на самом сайте и грузятся напрямую — никаких внешних CDN, которые могут
-    не загрузиться.
+    Meaningful images have descriptive <code>alt</code> text (a post's cover is its title, photos in
+    the lightbox are captioned), decorative avatars are ignored by screen readers. Fonts are hosted
+    on the site itself and loaded directly — no external CDNs that might fail to load.
   </p>
 </TextPage>

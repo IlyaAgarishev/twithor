@@ -17,20 +17,20 @@ const trends = pickTrends(posts);
 ---
 
 <Base
-  title="В тренде — Twithor"
-  description="Тренды Twithor: о чём говорят в ленте прямо сейчас, и кого стоит читать."
+  title="Trending — Twithor"
+  description="Twithor trends: what the feed is talking about right now, and who to read."
 >
   <div class="app">
     <Sidebar active="trending" />
 
     <main class="main page-main trends-page">
       <header class="page-head">
-        <a class="page-back" href="/" aria-label="Назад">
+        <a class="page-back" href="/" aria-label="Back">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
         </a>
         <div class="page-titles">
-          <h1>В тренде <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></h1>
-          <p class="page-subtitle">О чём все говорят прямо сейчас</p>
+          <h1>Trending <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></h1>
+          <p class="page-subtitle">What everyone is talking about right now</p>
         </div>
       </header>
 
@@ -39,13 +39,13 @@ const trends = pickTrends(posts);
           <a class="trend" href={`/post/${post.id}/`}>
             <span class="trend-cat">{post.data.category}</span>
             <strong class="trend-name">{post.data.title}</strong>
-            <span class="trend-time">{readingMinutes(post.body)} мин чтения</span>
+            <span class="trend-time">{readingMinutes(post.body)} min read</span>
           </a>
         ))}
       </section>
 
       <section class="card">
-        <h2>Кого читать</h2>
+        <h2>Who to follow</h2>
         <div class="who-row">
           <a class="avatar" href="https://overreacted.io/" target="_blank" rel="noopener" aria-label="Dan Abramov">
             <Image src={danAbramov} alt="" width={46} height={46} densities={[1, 2]} />
@@ -54,7 +54,7 @@ const trends = pickTrends(posts);
             <span class="who-name"><a href="https://overreacted.io/" target="_blank" rel="noopener">Dan Abramov</a></span>
             <span class="who-handle">@dan_abramov</span>
           </span>
-          <a class="btn-follow" href="https://overreacted.io/" target="_blank" rel="noopener">Читать</a>
+          <a class="btn-follow" href="https://overreacted.io/" target="_blank" rel="noopener">Follow</a>
         </div>
         <div class="who-row">
           <a class="avatar" href="https://mrale.ph/" target="_blank" rel="noopener" aria-label="Slava Egorov">
@@ -64,7 +64,7 @@ const trends = pickTrends(posts);
             <span class="who-name"><a href="https://mrale.ph/" target="_blank" rel="noopener">Slava Egorov</a></span>
             <span class="who-handle">@mraleph</span>
           </span>
-          <a class="btn-follow" href="https://mrale.ph/" target="_blank" rel="noopener">Читать</a>
+          <a class="btn-follow" href="https://mrale.ph/" target="_blank" rel="noopener">Follow</a>
         </div>
         <div class="who-row">
           <a class="avatar" href="/author/" aria-label="Ilya Agarishev">
@@ -73,14 +73,14 @@ const trends = pickTrends(posts);
           <span class="who-meta">
             <span class="who-name">
               <a href="/author/">Ilya Agarishev</a>
-              <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
+              <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Verified account">
                 <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
                 <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
             <span class="who-handle">@ilya_agarishev</span>
           </span>
-          <button class="btn-follow is-following" type="button" disabled>Читаю</button>
+          <button class="btn-follow is-following" type="button" disabled>Following</button>
         </div>
       </section>
 

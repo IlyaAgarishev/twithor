@@ -16,7 +16,7 @@ import { followersWord, formatFollowers, postsWord } from '../lib/format';
 // Число подписчиков берём из GitHub API на этапе сборки.
 const followers = await getGithubFollowers();
 const followersCount = followers === null ? null : formatFollowers(followers);
-const followersWordText = followers === null ? 'подписчиков' : followersWord(followers);
+const followersWordText = followers === null ? 'followers' : followersWord(followers);
 
 // Статьи считаем из коллекции content (src/content/posts) — она же «база данных» статей.
 // Черновики не считаем: их нигде на сайте не видно.
@@ -25,26 +25,26 @@ const postsWordText = postsWord(postsCount);
 ---
 
 <Base
-  title="Илья Агарышев — Twithor"
-  description="Илья Агарышев — Senior Frontend-разработчик. Автор блога Twithor."
+  title="Ilya Agarishev — Twithor"
+  description="Ilya Agarishev — Senior Frontend Engineer. Creator of the Twithor blog."
 >
   <div class="app">
     <Sidebar active="author" />
     <main class="main page-main">
       <header class="page-head">
-        <a class="page-back" href="/" aria-label="Назад">
+        <a class="page-back" href="/" aria-label="Back">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
         </a>
-        <h1>Автор</h1>
+        <h1>Author</h1>
       </header>
 
       <!-- ======================= PROFILE (ABOUT) ======================= -->
-      <section class="profile" aria-label="Профиль автора">
+      <section class="profile" aria-label="Author profile">
         <div class="profile-banner">
           <Image
             class="profile-banner-img"
             src={meWide}
-            alt="Обложка профиля — Илья Агарышев"
+            alt="Profile banner — Ilya Agarishev"
             widths={[400, 800, 1200]}
             sizes="(max-width: 500px) 100vw, 596px"
             loading="eager"
@@ -53,23 +53,23 @@ const postsWordText = postsWord(postsCount);
         </div>
 
         <div class="profile-top">
-          <button class="profile-avatar" id="profile-avatar" type="button" aria-haspopup="dialog" aria-controls="lightbox" aria-label="Открыть фото — Илья Агарышев">
-            <Image src={media1} alt="Аватар — Илья Агарышев" width={116} height={116} densities={[1, 2]} loading="eager" />
+          <button class="profile-avatar" id="profile-avatar" type="button" aria-haspopup="dialog" aria-controls="lightbox" aria-label="Open photos — Ilya Agarishev">
+            <Image src={media1} alt="Avatar — Ilya Agarishev" width={116} height={116} densities={[1, 2]} loading="eager" />
           </button>
-          <button class="btn-follow is-following" type="button" disabled>Читаю</button>
+          <button class="btn-follow is-following" type="button" disabled>Following</button>
         </div>
 
         <div class="profile-info">
           <h2 class="profile-name">
-            Илья Агарышев
-            <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Подтверждённый аккаунт">
+            Ilya Agarishev
+            <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Verified account">
               <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
               <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </h2>
           <p class="profile-handle">@ilya_agarishev</p>
 
-          <p class="profile-bio">Senior Frontend-разработчик. 8 лет опыта, крупные международные финтех-компании. С детства увлекаюсь программированием и стартапами. Имею большую любовь к веб-дизайну и построению дизайн систем. Веду Twithor — ленту о разработке и бизнесе.</p>
+          <p class="profile-bio">Senior Frontend Engineer. 8 years of experience across major fintech companies. Hooked on coding and startups since I was a kid. Deeply passionate about web design and building design systems. Creator of Twithor.</p>
 
           <div class="profile-links">
             <a class="profile-link" href="mailto:ilyagarishev@gmail.com">
@@ -80,7 +80,7 @@ const postsWordText = postsWord(postsCount);
 
           <p class="profile-stats">
             <span><b>{postsCount}</b> {postsWordText}</span>
-            <span><b data-followers-count>{followersCount ?? '—'}</b> <span data-followers-word>{followersWordText}</span> на <a class="profile-github" href="https://github.com/IlyaAgarishev" target="_blank" rel="noopener">github</a></span>
+            <span><b data-followers-count>{followersCount ?? '—'}</b> <span data-followers-word>{followersWordText}</span> on <a class="profile-github" href="https://github.com/IlyaAgarishev" target="_blank" rel="noopener">github</a></span>
           </p>
         </div>
 
@@ -90,21 +90,21 @@ const postsWordText = postsWord(postsCount);
       <div class="lightbox" id="lightbox" aria-hidden="true">
         <div class="modal-overlay" data-lightbox-close></div>
 
-        <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="Предыдущее фото">
+        <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="Previous photo">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
         </button>
-        <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="Следующее фото">
+        <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="Next photo">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
         </button>
 
         <span class="lightbox-counter" id="lightbox-counter">1 / 4</span>
 
-        <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Фото — Илья Агарышев">
+        <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Photos — Ilya Agarishev">
           <div class="lightbox-track" id="lightbox-track">
-            <figure class="lightbox-slide"><Image src={media1} alt="Илья Агарышев — фото 1" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
-            <figure class="lightbox-slide"><Image src={media2} alt="Илья Агарышев — фото 2" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
-            <figure class="lightbox-slide"><Image src={media3} alt="Илья Агарышев — фото 3" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
-            <figure class="lightbox-slide"><Image src={media4} alt="Илья Агарышев — фото 4" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+            <figure class="lightbox-slide"><Image src={media1} alt="Ilya Agarishev — photo 1" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+            <figure class="lightbox-slide"><Image src={media2} alt="Ilya Agarishev — photo 2" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+            <figure class="lightbox-slide"><Image src={media3} alt="Ilya Agarishev — photo 3" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
+            <figure class="lightbox-slide"><Image src={media4} alt="Ilya Agarishev — photo 4" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
           </div>
         </div>
       </div>

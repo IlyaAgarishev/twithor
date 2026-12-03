@@ -8,8 +8,8 @@ export async function GET(context) {
   );
 
   return rss({
-    title: 'Twithor — блог о разработке',
-    description: 'Код, разборы и короткие заметки без SEO-шума.',
+    title: 'Twithor — a blog about development',
+    description: 'Code, deep dives, and short notes without the SEO noise.',
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,
