@@ -41,7 +41,7 @@ jobs:
           # Папка сайта на сервере, например /www/twithor.com/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           local-dir: dist/
-          protocol: ftp
+          protocol: ftps
           # Дефолт этого экшена и так «синхронизация»: на сервере удаляются
           # файлы, которых нет в свежей сборке — удалённые статьи не остаются
           # на хостинге. Отключить это можно только dangerous-clean-slate.
