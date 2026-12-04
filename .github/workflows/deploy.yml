@@ -1,0 +1,48 @@
+# Деплой на Reg.ru: пуш в master -> сборка -> FTP-заливка dist/.
+# Креды — только в GitHub Secrets (см. README, раздел «Деплой»).
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+  # Ручной запуск из вкладки Actions — для передеплоя без пуша
+  workflow_dispatch:
+
+# Одновременно одна заливка: новые пуши отменяют невкошенный предыдуший
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to Reg.ru (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # Папка сайта на сервере, например /www/twithor.com/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: dist/
+          # FTPS. Если хостинг его не даёт — поменяй на `ftp`
+          protocol: ftpes
+          # На сервере удаляются файлы, которых нет в свежей сборке:
+          # удалённые статьи не остаются на хостинге
+          server-sync: true
