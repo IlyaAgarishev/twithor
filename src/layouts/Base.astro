@@ -16,6 +16,21 @@ import interCyr700 from '@fontsource/inter/files/inter-cyrillic-700-normal.woff2
 import interLat700 from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
 import SiteHeader from '../components/SiteHeader.astro';
 import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import logoImg from '../assets/static_raw/logo.png';
+
+// Прелоад логотипа шапки: он есть на каждой странице, и на мобилке при
+// переходах между страницами успевал «моргнуть» (загрузка/декод начинались
+// только когда браузер доходил до body). <link rel=preload> в head стартует
+// раньше. URL-ы должны совпадать с srcset в SiteHeader — иначе загрузка x2.
+const logoSrcset = (
+  await Promise.all(
+    [112, 224].map(async (width) => {
+      const { src } = await getImage({ src: logoImg, width, format: 'webp' });
+      return `${src} ${width}w`;
+    }),
+  )
+).join(', ');
 
 const fontPreloads = [
   interCyr400,
@@ -71,6 +86,7 @@ const ogImageMeta = image ?? ogDefault;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <link rel="preload" as="image" imagesrcset={logoSrcset} imagesizes="(max-width: 700px) 84px, 112px" fetchpriority="high" />
     {ogImageMeta && (
       <>
         <meta property="og:image" content={new URL(ogImageMeta.src, Astro.site)} />

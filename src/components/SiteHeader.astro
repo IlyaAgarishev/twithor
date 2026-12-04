@@ -18,7 +18,14 @@ import logo from '../assets/static_raw/logo.png';
     </div>
 
     <a class="header-logo" href="#" aria-label="Twithor — back to top">
-      <Image src={logo} alt="Twithor" widths={[112, 224]} sizes="(max-width: 700px) 84px, 112px" />
+      <Image
+        src={logo}
+        alt="Twithor"
+        widths={[112, 224]}
+        sizes="(max-width: 700px) 84px, 112px"
+        loading="eager"
+        fetchpriority="high"
+      />
     </a>
 
     <div class="header-right">
