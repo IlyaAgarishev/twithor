@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import travolta from '../assets/optimized_animated/travolta.webp';
 ---
 
 <Base
@@ -15,7 +16,20 @@ import Base from '../layouts/Base.astro';
       <span>Error 404</span>
     </div>
     <h1 class="article-title">Page not found</h1>
-    <p class="article-lead">Looks like this post doesn't exist — or it's still sitting in drafts.</p>
+    <p class="article-lead">Maybe I’m still cooking it up in the lab :D</p>
+    <figure class="article-figure gif-figure">
+      <img src={travolta.src} width={travolta.width} height={travolta.height} alt="Confused Travolta looking around" loading="lazy" />
+      <figcaption>Where am I?</figcaption>
+    </figure>
     <p><a class="btn-primary" href="/">Go to the homepage 🚀</a></p>
   </main>
 </Base>
+
+<style>
+  /* Ширину зажимаем у figure, а не у img: тогда figcaption центруется
+     относительно той же ширины, что и гифка. Сама figure прижата влево. */
+  .gif-figure {
+    width: 70%;
+    margin: 26px 0;
+  }
+</style>
