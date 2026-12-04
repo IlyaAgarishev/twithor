@@ -47,6 +47,9 @@ const posts = defineCollection({
       // всегда самый первый пост ленты
       welcome: z.boolean().default(false),
       draft: z.boolean().default(false),
+      // Свой заголовок для og-карточки поста (шаблон /og-post/ + генератор npm run og).
+      // Не задан -> на карточке будет title поста
+      og_img_title: z.string().optional(),
       // Сниппет для ленты на главной. Всё опционально:
       // title -> падает на title, text -> на description, media -> карточка без медиа.
       snippet: z

@@ -1,0 +1,146 @@
+---
+// ШАБЛОН дефолтной OG-карточки всего сайта (1200×630). Виден только в dev.
+// Роут сделан динамическим [...template] специально: у статических роутов Astro
+// getStaticPaths игнорирует, а у динамических пустой список честно убирает
+// страницу с прод-сборки. Скриншот делает scripts/generate-og.mjs (npm run og).
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/inter/800.css';
+import '../../styles/global.css';
+import { Image } from 'astro:assets';
+import avatar from '../../assets/static_raw/media_1.jpg';
+
+export async function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { template: undefined } }] : [];
+}
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OG template — default</title>
+  </head>
+  <body>
+    <div class="og-stage">
+      <div class="og-card">
+        <h1 class="og-brand"><span class="og-brand-twi">Twi</span><span class="og-brand-thor">thor</span></h1>
+        <p class="og-tagline">Ilya Agaryshev’s personal blog</p>
+
+        <div class="og-author">
+          <img class="og-avatar" src={avatar.src} alt="Ilya Agarishev" />
+          <span class="og-name">Ilya Agarishev</span>
+          <svg class="og-verified" viewBox="0 0 24 24" role="img" aria-label="Verified account">
+            <circle cx="12" cy="12" r="9.4" fill="#1d9bf0"/>
+            <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Превью-удобство: если окно меньше карточки — отмасштабируем, чтобы всё
+      // влезло в экран. При скриншоте генератором вьюпорт ровно 1200×630,
+      // масштаб = 1, transform не применяется — картинка не искажается.
+      const fit = () => {
+        const card = document.querySelector<HTMLElement>('.og-card');
+        if (!card) return;
+        const scale = Math.min(window.innerWidth / 1200, window.innerHeight / 630);
+        if (scale < 0.99) {
+          card.style.transform = `scale(${scale})`;
+          card.style.transformOrigin = 'top left';
+        } else {
+          card.style.transform = '';
+        }
+      };
+      fit();
+      window.addEventListener('resize', fit);
+    </script>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #e5e7eb;
+  }
+
+  .og-stage {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+  }
+
+  .og-card {
+    /* Ровно размер OG-картинки. Без border-radius: JPEG не умеет прозрачность,
+       скруглённые углы стали бы чёрными. */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    width: 1200px;
+    height: 630px;
+    border: 3px solid #000;
+    background-color: #fafafa;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+      linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+      linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: auto, 8px 8px, 8px 8px;
+  }
+
+  .og-brand {
+    margin: 0;
+    font-size: 116px;
+    font-weight: 800;
+    letter-spacing: -4px;
+    line-height: 1;
+    color: var(--text, #0f1419);
+  }
+
+  .og-brand-twi {
+    color: #f59336;
+  }
+
+  .og-brand-thor {
+    color: #a72131;
+  }
+
+  .og-tagline {
+    margin: 0;
+    font-size: 36px;
+    font-weight: 500;
+    color: var(--muted, #536471);
+  }
+
+  .og-author {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 26px;
+  }
+
+  .og-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 3px solid #000;
+    object-fit: cover;
+  }
+
+  .og-name {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--text, #0f1419);
+  }
+
+  .og-verified {
+    width: 34px;
+    height: 34px;
+  }
+</style>

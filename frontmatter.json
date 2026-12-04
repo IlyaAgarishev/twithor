@@ -91,6 +91,12 @@
           "type": "boolean"
         },
         {
+          "title": "Свой заголовок для OG-карточки (пусто = заголовок поста)",
+          "name": "og_img_title",
+          "type": "string",
+          "single": true
+        },
+        {
           "title": "Сниппет для ленты",
           "name": "snippet",
           "type": "fields",

@@ -6,7 +6,7 @@
  * пережимает сам Astro (static_raw → dist).
  *
  * Использование:
- *   npm run img                                — сжать всё новое
+ *   npm run gif                                — сжать всё новое
  *
  * Дефолты: width 640, quality 75 (размер после сжатия скрипт печатает в лог).
  *
@@ -26,12 +26,12 @@
  *   --check          — режим страховки на билде: выход есть → пропуск,
  *                      нет → сжать дефолтами + warning; вручную не вызывается
  *
- * Фильтр по имени: `npm run img -- foo` или `npm run img -- foo.gif` —
+ * Фильтр по имени: `npm run gif -- foo` или `npm run gif -- foo.gif` —
  * только этот файл; флаги комбинируются.
  *
  * Примеры:
- *   npm run img -- foo.gif --width 900 --quality 85
- *   npm run img -- foo --width 400 --quality 60 --force
+ *   npm run gif -- foo.gif --width 900 --quality 85
+ *   npm run gif -- foo --width 400 --quality 60 --force
  *
  * В билде (package.json: build) скрипт вызывается с флагом --check — страховка:
  * существующие выходы НЕ трогаются никогда, отсутствующие дожимаются дефолтами
@@ -178,7 +178,7 @@ async function main() {
     console.log('');
     console.log(`⚠ Внимание: новые файлы (${missingBefore.join(', ')}) сжаты дефолтами (w=${DEFAULT_WIDTH}, q=${DEFAULT_QUALITY}).`);
     console.log('  Если качество не устраивает — перегенерируй точечно:');
-    console.log('  npm run img -- <файл> --width N --quality N');
+    console.log('  npm run gif -- <файл> --width N --quality N');
   }
 
   if (checkMode) {

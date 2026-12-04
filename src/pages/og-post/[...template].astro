@@ -1,0 +1,170 @@
+---
+// ШАБЛОН OG-карточки для постов (1200×630). Виден только в dev (роут
+// [...template]: у динамических роутов пустой getStaticPaths убирает
+// страницу с прод-сборки; у статических Astro getStaticPaths игнорирует).
+// Это просто шаблон — никаких слагов и галерей. Заголовок берётся из
+// query-параметра ?title=... (можно смотреть руками в браузере), а если
+// параметра нет — показывается дефолтный пример.
+// Скриншоты делает scripts/generate-og.mjs (npm run og): он сам подставляет
+// заголовок каждого поста (og_img_title из frontmatter, иначе title)
+// и кладёт результат в src/assets/og/<slug>.jpg.
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/inter/800.css';
+import '../../styles/global.css';
+import logo from '../../assets/static_raw/logo.png';
+import avatar from '../../assets/static_raw/media_1.jpg';
+
+export async function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { template: undefined } }] : [];
+}
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OG template — post</title>
+  </head>
+  <body>
+    <div class="og-stage">
+      <div class="og-card">
+        <img class="og-logo" src={logo.src} alt="Twithor" />
+
+        <div class="og-title-box">
+          <h1 class="og-title" id="og-title">How we cut page weight by 70% without losing quality</h1>
+        </div>
+
+        <div class="og-author">
+          <img class="og-avatar" src={avatar.src} alt="Ilya Agarishev" />
+          <span class="og-name">Ilya Agarishev</span>
+          <svg class="og-verified" viewBox="0 0 24 24" role="img" aria-label="Verified account">
+            <circle cx="12" cy="12" r="9.4" fill="#1d9bf0"/>
+            <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const title = document.getElementById('og-title');
+      const box = document.querySelector<HTMLElement>('.og-title-box');
+      const card = document.querySelector<HTMLElement>('.og-card');
+
+      // Заголовок из query: /og-post/?title=Мой заголовок
+      const fromQuery = new URLSearchParams(window.location.search).get('title');
+      if (fromQuery && title) title.textContent = fromQuery;
+
+      // Автоподгон: уменьшаем кегль, пока текст не влезет в свой контейнер
+      const fit = () => {
+        if (!title || !box) return;
+        let size = 76;
+        title.style.fontSize = `${size}px`;
+        while (title.scrollHeight > box.clientHeight && size > 40) {
+          size -= 2;
+          title.style.fontSize = `${size}px`;
+        }
+      };
+
+      // Превью-удобство: если окно меньше карточки — отмасштабируем. При
+      // скриншоте генератором вьюпорт ровно 1200×630 — transform не применяется.
+      const fitStage = () => {
+        if (!card) return;
+        const scale = Math.min(window.innerWidth / 1200, window.innerHeight / 630);
+        if (scale < 0.99) {
+          card.style.transform = `scale(${scale})`;
+          card.style.transformOrigin = 'top left';
+        } else {
+          card.style.transform = '';
+        }
+      };
+
+      fit();
+      fitStage();
+      window.addEventListener('resize', () => {
+        fit();
+        fitStage();
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #e5e7eb;
+  }
+
+  .og-stage {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+  }
+
+  .og-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 1200px;
+    height: 630px;
+    padding: 44px 64px;
+    border: 3px solid #000;
+    background-color: #fafafa;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
+      linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+      linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: auto, 8px 8px, 8px 8px;
+  }
+
+  .og-logo {
+    height: 80px;
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .og-title-box {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .og-title {
+    margin: 0;
+    font-size: 76px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.12;
+    color: var(--text, #0f1419);
+  }
+
+  .og-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .og-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 3px solid #000;
+    object-fit: cover;
+  }
+
+  .og-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text, #0f1419);
+  }
+
+  .og-verified {
+    width: 28px;
+    height: 28px;
+  }
+</style>

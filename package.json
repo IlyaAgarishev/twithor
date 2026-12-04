@@ -8,7 +8,9 @@
     "predev": "node scripts/compress-animated.mjs --check",
     "build": "node scripts/compress-animated.mjs --check && astro build",
     "preview": "astro preview --host",
-    "img": "node scripts/compress-animated.mjs"
+    "gif": "node scripts/compress-animated.mjs",
+    "og": "node scripts/generate-og.mjs",
+    "og-force": "npm run og -- --force"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",
@@ -18,5 +20,9 @@
     "@fontsource/jetbrains-mono": "^5.1.0",
     "astro": "^5.2.0",
     "shiki": "^4.6.0"
+  },
+  "devDependencies": {
+    "js-yaml": "^5.5.0",
+    "puppeteer": "^26.0.0"
   }
 }
