@@ -62,7 +62,7 @@ const postsWordText = postsWord(postsCount);
 
         <div class="profile-info">
           <h2 class="profile-name">
-            Ilya Agarishev
+            {t.authorName}
             <svg class="verified" viewBox="0 0 24 24" role="img" aria-label={t.verified}>
               <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
               <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -81,7 +81,7 @@ const postsWordText = postsWord(postsCount);
 
           <p class="profile-stats">
             <span><b>{postsCount}</b> {postsWordText}</span>
-            <span><b data-followers-count>{followersCount ?? '—'}</b> <span data-followers-word>{followersWordText}</span> on <a class="profile-github" href="https://github.com/IlyaAgarishev" target="_blank" rel="noopener">github</a></span>
+            <span><b data-followers-count>{followersCount ?? '—'}</b> <span data-followers-word>{followersWordText}</span> {t.githubOn} <a class="profile-github" href="https://github.com/IlyaAgarishev" target="_blank" rel="noopener">github</a></span>
           </p>
         </div>
 
@@ -111,7 +111,7 @@ const postsWordText = postsWord(postsCount);
       </div>
 
       <footer class="main-footer">
-        <p>a Ilya Agarishev production.</p>
+        <p>{t.production}</p>
         <p>Twithor © 2026</p>
       </footer>
     </main>

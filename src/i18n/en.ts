@@ -25,6 +25,8 @@ export const en = {
   prevPhoto: 'Previous photo',
   nextPhoto: 'Next photo',
   followers: 'followers',
+  // Предлог в счётчике «N followers on github»
+  githubOn: 'on',
 
   // Лента и карточки
   minRead: 'min read',
@@ -62,6 +64,10 @@ export const en = {
 
   // Дефолтная OG-карточка (шаблон /og/, скриншотит npm run og / og:ru)
   ogTagline: 'Ilya Agarishev’s personal blog',
+  // Видимое имя автора в профиле (RU-версия по-русски, handle и ог не трогаем)
+  authorName: 'Ilya Agarishev',
+  // Подпись в подвале страниц
+  production: 'a Ilya Agarishev production.',
 
   // Страница «Тренды»
   trendingSubtitle: 'What everyone is talking about right now',

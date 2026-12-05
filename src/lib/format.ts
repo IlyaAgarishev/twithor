@@ -29,14 +29,14 @@ const ruPlural = (count: number, forms: [string, string, string]): string => {
   return forms[2];
 };
 
-/** Правильная форма слова: 1 follower, 2 followers / 1 читатель, 2 читателя. */
+/** Правильная форма слова: 1 follower, 2 followers / 1 подписчик, 2 подписчика. */
 export function followersWord(count: number): string {
-  if (lang === 'ru') return ruPlural(count, ['читатель', 'читателя', 'читателей']);
+  if (lang === 'ru') return ruPlural(count, ['подписчик', 'подписчика', 'подписчиков']);
   return count === 1 ? 'follower' : 'followers';
 }
 
-/** Правильная форма слова: 1 post, 2 posts / 1 пост, 2 поста. */
+/** Правильная форма слова: 1 post, 2 posts / 1 статья, 2 статьи. */
 export function postsWord(count: number): string {
-  if (lang === 'ru') return ruPlural(count, ['пост', 'поста', 'постов']);
+  if (lang === 'ru') return ruPlural(count, ['статья', 'статьи', 'статей']);
   return count === 1 ? 'post' : 'posts';
 }
