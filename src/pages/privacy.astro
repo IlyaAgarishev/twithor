@@ -2,8 +2,9 @@
 // «Приватность»: контент в коллекции pages (EN/RU по языку сборки).
 import { getEntry, render } from 'astro:content';
 import TextPage from '../layouts/TextPage.astro';
+import { PAGES_COLLECTION } from '../lib/content';
 
-const page = await getEntry('pages', 'privacy');
+const page = await getEntry(PAGES_COLLECTION, 'privacy');
 const { Content } = await render(page);
 ---
 

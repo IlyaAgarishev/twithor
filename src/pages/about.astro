@@ -3,8 +3,9 @@
 // выбор по языку сборки — см. src/content.config.ts). Файл только рендерит запись.
 import { getEntry, render } from 'astro:content';
 import TextPage from '../layouts/TextPage.astro';
+import { PAGES_COLLECTION } from '../lib/content';
 
-const page = await getEntry('pages', 'about');
+const page = await getEntry(PAGES_COLLECTION, 'about');
 const { Content } = await render(page);
 ---
 

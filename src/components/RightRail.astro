@@ -4,13 +4,14 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { pickTrends, readingMinutes, isPublished } from '../lib/feed';
 import { t } from '../lib/i18n';
+import { POSTS_COLLECTION } from '../lib/content';
 import danAbramov from '../assets/static_raw/dan_abramov.jpg';
 import slavaEgorov from '../assets/static_raw/slava_egorov.png';
 import media1 from '../assets/static_raw/media_1.jpg';
 
 // Тренды привязаны к статьям: посты с trend:true (максимум 3),
 // пока таких нет — последние 3 статьи. Черновики не участвуют.
-const posts = await getCollection('posts', isPublished);
+const posts = await getCollection(POSTS_COLLECTION, isPublished);
 const trends = pickTrends(posts);
 ---
 

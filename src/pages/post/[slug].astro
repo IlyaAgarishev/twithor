@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { formatDate, readingMinutes, isPublished, stripTags } from '../../lib/feed';
 import { lang, t } from '../../lib/i18n';
+import { POSTS_COLLECTION } from '../../lib/content';
 import SharePopover from '../../components/SharePopover.astro';
 import Base from '../../layouts/Base.astro';
 import CodeCard from '../../components/CodeCard.astro';
@@ -31,7 +32,7 @@ export async function getStaticPaths() {
     return entry?.[1].default;
   };
 
-  const posts = await getCollection('posts', isPublished);
+  const posts = await getCollection(POSTS_COLLECTION, isPublished);
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post, ogAuto: findOgImage(post.id) },

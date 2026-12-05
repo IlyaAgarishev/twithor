@@ -13,6 +13,7 @@ import { getGithubFollowers } from '../lib/github';
 import { isPublished } from '../lib/feed';
 import { followersWord, formatFollowers, postsWord } from '../lib/format';
 import { t } from '../lib/i18n';
+import { POSTS_COLLECTION } from '../lib/content';
 
 // Число подписчиков берём из GitHub API на этапе сборки.
 const followers = await getGithubFollowers();
@@ -21,7 +22,7 @@ const followersWordText = followers === null ? t.followers : followersWord(follo
 
 // Статьи считаем из коллекции content (src/content/posts) — она же «база данных» статей.
 // Черновики не считаем: их нигде на сайте не видно.
-const postsCount = (await getCollection('posts', isPublished)).length;
+const postsCount = (await getCollection(POSTS_COLLECTION, isPublished)).length;
 const postsWordText = postsWord(postsCount);
 ---
 
