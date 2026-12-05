@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import RightRail from '../components/RightRail.astro';
 import FeedPost from '../components/FeedPost.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { isPublished } from '../lib/feed';
 import { t } from '../lib/i18n';
 import { POSTS_COLLECTION } from '../lib/content';
@@ -37,10 +38,7 @@ const INITIAL_POSTS = 3;
 
       {posts.length > INITIAL_POSTS && <button class="load-more" type="button">{t.showMore}</button>}
 
-      <footer class="main-footer">
-        <p>{t.production}</p>
-        <p>Twithor © 2026</p>
-      </footer>
+      <SiteFooter />
     </main>
 
     <RightRail />
@@ -49,6 +47,7 @@ const INITIAL_POSTS = 3;
 
 <script>
   import { copyToClipboard, flashLabel } from '../scripts/clipboard';
+  import { initOverlayClose } from '../scripts/overlay';
   import { t } from '../lib/i18n';
 
   const feed = document.getElementById('feed');
@@ -67,8 +66,10 @@ const INITIAL_POSTS = 3;
     if (!feed?.querySelector('article.post[hidden]')) loadMore.hidden = true;
   });
 
-  // «Поделиться» в ленте: тоггл поповера карточки, остальные закрываем
-  const closeAllPopovers = (except = null) => {
+  // «Поделиться» в ленте: тоггл поповера карточки, остальные закрываем.
+  // Закрытие по Esc, клику мимо и скроллу — общие сигналы из scripts/overlay.ts,
+  // по одному набору на каждый поповер.
+  const closeAllPopovers = (except: Element | null = null) => {
     document.querySelectorAll('.share-popover.is-open').forEach((popover) => {
       if (popover !== except) {
         popover.classList.remove('is-open');
@@ -77,12 +78,20 @@ const INITIAL_POSTS = 3;
     });
   };
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeAllPopovers();
+  document.querySelectorAll<HTMLElement>('.share-wrap').forEach((wrap) => {
+    const popover = wrap.querySelector('.share-popover');
+    const button = wrap.querySelector('.action-share');
+    if (!popover || !button) return;
+    initOverlayClose({
+      isopen: () => popover.classList.contains('is-open'),
+      close: () => {
+        popover.classList.remove('is-open');
+        button.setAttribute('aria-expanded', 'false');
+      },
+      interactive: wrap,
+      closeOnScroll: true,
+    });
   });
-
-  document.addEventListener('scroll', () => closeAllPopovers(), { passive: true });
-  document.addEventListener('click', () => closeAllPopovers());
 
   // Кнопки в карточках ленты: «Поделиться», копирование ссылки и код-сниппетов
   feed?.addEventListener('click', async (event) => {

@@ -9,6 +9,7 @@ import { AUTHOR } from '../../config';
 import SharePopover from '../../components/SharePopover.astro';
 import Base from '../../layouts/Base.astro';
 import CodeCard from '../../components/CodeCard.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 
 // OG-картинки по конвенции: src/assets/og/<slug>.png|jpg — кладёшь файл с
 // именем слага статьи, и он подхватывается сам, без правок frontmatter.
@@ -95,17 +96,16 @@ const shareLinks = buildShareLinks(new URL(`/post/${post.id}/`, Astro.site), pos
     </article>
   </main>
 
-  <footer class="main-footer">
-    <p>{t.production}</p>
-    <p>Twithor © 2026</p>
-  </footer>
+  <SiteFooter />
 
   <script>
     import { copyToClipboard, flashLabel } from '../../scripts/clipboard';
+    import { initOverlayClose } from '../../scripts/overlay';
     import { t } from '../../lib/i18n';
 
-    // «Поделиться»: клик открывает поповер с копированием ссылки и соцсетями
-    const shareWrap = document.querySelector('.share-wrap');
+    // «Поделиться»: тоггл поповера свой, закрытие по Esc/клику мимо/скроллу —
+    // общие сигналы из scripts/overlay.ts
+    const shareWrap = document.querySelector<HTMLElement>('.share-wrap');
     if (shareWrap) {
       const shareBtn = shareWrap.querySelector('.action-share');
       const popover = shareWrap.querySelector('.share-popover');
@@ -115,24 +115,23 @@ const shareLinks = buildShareLinks(new URL(`/post/${post.id}/`, Astro.site), pos
         popover.classList.remove('is-open');
         shareBtn.setAttribute('aria-expanded', 'false');
       };
-      const open = () => {
-        popover.classList.add('is-open');
-        shareBtn.setAttribute('aria-expanded', 'true');
+      const toggle = () => {
+        const isOpen = popover.classList.toggle('is-open');
+        shareBtn.setAttribute('aria-expanded', String(isOpen));
       };
 
       shareBtn.addEventListener('click', (event) => {
         event.stopPropagation();
-        popover.classList.contains('is-open') ? close() : open();
+        toggle();
       });
 
-      // закрытие по скроллу
-      document.addEventListener(
-        'scroll',
-        () => {
-          if (popover.classList.contains('is-open')) close();
-        },
-        { passive: true }
-      );
+      initOverlayClose({
+        isopen: () => popover.classList.contains('is-open'),
+        close,
+        interactive: shareWrap,
+        closeOnScroll: true,
+        restoreFocus: () => shareBtn,
+      });
 
       copyBtn.addEventListener('click', async () => {
         const ok = await copyToClipboard(location.href);
@@ -142,18 +141,6 @@ const shareLinks = buildShareLinks(new URL(`/post/${post.id}/`, Astro.site), pos
         flashLabel(label, t.copied, t.copyLink, 1200, close);
       });
 
-      // закрытие по клику мимо
-      document.addEventListener('click', (event) => {
-        if (!popover.classList.contains('is-open') || shareWrap.contains(event.target)) return;
-        close();
-      });
-      // закрытие по Escape
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && popover.classList.contains('is-open')) {
-          close();
-          shareBtn.focus();
-        }
-      });
       // после перехода в соцсеть поповер не нужен
       popover.querySelectorAll('a.share-item').forEach((link) => {
         link.addEventListener('click', close);

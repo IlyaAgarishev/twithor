@@ -1,13 +1,11 @@
 ---
 // Правая колонка: промо автора, тренды, кого читать
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { pickTrends, readingMinutes, isPublished } from '../lib/feed';
 import { t } from '../lib/i18n';
 import { POSTS_COLLECTION } from '../lib/content';
-import danAbramov from '../assets/static_raw/dan_abramov.jpg';
-import slavaEgorov from '../assets/static_raw/slava_egorov.png';
-import media1 from '../assets/static_raw/media_1.jpg';
+import WhoToFollow from './WhoToFollow.astro';
+import { SITE, copyrightYear } from '../config';
 
 // Тренды привязаны к статьям: посты с trend:true (максимум 3),
 // пока таких нет — последние 3 статьи. Черновики не участвуют.
@@ -27,45 +25,7 @@ const trends = pickTrends(posts);
     ))}
   </section>
 
-  <section class="card" id="authors">
-    <h2>{t.whoToFollow}</h2>
-    <div class="who-row">
-      <a class="avatar" href="https://overreacted.io/" target="_blank" rel="noopener" aria-label="Dan Abramov">
-        <Image src={danAbramov} alt="" width={46} height={46} densities={[1, 2]} />
-      </a>
-      <span class="who-meta">
-        <span class="who-name"><a href="https://overreacted.io/" target="_blank" rel="noopener">Dan Abramov</a></span>
-        <span class="who-handle">@dan_abramov</span>
-      </span>
-      <a class="btn-follow" href="https://overreacted.io/" target="_blank" rel="noopener">{t.follow}</a>
-    </div>
-    <div class="who-row">
-      <a class="avatar" href="https://mrale.ph/" target="_blank" rel="noopener" aria-label="Slava Egorov">
-        <Image src={slavaEgorov} alt="" width={46} height={46} densities={[1, 2]} />
-      </a>
-      <span class="who-meta">
-        <span class="who-name"><a href="https://mrale.ph/" target="_blank" rel="noopener">Slava Egorov</a></span>
-        <span class="who-handle">@mraleph</span>
-      </span>
-      <a class="btn-follow" href="https://mrale.ph/" target="_blank" rel="noopener">{t.follow}</a>
-    </div>
-    <div class="who-row">
-      <a class="avatar" href="/author/" aria-label="Ilya Agarishev">
-        <Image src={media1} alt="" width={46} height={46} densities={[1, 2]} />
-      </a>
-      <span class="who-meta">
-        <span class="who-name">
-          <a href="/author/">Ilya Agarishev</a>
-          <svg class="verified" viewBox="0 0 24 24" role="img" aria-label={t.verified}>
-            <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
-            <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </span>
-        <span class="who-handle">@ilya_agarishev</span>
-      </span>
-      <button class="btn-follow is-following" type="button" disabled>{t.following}</button>
-    </div>
-  </section>
+  <WhoToFollow id="authors" />
 
   <footer class="rail-footer">
     <a href="/about/">{t.about}</a>
@@ -73,6 +33,6 @@ const trends = pickTrends(posts);
     <a href="/contacts/">{t.contacts}</a>
     <a href="/privacy/">{t.privacy}</a>
     <a href="/accessibility/">{t.accessibility}</a>
-    <span>© 2026 Twithor</span>
+    <span>© {copyrightYear} {SITE.name}</span>
   </footer>
 </aside>

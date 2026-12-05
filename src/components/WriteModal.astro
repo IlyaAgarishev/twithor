@@ -70,28 +70,28 @@ const EMAIL = AUTHOR.email; // «Мой email» в модалке
 
 <script>
   import { copyToClipboard } from '../scripts/clipboard';
+  import { initOverlayClose, lockBodyScroll, unlockBodyScroll } from '../scripts/overlay';
   // скрипт — отдельный модуль: frontmatter-импорты в него не видны
   import { AUTHOR } from '../config';
 
-  // копируем через общий хелпер: он прячет textarea, иначе Safari
-  // скроллит страницу к ней и интерфейс прыгает
   const modal = document.getElementById('write-modal');
 
   if (modal) {
     const flash = modal.querySelector<HTMLElement>('.copy-flash');
     const copyBtn = modal.querySelector<HTMLButtonElement>('[data-write-copy]');
+    const dialog = modal.querySelector('.modal-dialog');
     let flashTimer: number | undefined;
 
     const open = () => {
       if (flash) flash.hidden = true;
       if (copyBtn) copyBtn.disabled = false;
       modal.hidden = false;
-      document.body.style.overflow = 'hidden';
+      lockBodyScroll();
     };
 
     const close = () => {
       modal.hidden = true;
-      document.body.style.overflow = '';
+      unlockBodyScroll();
     };
 
     document.addEventListener('click', async (event) => {
@@ -99,11 +99,6 @@ const EMAIL = AUTHOR.email; // «Мой email» в модалке
 
       if (target.closest('[data-write-open]')) {
         open();
-        return;
-      }
-
-      if (target.closest('[data-write-close]')) {
-        close();
         return;
       }
 
@@ -120,8 +115,16 @@ const EMAIL = AUTHOR.email; // «Мой email» в модалке
       }
     });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !modal.hidden) close();
-    });
+    // закрытие: Esc и клик мимо диалога (по тёмному фону) — общие сигналы;
+    // data-write-close на оверлее остаётся в разметке: клик по нему —
+    // это и есть «клик мимо диалога»
+    if (dialog) {
+      initOverlayClose({
+        isopen: () => !modal.hidden,
+        close,
+        interactive: dialog,
+        ignoreClicks: '[data-write-open]',
+      });
+    }
   }
 </script>

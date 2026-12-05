@@ -1,0 +1,80 @@
+---
+/**
+ * Блок «Кого читать»: живёт в правой колонке (десктоп) и на странице
+ * /trending/ (мобилка, где колонка скрыта). Раньше разметка была
+ * скопирована в оба файла целиком — правки персон разъезжались.
+ */
+import { Image } from 'astro:assets';
+import { t } from '../lib/i18n';
+import { AUTHOR } from '../config';
+import danAbramov from '../assets/static_raw/dan_abramov.jpg';
+import slavaEgorov from '../assets/static_raw/slava_egorov.png';
+import selfPhoto from '../assets/static_raw/media_1.jpg';
+
+interface Props {
+  /** Якорь секции (в правой колонке — #authors) */
+  id?: string;
+}
+
+const { id } = Astro.props;
+
+const people = [
+  {
+    name: 'Dan Abramov',
+    handle: '@dan_abramov',
+    url: 'https://overreacted.io/',
+    photo: danAbramov,
+    verified: false,
+    following: false,
+  },
+  {
+    name: 'Slava Egorov',
+    handle: '@mraleph',
+    url: 'https://mrale.ph/',
+    photo: slavaEgorov,
+    verified: false,
+    following: false,
+  },
+  {
+    name: AUTHOR.name,
+    handle: AUTHOR.handle,
+    url: '/author/',
+    photo: selfPhoto,
+    verified: true,
+    following: true,
+  },
+];
+---
+
+<section class="card" id={id}>
+  <h2>{t.whoToFollow}</h2>
+  {people.map((person) => {
+    const external = !person.url.startsWith('/');
+    const target = external ? '_blank' : undefined;
+    const rel = external ? 'noopener' : undefined;
+    return (
+      <div class="who-row">
+        <a class="avatar" href={person.url} target={target} rel={rel} aria-label={person.name}>
+          <Image src={person.photo} alt="" width={46} height={46} densities={[1, 2]} />
+        </a>
+        <span class="who-meta">
+          <span class="who-name">
+            <a href={person.url} target={target} rel={rel}>{person.name}</a>
+            {person.verified && (
+              <svg class="verified" viewBox="0 0 24 24" role="img" aria-label={t.verified}>
+                <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
+                <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            )}
+          </span>
+          <span class="who-handle">{person.handle}</span>
+        </span>
+        {person.following ? (
+          <button class="btn-follow is-following" type="button" disabled>{t.following}</button>
+        ) : (
+          <a class="btn-follow" href={person.url} target={target} rel={rel}>{t.follow}</a>
+        )}
+      </div>
+    );
+  })}
+</section>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import RightRail from '../components/RightRail.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { Image } from 'astro:assets';
 import meWide from '../assets/static_raw/me_wide.png';
 import media1 from '../assets/static_raw/media_1.jpg';
@@ -112,10 +113,7 @@ const postsWordText = postsWord(postsCount);
         </div>
       </div>
 
-      <footer class="main-footer">
-        <p>{t.production}</p>
-        <p>Twithor © 2026</p>
-      </footer>
+      <SiteFooter />
     </main>
 
     <RightRail />

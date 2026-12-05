@@ -3,6 +3,7 @@
 // та же типографика, что у статей — подзаголовок со стрелкой «назад»,
 // заголовок, лид и тело на подложке .post-page.
 import Base from './Base.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { t } from '../lib/i18n';
 
 interface Props {
@@ -38,8 +39,5 @@ const { title, heading, label, lead, description, noindex = false } = Astro.prop
     </div>
   </main>
 
-  <footer class="main-footer">
-    <p>{t.production}</p>
-    <p>Twithor © 2026</p>
-  </footer>
+  <SiteFooter />
 </Base>

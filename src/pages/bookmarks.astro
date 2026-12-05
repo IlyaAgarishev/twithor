@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import RightRail from '../components/RightRail.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { formatDate, isPublished, stripTags } from '../lib/feed';
 import { t } from '../lib/i18n';
 import { POSTS_COLLECTION } from '../lib/content';
@@ -47,10 +48,7 @@ const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
 
       <button class="load-more" id="bookmarks-more" type="button" hidden>{t.showMore}</button>
 
-      <footer class="main-footer" id="bookmarks-footer" hidden>
-        <p>{t.production}</p>
-        <p>Twithor © 2026</p>
-      </footer>
+      <SiteFooter id="bookmarks-footer" hidden />
 
       <footer class="main-footer" id="bookmarks-empty" hidden>
         <p>{t.bookmarksEmptyTitle}</p>

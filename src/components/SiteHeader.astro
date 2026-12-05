@@ -5,6 +5,7 @@
 import { Image } from 'astro:assets';
 import WriteModal from './WriteModal.astro';
 import { t } from '../lib/i18n';
+import { NAV_ITEMS } from '../lib/nav';
 import logo from '../assets/static_raw/logo.png';
 ---
 
@@ -35,26 +36,18 @@ import logo from '../assets/static_raw/logo.png';
   </div>
 
   <nav class="header-menu" id="header-menu" aria-label={t.menu}>
-    <a href="/" aria-label={t.home}>
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 3.8l8 6.7V20a1 1 0 0 1-1 1h-4.6v-6.2H9.6V21H5a1 1 0 0 1-1-1z"/></svg>
-      <span>{t.home}</span>
-    </a>
-    <a href="/trending/" aria-label={t.trending}>
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
-      <span>{t.trending}</span>
-    </a>
-    <a href="/bookmarks/" aria-label={t.bookmarks}>
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg>
-      <span>{t.bookmarks}</span>
-    </a>
-    <a href="/author/" aria-label={t.author}>
-      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
-      <span>{t.author}</span>
-    </a>
+    {NAV_ITEMS.map((item) => (
+      <a href={item.href} aria-label={t[item.key]}>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={item.icon} />
+        <span>{t[item.key]}</span>
+      </a>
+    ))}
   </nav>
 </header>
 
 <script>
+  import { initOverlayClose } from '../scripts/overlay';
+
   // Логотип — не ссылка на главную, а якорь: плавно скроллит в самый верх
   const logo = document.querySelector('.header-logo');
   logo?.addEventListener('click', (e) => {
@@ -62,9 +55,10 @@ import logo from '../assets/static_raw/logo.png';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // Мобильный бургер: меню закрывается по клику мимо, Esc, скроллу и по ссылке
-  const burger = document.querySelector('.burger');
-  const menu = document.querySelector('.header-menu');
+  // Мобильный бургер: открытие своё, закрытие по Esc, клику мимо и скроллу —
+  // общие сигналы из scripts/overlay.ts
+  const burger = document.querySelector<HTMLElement>('.burger');
+  const menu = document.querySelector<HTMLElement>('.header-menu');
 
   if (burger && menu) {
     const close = () => {
@@ -77,30 +71,29 @@ import logo from '../assets/static_raw/logo.png';
       burger.classList.add('is-open');
       burger.setAttribute('aria-expanded', 'true');
     };
+    const toggle = () => (menu.classList.contains('is-open') ? close() : open());
 
     burger.addEventListener('click', (e) => {
       e.stopPropagation();
-      menu.classList.contains('is-open') ? close() : open();
+      toggle();
     });
 
     // svg-кнопка сама не реагирует на клавиши — обрабатываем вручную
     burger.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        menu.classList.contains('is-open') ? close() : open();
+        toggle();
       }
     });
 
-    document.addEventListener('click', (e) => {
-      if (menu.classList.contains('is-open') && !e.target.closest('.burger, .header-menu')) close();
+    initOverlayClose({
+      isopen: () => menu.classList.contains('is-open'),
+      close,
+      // клик по бургеру и по самому меню «мимо» не считается
+      interactive: [burger, menu],
+      closeOnScroll: true,
+      restoreFocus: () => burger,
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menu.classList.contains('is-open')) {
-        close();
-        burger.focus();
-      }
-    });
-    document.addEventListener('scroll', close, { passive: true });
 
     // подсветка текущей страницы
     menu.querySelectorAll('a').forEach((a) => {
