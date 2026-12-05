@@ -4,9 +4,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently -n en,ru -c blue,green \"npm:dev:en\" \"npm:dev:ru\"",
-    "dev:en": "astro dev --host --port 4321 --strictPort",
-    "dev:ru": "cross-env PUBLIC_LANG=ru astro dev --host --port 4322",
+    "dev": "npm run kill && concurrently -n en,ru -c blue,green \"npm:dev:en\" \"npm:dev:ru\"",
+    "kill": "node scripts/kill-dev.mjs",
+    "dev:en": "npm run kill && astro dev --host --port 4321 --strictPort",
+    "dev:ru": "npm run kill && cross-env PUBLIC_LANG=ru astro dev --host --port 4322",
     "predev": "node scripts/compress-animated.mjs --check",
     "build": "node scripts/compress-animated.mjs --check && astro build",
     "build:ru": "node scripts/compress-animated.mjs --check && cross-env PUBLIC_LANG=ru astro build",
