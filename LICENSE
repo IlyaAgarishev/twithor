@@ -1,4 +1,4 @@
-MIT License
+MIT License (site code)
 
 Copyright (c) 2026 Ilya Agarishev (https://github.com/IlyaAgarishev)
 
@@ -19,3 +19,29 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+----------------------------------------------------------------------
+
+BLOG CONTENT NOTICE — ARTICLES ARE NOT MIT-LICENSED
+
+The articles published on https://twithor.com (everything in
+`src/content/posts/` and rendered from it) are NOT part of the MIT-licensed
+software above and are NOT licensed for reuse.
+
+Copyright (c) 2026 Ilya Agarishev. All rights reserved.
+
+You MAY:
+
+- link to the articles, provided you clearly credit the author by name
+  ("Ilya Agarishev") and include links to https://twithor.com and
+  https://github.com/IlyaAgarishev.
+
+You may NOT, without the author's explicit prior written permission:
+
+- copy or republish the articles, in whole or in substantial part;
+- create derivative works based on them — including obvious AI-generated
+  rewrites and paraphrases repackaged as "new" content.
+
+Stealing articles or laundering them through a neural network is treated as
+copyright infringement and will be pursued: takedown requests via hosting
+providers, DMCA notices, and platform reports.
