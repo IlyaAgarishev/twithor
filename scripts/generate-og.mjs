@@ -113,12 +113,18 @@ async function main() {
   console.log(`Генерю ${jobs.length} og-картинок (${LANG}, порт ${PORT})...`);
 
   // Свой dev-сервер: шаблоны существуют только в dev.
-  // Язык сервера = язык генерации: PUBLIC_LANG решает и контент, и словарь.
-  const server = spawn('npm', ['run', 'dev', '--', '--port', String(PORT), '--strictPort'], {
-    shell: true,
-    stdio: 'ignore',
-    env: { ...process.env, PUBLIC_LANG: LANG },
-  });
+  // Спавним astro напрямую (не `npm run dev` — тот теперь concurrently
+  // с двумя серверами и не принимает --port). Язык сервера = язык
+  // генерации: PUBLIC_LANG решает и контент, и словарь.
+  const server = spawn(
+    'npx',
+    ['astro', 'dev', '--host', '--port', String(PORT), '--strictPort'],
+    {
+      shell: true,
+      stdio: 'ignore',
+      env: { ...process.env, PUBLIC_LANG: LANG },
+    },
+  );
 
   let browser;
   try {

@@ -60,6 +60,9 @@ export const en = {
   authorBio:
     'Senior Frontend Engineer. 8 years of experience across major fintech companies. Hooked on coding and startups since I was a kid. Deeply passionate about web design and building design systems. Creator of Twithor.',
 
+  // Дефолтная OG-карточка (шаблон /og/, скриншотит npm run og / og:ru)
+  ogTagline: 'Ilya Agarishev’s personal blog',
+
   // Страница «Тренды»
   trendingSubtitle: 'What everyone is talking about right now',
   trendingMetaTitle: 'Trending — Twithor',

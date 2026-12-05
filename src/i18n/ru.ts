@@ -60,6 +60,9 @@ export const ru = {
   authorBio:
     'Senior Frontend Engineer. 8 лет опыта в крупных финтех-компаниях. Влюблён в код и стартапы с детства. Фанат веб-дизайна и дизайн-систем. Создатель Twithor.',
 
+  // Дефолтная OG-карточка (шаблон /og/, скриншотит npm run og / og:ru)
+  ogTagline: 'Блог о разработке и бизнесе.',
+
   // Страница «Тренды»
   trendingSubtitle: 'О чём все говорят прямо сейчас',
   trendingMetaTitle: 'Тренды — Twithor',

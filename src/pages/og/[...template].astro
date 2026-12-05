@@ -10,6 +10,7 @@ import '@fontsource/inter/800.css';
 import '../../styles/global.css';
 import { Image } from 'astro:assets';
 import avatar from '../../assets/static_raw/media_1.jpg';
+import { t } from '../../lib/i18n';
 
 export async function getStaticPaths() {
   return import.meta.env.DEV ? [{ params: { template: undefined } }] : [];
@@ -27,7 +28,7 @@ export async function getStaticPaths() {
     <div class="og-stage">
       <div class="og-card">
         <h1 class="og-brand"><span class="og-brand-twi">Twi</span><span class="og-brand-thor">thor</span></h1>
-        <p class="og-tagline">Ilya Agarishev’s personal blog</p>
+        <p class="og-tagline">{t.ogTagline}</p>
 
         <div class="og-author">
           <img class="og-avatar" src={avatar.src} alt="Ilya Agarishev" />
