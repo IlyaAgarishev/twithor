@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { existsSync, readdirSync } from 'node:fs';
 
 /**
  * Язык сборки: PUBLIC_LANG=ru → русский контент, иначе английский.
@@ -7,6 +8,31 @@ import { glob } from 'astro/loaders';
  * все запросы getCollection() в коде не меняются, каждый фронт видит свой язык.
  */
 const lang = process.env.PUBLIC_LANG === 'ru' ? 'ru' : 'en';
+
+/**
+ * Правило слагов: EN- и RU-версия одной статьи имеют ОДИН слаг (на английском).
+ * Это даёт автоматические пары для hreflang, одинаковые og-имена и чистые URL.
+ * RU-сборка сверяется с EN-набором: слаг без пары — громкий warning на билде.
+ */
+function checkRuSlugs() {
+  if (lang !== 'ru' || !existsSync('./src/content/posts')) return;
+  const en = new Set(
+    readdirSync('./src/content/posts')
+      .filter((f) => f.endsWith('.mdx'))
+      .map((f) => f.replace(/\.mdx$/, '')),
+  );
+  const missing = readdirSync('./src/content/posts-ru')
+    .filter((f) => f.endsWith('.mdx'))
+    .map((f) => f.replace(/\.mdx$/, ''))
+    .filter((slug) => !en.has(slug));
+  if (missing.length) {
+    console.warn(
+      `\n  ! Слаги без EN-пары (нужен такой же файл в src/content/posts/): ${missing.join(', ')}\n` +
+        `  ! Правило: одна статья = один слаг на обоих языках (см. README «Два языка»)\n`,
+    );
+  }
+}
+checkRuSlugs();
 
 /**
  * Медиа сниппета в ленте. `none` — карточка без медиа (только заголовок и текст).
