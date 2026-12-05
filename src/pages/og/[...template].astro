@@ -11,6 +11,7 @@ import '../../styles/global.css';
 import { Image } from 'astro:assets';
 import avatar from '../../assets/static_raw/media_1.jpg';
 import { t } from '../../lib/i18n';
+import { AUTHOR } from '../../config';
 
 export async function getStaticPaths() {
   return import.meta.env.DEV ? [{ params: { template: undefined } }] : [];
@@ -31,8 +32,8 @@ export async function getStaticPaths() {
         <p class="og-tagline">{t.ogTagline}</p>
 
         <div class="og-author">
-          <img class="og-avatar" src={avatar.src} alt="Ilya Agarishev" />
-          <span class="og-name">Ilya Agarishev</span>
+          <img class="og-avatar" src={avatar.src} alt={AUTHOR.name} />
+          <span class="og-name">{AUTHOR.name}</span>
           <svg class="og-verified" viewBox="0 0 24 24" role="img" aria-label="Verified account">
             <circle cx="12" cy="12" r="9.4" fill="#1d9bf0"/>
             <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

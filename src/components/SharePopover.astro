@@ -1,15 +1,11 @@
 ---
 // Кнопка «Поделиться» + поповер (копировать ссылку и соцсети).
 // Ссылки на соцсети собираются на билде и приходят готовыми в props.
+// Форма ссылок — ShareLinks из src/lib/share.ts.
+import type { ShareLinks } from '../lib/share';
+
 interface Props {
-  links: {
-    linkedin: string;
-    x: string;
-    facebook: string;
-    telegram: string;
-    /** Не задан — пункта WhatsApp в поповере не будет */
-    whatsapp?: string;
-  };
+  links: ShareLinks;
 }
 
 import { t } from '../lib/i18n';

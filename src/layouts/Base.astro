@@ -19,6 +19,7 @@ import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import logoImg from '../assets/static_raw/logo.png';
 import { lang } from '../lib/i18n';
+import { SITE } from '../config';
 
 // Прелоад логотипа шапки: он есть на каждой странице, и на мобилке при
 // переходах между страницами успевал «моргнуть» (загрузка/декод начинались
@@ -90,7 +91,7 @@ const ogImageMeta = image ?? ogDefault;
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content="Twithor" />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -119,7 +120,7 @@ const ogImageMeta = image ?? ogDefault;
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'Twithor',
+      name: SITE.name,
       url: Astro.site,
     })} />
   </head>

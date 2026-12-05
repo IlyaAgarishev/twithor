@@ -31,3 +31,32 @@ export async function copyToClipboard(text: string): Promise<boolean> {
   textarea.remove();
   return ok;
 }
+
+/**
+ * Обратная связь после копирования: подпись кнопки меняется на
+ * «скопировано», через delay возвращается прежняя (и дергается onDone —
+ * например, закрыть поповер). Повторный клик раньше времени перезапускает
+ * таймер: двойное копирование не мигает и не сбрасывает подпись вразнобой.
+ */
+const flashTimers = new WeakMap<HTMLElement, number>();
+
+export function flashLabel(
+  label: HTMLElement,
+  copied: string,
+  restore: string,
+  delayMs = 1200,
+  onDone?: () => void,
+): void {
+  const pending = flashTimers.get(label);
+  if (pending !== undefined) window.clearTimeout(pending);
+
+  label.textContent = copied;
+  flashTimers.set(
+    label,
+    window.setTimeout(() => {
+      label.textContent = restore;
+      flashTimers.delete(label);
+      onDone?.();
+    }, delayMs),
+  );
+}

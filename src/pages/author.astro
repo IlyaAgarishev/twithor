@@ -13,6 +13,7 @@ import { getGithubFollowers } from '../lib/github';
 import { isPublished } from '../lib/feed';
 import { followersWord, formatFollowers, postsWord } from '../lib/format';
 import { t } from '../lib/i18n';
+import { AUTHOR } from '../config';
 import { POSTS_COLLECTION } from '../lib/content';
 
 // Число подписчиков берём из GitHub API на этапе сборки.
@@ -74,15 +75,15 @@ const postsWordText = postsWord(postsCount);
           <p class="profile-bio">{t.authorBio}</p>
 
           <div class="profile-links">
-            <a class="profile-link" href="mailto:ilyagarishev@gmail.com">
+            <a class="profile-link" href={`mailto:${AUTHOR.email}`}>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              <span>ilyagarishev@gmail.com</span>
+              <span>{AUTHOR.email}</span>
             </a>
           </div>
 
           <p class="profile-stats">
             <span><b>{postsCount}</b> {postsWordText}</span>
-            <span><b data-followers-count>{followersCount ?? '—'}</b> <span data-followers-word>{followersWordText}</span> {t.githubOn} <a class="profile-github" href="https://github.com/IlyaAgarishev" target="_blank" rel="noopener">github</a></span>
+            <span><b data-followers-count>{followersCount ?? '—'}</b> <span data-followers-word>{followersWordText}</span> {t.githubOn} <a class="profile-github" href={AUTHOR.githubUrl} target="_blank" rel="noopener">github</a></span>
           </p>
         </div>
 

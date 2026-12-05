@@ -3,8 +3,9 @@
 // а здесь мы берём число на этапе сборки — чтобы страница была полезна и без JS,
 // и как фолбэк, если GitHub API недоступен.
 
-const GITHUB_USER = 'IlyaAgarishev';
-const API_URL = `https://api.github.com/users/${GITHUB_USER}`;
+import { AUTHOR } from '../config';
+
+const API_URL = `https://api.github.com/users/${AUTHOR.githubUser}`;
 const TIMEOUT_MS = 5_000;
 // в dev-режиме страница рендерится на каждый запрос — не дёргаем API каждый раз
 const CACHE_TTL_MS = 10 * 60 * 1_000;

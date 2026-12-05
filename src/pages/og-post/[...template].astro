@@ -13,6 +13,7 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
 import '../../styles/global.css';
+import { AUTHOR } from '../../config';
 import logo from '../../assets/static_raw/logo.png';
 import avatar from '../../assets/static_raw/media_1.jpg';
 
@@ -38,8 +39,8 @@ export async function getStaticPaths() {
         </div>
 
         <div class="og-author">
-          <img class="og-avatar" src={avatar.src} alt="Ilya Agarishev" />
-          <span class="og-name">Ilya Agarishev</span>
+          <img class="og-avatar" src={avatar.src} alt={AUTHOR.name} />
+          <span class="og-name">{AUTHOR.name}</span>
           <svg class="og-verified" viewBox="0 0 24 24" role="img" aria-label="Verified account">
             <circle cx="12" cy="12" r="9.4" fill="#1d9bf0"/>
             <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

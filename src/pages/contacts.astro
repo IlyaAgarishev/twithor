@@ -3,8 +3,9 @@
 // та же кнопка, что в модалке «Написать автору», WriteModal.astro).
 import TextPage from '../layouts/TextPage.astro';
 import { t } from '../lib/i18n';
+import { AUTHOR } from '../config';
 
-const EMAIL = 'ilyagarishev@gmail.com';
+const EMAIL = AUTHOR.email;
 ---
 
 <TextPage
@@ -27,8 +28,8 @@ const EMAIL = 'ilyagarishev@gmail.com';
 
   <p>
     {t.contactsCodeProjects}
-    <a class="contacts-link" href="https://github.com/IlyaAgarishev" target="_blank" rel="noopener">
-      github.com/IlyaAgarishev
+    <a class="contacts-link" href={AUTHOR.githubUrl} target="_blank" rel="noopener">
+      github.com/{AUTHOR.githubUser}
     </a>.
   </p>
 </TextPage>

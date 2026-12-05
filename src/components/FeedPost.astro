@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import SharePopover from './SharePopover.astro';
 import { formatDate, highlightSnippet, snippetTextHtml, stripTags } from '../lib/feed';
+import { buildShareLinks } from '../lib/share';
 import { t } from '../lib/i18n';
 
 interface Props {
@@ -32,17 +33,9 @@ const animatedMedia = imageMedia && (imageMedia.image.format === 'webp' || image
 
 // Ссылки «Поделиться» — на билде, с текстом сниппета.
 // У welcome-карточки WhatsApp не показываем (только у неё).
-const shareUrl = encodeURIComponent(new URL(`/post/${post.id}/`, Astro.site).toString());
-const shareTitle = encodeURIComponent(title);
-const shareLinks = {
-  telegram: `https://t.me/share/url?url=${shareUrl}&text=${shareTitle}`,
-  x: `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`,
-  whatsapp: post.data.welcome
-    ? undefined
-    : `https://wa.me/?text=${shareTitle}%20${shareUrl}`,
-  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`,
-  facebook: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
-};
+const shareLinks = buildShareLinks(new URL(`/post/${post.id}/`, Astro.site), title, {
+  whatsapp: !post.data.welcome,
+});
 ---
 
 <article class="post" data-post-id={post.id} hidden={hidden || undefined}>

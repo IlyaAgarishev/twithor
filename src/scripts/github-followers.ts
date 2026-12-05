@@ -1,9 +1,9 @@
 // Живой счётчик подписчиков GitHub: обновляем число при каждом открытии
 // страницы (и когда пользователь возвращается на вкладку), а не только при сборке.
 import { followersWord, formatFollowers } from '../lib/format';
+import { AUTHOR } from '../config';
 
-const GITHUB_USER = 'IlyaAgarishev';
-const API_URL = `https://api.github.com/users/${GITHUB_USER}`;
+const API_URL = `https://api.github.com/users/${AUTHOR.githubUser}`;
 // повторный запрос при возврате на вкладку — не чаще раза в минуту
 const REFRESH_AFTER_MS = 60_000;
 
