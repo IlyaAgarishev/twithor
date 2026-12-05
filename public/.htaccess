@@ -2,15 +2,15 @@
 
 AddDefaultCharset UTF-8
 
-# --- Канонический домен: https + без www ---
+# --- Канонический домен: https + без www (для любого домена, где лежит файл) ---
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
   RewriteCond %{HTTPS} off
-  RewriteRule ^(.*)$ https://twithor.com/$1 [R=301,L]
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
-  RewriteCond %{HTTP_HOST} ^www\.twithor\.com$ [NC]
-  RewriteRule ^(.*)$ https://twithor.com/$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 </IfModule>
 
 ErrorDocument 404 /404.html
