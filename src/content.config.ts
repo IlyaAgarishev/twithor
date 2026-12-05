@@ -2,6 +2,13 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 /**
+ * Язык сборки: PUBLIC_LANG=ru → русский контент, иначе английский.
+ * Коллекции называются одинаково в обеих сборках ('posts', 'pages') —
+ * все запросы getCollection() в коде не меняются, каждый фронт видит свой язык.
+ */
+const lang = process.env.PUBLIC_LANG === 'ru' ? 'ru' : 'en';
+
+/**
  * Медиа сниппета в ленте. `none` — карточка без медиа (только заголовок и текст).
  *
  * Картинка в сниппете:
@@ -29,7 +36,11 @@ const snippetMedia = ({ image }) =>
   ]);
 
 const posts = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/posts' }),
+  // EN: src/content/posts, RU: src/content/posts-ru (переводы, слаги могут отличаться)
+  loader: glob({
+    pattern: '**/*.mdx',
+    base: lang === 'ru' ? './src/content/posts-ru' : './src/content/posts',
+  }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -66,4 +77,27 @@ const posts = defineCollection({
     }),
 });
 
-export const collections = { posts };
+/**
+ * Статичные страницы (about, rules, privacy, accessibility) — MDX-коллекция.
+ * EN: src/content/pages-en, RU: src/content/pages-ru. Роуты (/about/ и т.д.)
+ * рендерят запись коллекции через TextPage — тексты живут в MDX, как у статей.
+ */
+const pages = defineCollection({
+  loader: glob({
+    pattern: '**/*.mdx',
+    base: lang === 'ru' ? './src/content/pages-ru' : './src/content/pages-en',
+  }),
+  schema: z.object({
+    // Полный <title> в шапке браузера
+    title: z.string(),
+    // Крупный h1 на странице
+    heading: z.string(),
+    // Подпись рядом со стрелкой «назад»
+    label: z.string(),
+    // Подзаголовок под h1 (он же description в <head>, HTML разрешён)
+    lead: z.string(),
+    description: z.string().optional(),
+  }),
+});
+
+export const collections = { posts, pages };

@@ -1,27 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
 import travolta from '../assets/optimized_animated/travolta.webp';
+import { t } from '../lib/i18n';
 ---
 
 <Base
-  title="Page not found — Twithor"
-  description="This page doesn't exist on Twithor."
+  title={t.notFoundMetaTitle}
+  description={t.notFoundMetaDescription}
   noindex
 >
   <main class="post-page">
     <div class="article-sub">
-      <a class="page-back" href="/" aria-label="Home">
+      <a class="page-back" href="/" aria-label={t.back}>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
       </a>
-      <span>Error 404</span>
+      <span>{t.notFoundError}</span>
     </div>
-    <h1 class="article-title">Page not found</h1>
-    <p class="article-lead">Maybe I’m still cooking it up in the lab :D</p>
+    <h1 class="article-title">{t.notFoundTitle}</h1>
+    <p class="article-lead">{t.notFoundLead}</p>
     <figure class="article-figure gif-figure">
-      <img src={travolta.src} width={travolta.width} height={travolta.height} alt="Confused Travolta looking around" loading="lazy" />
-      <figcaption>Where am I?</figcaption>
+      <img src={travolta.src} width={travolta.width} height={travolta.height} alt={t.notFoundAlt} loading="lazy" />
+      <figcaption>{t.notFoundCaption}</figcaption>
     </figure>
-    <p><a class="btn-primary" href="/">Go to the homepage 🚀</a></p>
+    <p><a class="btn-primary" href="/">{t.notFoundButton}</a></p>
   </main>
 </Base>
 

@@ -12,11 +12,12 @@ import { getCollection } from 'astro:content';
 import { getGithubFollowers } from '../lib/github';
 import { isPublished } from '../lib/feed';
 import { followersWord, formatFollowers, postsWord } from '../lib/format';
+import { t } from '../lib/i18n';
 
 // Число подписчиков берём из GitHub API на этапе сборки.
 const followers = await getGithubFollowers();
 const followersCount = followers === null ? null : formatFollowers(followers);
-const followersWordText = followers === null ? 'followers' : followersWord(followers);
+const followersWordText = followers === null ? t.followers : followersWord(followers);
 
 // Статьи считаем из коллекции content (src/content/posts) — она же «база данных» статей.
 // Черновики не считаем: их нигде на сайте не видно.
@@ -26,20 +27,20 @@ const postsWordText = postsWord(postsCount);
 
 <Base
   title="Ilya Agarishev — Twithor"
-  description="Ilya Agarishev — Senior Frontend Engineer. Creator of the Twithor blog."
+  description={t.authorMetaDescription}
 >
   <div class="app">
     <Sidebar active="author" />
     <main class="main page-main">
       <header class="page-head">
-        <a class="page-back" href="/" aria-label="Back">
+        <a class="page-back" href="/" aria-label={t.back}>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
         </a>
-        <h1>Author</h1>
+        <h1>{t.author}</h1>
       </header>
 
       <!-- ======================= PROFILE (ABOUT) ======================= -->
-      <section class="profile" aria-label="Author profile">
+      <section class="profile" aria-label={t.authorProfileAria}>
         <div class="profile-banner">
           <Image
             class="profile-banner-img"
@@ -53,23 +54,23 @@ const postsWordText = postsWord(postsCount);
         </div>
 
         <div class="profile-top">
-          <button class="profile-avatar" id="profile-avatar" type="button" aria-haspopup="dialog" aria-controls="lightbox" aria-label="Open photos — Ilya Agarishev">
+          <button class="profile-avatar" id="profile-avatar" type="button" aria-haspopup="dialog" aria-controls="lightbox" aria-label={t.authorOpenPhotos}>
             <Image src={media1} alt="Avatar — Ilya Agarishev" width={116} height={116} densities={[1, 2]} loading="eager" />
           </button>
-          <button class="btn-follow is-following" type="button" disabled>Following</button>
+          <button class="btn-follow is-following" type="button" disabled>{t.following}</button>
         </div>
 
         <div class="profile-info">
           <h2 class="profile-name">
             Ilya Agarishev
-            <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Verified account">
+            <svg class="verified" viewBox="0 0 24 24" role="img" aria-label={t.verified}>
               <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
               <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </h2>
           <p class="profile-handle">@ilya_agarishev</p>
 
-          <p class="profile-bio">Senior Frontend Engineer. 8 years of experience across major fintech companies. Hooked on coding and startups since I was a kid. Deeply passionate about web design and building design systems. Creator of Twithor.</p>
+          <p class="profile-bio">{t.authorBio}</p>
 
           <div class="profile-links">
             <a class="profile-link" href="mailto:ilyagarishev@gmail.com">
@@ -90,16 +91,16 @@ const postsWordText = postsWord(postsCount);
       <div class="lightbox" id="lightbox" aria-hidden="true">
         <div class="modal-overlay" data-lightbox-close></div>
 
-        <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="Previous photo">
+        <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label={t.prevPhoto}>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
         </button>
-        <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="Next photo">
+        <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label={t.nextPhoto}>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
         </button>
 
         <span class="lightbox-counter" id="lightbox-counter">1 / 4</span>
 
-        <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Photos — Ilya Agarishev">
+        <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label={t.authorPhotos}>
           <div class="lightbox-track" id="lightbox-track">
             <figure class="lightbox-slide"><Image src={media1} alt="Ilya Agarishev — photo 1" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>
             <figure class="lightbox-slide"><Image src={media2} alt="Ilya Agarishev — photo 2" width={600} densities={[1, 2]} loading="lazy" draggable="false" /></figure>

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import { formatDate, readingMinutes, isPublished, stripTags } from '../../lib/feed';
+import { lang, t } from '../../lib/i18n';
 import SharePopover from '../../components/SharePopover.astro';
 import Base from '../../layouts/Base.astro';
 import CodeCard from '../../components/CodeCard.astro';
@@ -15,13 +16,17 @@ import CodeCard from '../../components/CodeCard.astro';
 // Glob объявлен внутри getStaticPaths: Astro компилирует её в отдельный скоуп,
 // верхнеуровневые константы фронматтера туда не видны.
 export async function getStaticPaths() {
-  const ogFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/og/*.{png,jpg,jpeg}', {
-    eager: true,
-  });
+  // OG-картинки живут по языкам: assets/og/<lang>/<slug>.jpg — сборка
+  // смотрит только в свою папку, EN- и RU-карточки не пересекаются.
+  // Глобим обе папки (Vite не принимает динамические литералы) и фильтруем.
+  const ogFiles = import.meta.glob<{ default: ImageMetadata }>(
+    '/src/assets/og/{en,ru}/*.{png,jpg,jpeg}',
+    { eager: true },
+  );
 
   const findOgImage = (id: string): ImageMetadata | undefined => {
     const entry = Object.entries(ogFiles).find(([path]) =>
-      path.startsWith(`/src/assets/og/${id}.`),
+      path.startsWith(`/src/assets/og/${lang}/${id}.`),
     );
     return entry?.[1].default;
   };
@@ -64,10 +69,10 @@ const shareLinks = {
   <main class="post-page">
     <article data-post-id={post.id}>
       <div class="article-sub">
-        <a class="page-back" href="/" aria-label="Back">
+        <a class="page-back" href="/" aria-label={t.back}>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
         </a>
-        <span>{formatDate(post.data.pubDate)} · {minutes} min read</span>
+        <span>{formatDate(post.data.pubDate)} · {minutes} {t.minRead}</span>
         {post.data.trend && (
           <span class="article-trend" role="img" aria-label="It's hot right now" title="It's hot right now">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
@@ -85,7 +90,7 @@ const shareLinks = {
       <footer class="article-foot">
         <div class="actions article-actions">
           <span class="actions-end">
-            <button class="action action-bookmark" type="button" aria-label="Add to bookmarks">
+            <button class="action action-bookmark" type="button" aria-label={t.addToBookmarks}>
               <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
             </button>
             <SharePopover links={shareLinks} />
@@ -137,9 +142,9 @@ const shareLinks = {
         const ok = await copyToClipboard(location.href);
         if (!ok) return;
         const label = copyBtn.querySelector('span');
-        label.textContent = 'Copied';
+        label.textContent = t.copied;
         setTimeout(() => {
-          label.textContent = 'Copy link';
+          label.textContent = t.copyLink;
           close();
         }, 1200);
       });

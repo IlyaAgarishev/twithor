@@ -1,50 +1,12 @@
 ---
+// «Доступность»: контент в коллекции pages (EN/RU по языку сборки).
+import { getEntry, render } from 'astro:content';
 import TextPage from '../layouts/TextPage.astro';
+
+const page = await getEntry('pages', 'accessibility');
+const { Content } = await render(page);
 ---
 
-<TextPage
-  title="Accessibility — Twithor"
-  heading="Accessibility"
-  label="Accessibility"
-  lead="The site is built for everyone: it is keyboard-operable, screen-reader friendly, and the system's 'reduce motion' setting actually works."
->
-  <h2>Keyboard control</h2>
-  <p>
-    All interactive elements are real <code>button</code> and <code>a</code> elements, not clickable
-    <code>div</code>s: you can Tab through them in the page's reading order. Focus is always visible —
-    a contrasting outline appears around the element (no "invisible" states). The back button,
-    the menu, bookmarks, sharing, and code copying all work without a mouse, and Escape closes
-    whatever is open: the Share popover, the modal window, and the photo lightbox.
-  </p>
-
-  <h2>Screen readers and semantics</h2>
-  <p>
-    The markup is semantic: <code>nav</code>, <code>main</code>, headings in a hierarchy, and the active
-    menu item is marked with <code>aria-current="page"</code>. Icon buttons are labeled
-    (<code>aria-label</code>: "Add to bookmarks", "Share", "Copy code"), decorative images are hidden
-    with <code>aria-hidden</code> and <code>alt=""</code>, and state is conveyed through attributes:
-    <code>aria-pressed</code> on bookmarks and <code>aria-expanded</code> on the menu and popover.
-    Modal windows are declared as <code>role="dialog"</code> with <code>aria-modal</code>.
-  </p>
-
-  <h2>Reduced motion</h2>
-  <p>
-    If "reduce motion" (<code>prefers-reduced-motion</code>) is enabled in your system, the site
-    respects it: smooth scrolling and transitions are disabled, and the interface responds instantly.
-    There are no auto-playing carousels or flashing blocks here even without that setting.
-  </p>
-
-  <h2>Contrast and text</h2>
-  <p>
-    Body text is near-black on a light background, with contrast well above the WCAG AA threshold.
-    Sizes and spacing are set so the page doesn't fall apart under system-level scaling, and on
-    narrow screens the mobile layout takes over.
-  </p>
-
-  <h2>Images and fonts</h2>
-  <p>
-    Meaningful images have descriptive <code>alt</code> text (a post's cover is its title, photos in
-    the lightbox are captioned), decorative avatars are ignored by screen readers. Fonts are hosted
-    on the site itself and loaded directly — no external CDNs that might fail to load.
-  </p>
+<TextPage {...page.data}>
+  <Content />
 </TextPage>

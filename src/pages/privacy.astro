@@ -1,58 +1,12 @@
 ---
+// «Приватность»: контент в коллекции pages (EN/RU по языку сборки).
+import { getEntry, render } from 'astro:content';
 import TextPage from '../layouts/TextPage.astro';
+
+const page = await getEntry('pages', 'privacy');
+const { Content } = await render(page);
 ---
 
-<TextPage
-  title="Privacy — Twithor"
-  heading="Privacy"
-  label="Privacy"
-  lead="The site is static and collects nothing: no accounts, no analytics, no trackers. Short and to the point."
->
-  <h2>What data is collected</h2>
-  <p>
-    None. There is no registration, no forms, and no databases with personal data on this site.
-    There are no analytics systems either — no Google Analytics, no Yandex.Metrica, no social media pixels.
-  </p>
-
-  <h2>There are no forms to submit on this site</h2>
-  <p>
-    There isn't a single data submission form on the site — there is nowhere and nothing to send.
-    The "Message the author" button opens not a form but a modal window containing just a link to an
-    email address and a "copy address" button. All communication with the author is a regular email
-    from your own mail client: the site is not involved in it and passes nothing through itself.
-  </p>
-
-  <h2>Bookmarks</h2>
-  <p>
-    The list of <a href="/bookmarks/">bookmarks</a> is stored only in your browser (localStorage).
-    It is never sent anywhere: the server knows nothing about it, and you can "reset" it at any time
-    by clearing the site's data in your browser settings.
-  </p>
-
-  <h2>Requests to third-party services</h2>
-  <ul>
-    <li>
-      On the <a href="/author/">author page</a>, the browser requests a public follower count
-      from <code>api.github.com</code>. This request, like any other, "sees" your IP —
-      GitHub's data processing policy applies to it as well.
-    </li>
-    <li>The site makes no other third-party requests (fonts, scripts, font aggregators): everything is hosted locally.</li>
-  </ul>
-
-  <h2>Email</h2>
-  <p>
-    If you email the author, your name and address are, of course, visible only to the author.
-    They are used exclusively for replies — there are no mailing lists of any kind.
-  </p>
-
-  <h2>Cookies</h2>
-  <p>
-    The site does not use cookies at all — neither technical nor analytical ones, which is why
-    there is no consent banner here.
-  </p>
-
-  <h2>Changes</h2>
-  <p>
-    If analytics or forms ever appear on this site, this page will be updated before they go live.
-  </p>
+<TextPage {...page.data}>
+  <Content />
 </TextPage>

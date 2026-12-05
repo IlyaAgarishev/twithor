@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Sidebar from '../components/Sidebar.astro';
 import RightRail from '../components/RightRail.astro';
 import { formatDate, isPublished, stripTags } from '../lib/feed';
+import { t } from '../lib/i18n';
 
 // Манифест для клиентского рендера: страница статическая,
 // а актуальный список выбирается из localStorage на клиенте.
@@ -23,27 +24,27 @@ const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
 ---
 
 <Base
-  title="Bookmarks — Twithor"
-  description="Your bookmarks on Twithor."
+  title={t.bookmarksMetaTitle}
+  description={t.bookmarksMetaDescription}
   noindex
 >
   <div class="app">
     <Sidebar active="bookmarks" />
     <main class="main page-main">
       <header class="page-head">
-        <a class="page-back" href="/" aria-label="Back">
+        <a class="page-back" href="/" aria-label={t.back}>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>
         </a>
         <div class="page-titles">
-          <h1>Bookmarks</h1>
-          <p class="page-subtitle">Only you can see what you save</p>
+          <h1>{t.bookmarks}</h1>
+          <p class="page-subtitle">{t.bookmarksSubtitle}</p>
         </div>
       </header>
 
       <!-- ======================= BOOKMARKS LIST ======================= -->
       <div class="bookmarks-list" id="bookmarks-list"></div>
 
-      <button class="load-more" id="bookmarks-more" type="button" hidden>Show more</button>
+      <button class="load-more" id="bookmarks-more" type="button" hidden>{t.showMore}</button>
 
       <footer class="main-footer" id="bookmarks-footer" hidden>
         <p>a Ilya Agarishev production.</p>
@@ -51,8 +52,8 @@ const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
       </footer>
 
       <footer class="main-footer" id="bookmarks-empty" hidden>
-        <p>No bookmarks yet.</p>
-        <p>Tap the bookmark icon under a post in the feed,<br class="mobile-br" /> and it will appear here.</p>
+        <p>{t.bookmarksEmptyTitle}</p>
+        <p set:html={t.bookmarksEmptyText} />
       </footer>
     </main>
 
@@ -63,6 +64,7 @@ const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
 
   <script>
     import { getBookmarks } from '../scripts/bookmarks';
+    import { t } from '../lib/i18n';
 
     const manifest = JSON.parse(document.getElementById('bookmarks-manifest').textContent);
     const list = document.getElementById('bookmarks-list');
@@ -78,7 +80,7 @@ const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
         <a class="post-stretch" href="/post/${esc(item.id)}/" aria-label="${esc(item.title)}"></a>
         <h3 class="snippet-title">${esc(item.title)}</h3>
         <p class="snippet-desc">${esc(item.desc)}</p>
-        <button class="action action-bookmark is-saved" type="button" aria-pressed="true" aria-label="Remove bookmark">
+        <button class="action action-bookmark is-saved" type="button" aria-pressed="true" aria-label="${t.removeFromBookmarks}">
           <span class="action-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21l-6-4-6 4V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5z"/></svg></span>
         </button>
       </article>`;

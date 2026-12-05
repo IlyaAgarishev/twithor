@@ -13,6 +13,24 @@
       "path": "[[workspace]]/src/content/posts",
       "filePrefix": null,
       "contentTypes": ["post"]
+    },
+    {
+      "title": "Посты RU",
+      "path": "[[workspace]]/src/content/posts-ru",
+      "filePrefix": null,
+      "contentTypes": ["post"]
+    },
+    {
+      "title": "Страницы EN",
+      "path": "[[workspace]]/src/content/pages-en",
+      "filePrefix": null,
+      "contentTypes": ["page"]
+    },
+    {
+      "title": "Страницы RU",
+      "path": "[[workspace]]/src/content/pages-ru",
+      "filePrefix": null,
+      "contentTypes": ["page"]
     }
   ],
   "frontMatter.media.folders": [
@@ -129,6 +147,47 @@
               "type": "string"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "page",
+      "pageBundle": false,
+      "previewPath": null,
+      "filePrefix": null,
+      "fileType": "mdx",
+      "fields": [
+        {
+          "title": "Полный <title> в шапке браузера",
+          "name": "title",
+          "type": "string",
+          "single": true,
+          "required": true
+        },
+        {
+          "title": "Крупный h1 на странице",
+          "name": "heading",
+          "type": "string",
+          "single": true,
+          "required": true
+        },
+        {
+          "title": "Подпись рядом со стрелкой «назад»",
+          "name": "label",
+          "type": "string",
+          "single": true,
+          "required": true
+        },
+        {
+          "title": "Подзаголовок под h1 (он же description в <head>, можно HTML)",
+          "name": "lead",
+          "type": "string",
+          "required": true
+        },
+        {
+          "title": "Свой description в <head> (пусто = лид)",
+          "name": "description",
+          "type": "string"
         }
       ]
     }

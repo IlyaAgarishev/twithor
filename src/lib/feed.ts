@@ -1,6 +1,8 @@
 import { codeToHtml } from 'shiki';
 import type { CollectionEntry } from 'astro:content';
 
+import { lang } from './i18n';
+
 type Post = CollectionEntry<'posts'>;
 
 /**
@@ -18,7 +20,7 @@ export function stripTags(html: string): string {
 export const isPublished = ({ data }: Pick<Post, 'data'>) =>
   !data.draft || import.meta.env.DEV;
 
-const MONTHS = [
+const MONTHS_EN = [
   'January',
   'February',
   'March',
@@ -33,10 +35,30 @@ const MONTHS = [
   'December',
 ];
 
-/** Дата в формате «September 18, 2026». pubDate без времени, поэтому берём UTC-части —
- *  чтобы дата не уехала на день назад на билд-машине в другом часовом поясе. */
+// Форма родительного падежа: «23 ноября 2026»
+const MONTHS_RU = [
+  'января',
+  'февраля',
+  'марта',
+  'апреля',
+  'мая',
+  'июня',
+  'июля',
+  'августа',
+  'сентября',
+  'октября',
+  'ноября',
+  'декабря',
+];
+
+/** Дата: «September 18, 2026» (en) / «18 сентября 2026» (ru). pubDate без времени,
+ *  поэтому берём UTC-части — чтобы дата не уехала на день назад на билд-машине
+ *  в другом часовом поясе. */
 export function formatDate(date: Date): string {
-  return `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
+  if (lang === 'ru') {
+    return `${date.getUTCDate()} ${MONTHS_RU[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+  }
+  return `${MONTHS_EN[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
 }
 
 /**

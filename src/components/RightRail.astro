@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { pickTrends, readingMinutes, isPublished } from '../lib/feed';
+import { t } from '../lib/i18n';
 import danAbramov from '../assets/static_raw/dan_abramov.jpg';
 import slavaEgorov from '../assets/static_raw/slava_egorov.png';
 import media1 from '../assets/static_raw/media_1.jpg';
@@ -15,18 +16,18 @@ const trends = pickTrends(posts);
 
 <aside class="rightbar">
   <section class="card" id="trends">
-    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"></path><path d="M14 7h7v7"></path></svg>Trending</h2>
+    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"></path><path d="M14 7h7v7"></path></svg>{t.trending}</h2>
     {trends.map((post) => (
       <a class="trend" href={`/post/${post.id}/`}>
         <span class="trend-cat">{post.data.category}</span>
         <strong class="trend-name">{post.data.title}</strong>
-        <span class="trend-time">{readingMinutes(post.body)} min read</span>
+        <span class="trend-time">{readingMinutes(post.body)} {t.minRead}</span>
       </a>
     ))}
   </section>
 
   <section class="card" id="authors">
-    <h2>Who to follow</h2>
+    <h2>{t.whoToFollow}</h2>
     <div class="who-row">
       <a class="avatar" href="https://overreacted.io/" target="_blank" rel="noopener" aria-label="Dan Abramov">
         <Image src={danAbramov} alt="" width={46} height={46} densities={[1, 2]} />
@@ -35,7 +36,7 @@ const trends = pickTrends(posts);
         <span class="who-name"><a href="https://overreacted.io/" target="_blank" rel="noopener">Dan Abramov</a></span>
         <span class="who-handle">@dan_abramov</span>
       </span>
-      <a class="btn-follow" href="https://overreacted.io/" target="_blank" rel="noopener">Follow</a>
+      <a class="btn-follow" href="https://overreacted.io/" target="_blank" rel="noopener">{t.follow}</a>
     </div>
     <div class="who-row">
       <a class="avatar" href="https://mrale.ph/" target="_blank" rel="noopener" aria-label="Slava Egorov">
@@ -45,7 +46,7 @@ const trends = pickTrends(posts);
         <span class="who-name"><a href="https://mrale.ph/" target="_blank" rel="noopener">Slava Egorov</a></span>
         <span class="who-handle">@mraleph</span>
       </span>
-      <a class="btn-follow" href="https://mrale.ph/" target="_blank" rel="noopener">Follow</a>
+      <a class="btn-follow" href="https://mrale.ph/" target="_blank" rel="noopener">{t.follow}</a>
     </div>
     <div class="who-row">
       <a class="avatar" href="/author/" aria-label="Ilya Agarishev">
@@ -54,23 +55,23 @@ const trends = pickTrends(posts);
       <span class="who-meta">
         <span class="who-name">
           <a href="/author/">Ilya Agarishev</a>
-          <svg class="verified" viewBox="0 0 24 24" role="img" aria-label="Verified account">
+          <svg class="verified" viewBox="0 0 24 24" role="img" aria-label={t.verified}>
             <circle cx="12" cy="12" r="9.4" fill="currentColor"/>
             <path d="m8.4 12.3 2.1 2.1 4.3-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <span class="who-handle">@ilya_agarishev</span>
       </span>
-      <button class="btn-follow is-following" type="button" disabled>Following</button>
+      <button class="btn-follow is-following" type="button" disabled>{t.following}</button>
     </div>
   </section>
 
   <footer class="rail-footer">
-    <a href="/about/">About</a>
-    <a href="/rules/">Rules</a>
-    <a href="/contacts/">Contacts</a>
-    <a href="/privacy/">Privacy</a>
-    <a href="/accessibility/">Accessibility</a>
+    <a href="/about/">{t.about}</a>
+    <a href="/rules/">{t.rules}</a>
+    <a href="/contacts/">{t.contacts}</a>
+    <a href="/privacy/">{t.privacy}</a>
+    <a href="/accessibility/">{t.accessibility}</a>
     <span>© 2026 Twithor</span>
   </footer>
 </aside>

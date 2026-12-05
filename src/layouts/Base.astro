@@ -18,6 +18,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import logoImg from '../assets/static_raw/logo.png';
+import { lang } from '../lib/i18n';
 
 // Прелоад логотипа шапки: он есть на каждой странице, и на мобилке при
 // переходах между страницами успевал «моргнуть» (загрузка/декод начинались
@@ -58,21 +59,29 @@ const {
   isHome = false,
 } = Astro.props;
 
-// Дефолтная OG-картинка всего сайта: src/assets/og/default.png|jpg.
-// Кладёшь/меняешь файл — меняется превью всех страниц без своей картинки.
-// Паттерн абсолютный от корня проекта: у скомпилированного лейаута
-// относительные пути import.meta.glob резолвятся мимо файловой системы.
-const ogDefaults = import.meta.glob<{ default: ImageMetadata }>('/src/assets/og/default.{png,jpg,jpeg}', {
-  eager: true,
-});
-const ogDefault = Object.values(ogDefaults)[0]?.default;
+// Дефолтная OG-картинка: src/assets/og/<lang>/default.png|jpg (en/ru).
+// Сборка берёт дефолт своего языка; своего нет — отдаём EN-дефолт (лучше,
+// чем страница без og:image вовсе). Кладёшь/меняешь файл — меняется превью
+// всех страниц без своей картинки. Паттерн абсолютный от корня проекта:
+// у скомпилированного лейаута относительные пути import.meta.glob
+// резолвятся мимо файловой системы.
+const ogLangDefaults = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/og/{en,ru}/default.{png,jpg,jpeg}',
+  { eager: true },
+);
+const pickOgDefault = (dir: string) =>
+  Object.entries(ogLangDefaults).find(([path]) => path.startsWith(`/src/assets/og/${dir}/`))?.[1]
+    .default;
+// Сборка берёт дефолт своего языка; своего нет — отдаём EN-дефолт (лучше,
+// чем страница без og:image вовсе).
+const ogDefault = pickOgDefault(lang) ?? pickOgDefault('en');
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageMeta = image ?? ogDefault;
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,7 +91,7 @@ const ogImageMeta = image ?? ogDefault;
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Twithor" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

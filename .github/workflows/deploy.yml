@@ -1,4 +1,6 @@
 # Деплой на Reg.ru: пуш в master -> сборка -> FTP-заливка dist/.
+# Сборка русская (build:ru, PUBLIC_LANG=ru) — этот фронт обслуживает twithor.ru.
+# twithor.com деплоится отдельно: Vercel собирает сам из этого же репозитория.
 # Креды — только в GitHub Secrets (см. README, раздел «Деплой»).
 name: Deploy
 
@@ -29,8 +31,8 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Build
-        run: npm run build
+      - name: Build (RU)
+        run: npm run build:ru
 
       - name: Deploy to Reg.ru (FTP)
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0

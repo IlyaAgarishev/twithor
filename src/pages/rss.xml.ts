@@ -1,6 +1,7 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import { isPublished, stripTags } from '../lib/feed';
+import { t } from '../lib/i18n';
 
 export async function GET(context) {
   const posts = (await getCollection('posts', isPublished)).sort(
@@ -8,8 +9,8 @@ export async function GET(context) {
   );
 
   return rss({
-    title: 'Twithor — a blog about development',
-    description: 'Code, deep dives, and short notes without the SEO noise.',
+    title: t.rssTitle,
+    description: t.rssDescription,
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,

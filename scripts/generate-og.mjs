@@ -5,14 +5,17 @@
  * /og/ и /og-post/ в headless-Chromium (puppeteer) и скриншотит карточки
  * ровно 1200×630. WYSIWYG: картинка = то, что видно на шаблоне.
  *
- * Что кладёт в src/assets/og/:
+ * Язык: берётся из PUBLIC_LANG (как у сборки). EN — дефолт, RU: npm run og:ru
+ * (сам поднимает dev-сервер с PUBLIC_LANG=ru и берёт посты из posts-ru).
+ *
+ * Что кладёт в src/assets/og/<lang>/:
  *   default.jpg   — скриншот /og/ (дефолтная карточка сайта);
  *   <slug>.jpg    — скриншот /og-post/ с заголовком поста для каждого
  *                   опубликованного поста. Заголовок: og_img_title из
  *                   frontmatter, иначе title поста.
  *
  * Существующие файлы НЕ перезаписываются (руками сделанное всегда выигрывает).
- * Полная регенерация: npm run og -- --force.
+ * Полная регенерация: npm run og -- --force (или og:ru -- --force для RU).
  *
  * Первый запуск качает Chromium (puppeteer сам) — это разово и долго.
  */
@@ -24,8 +27,9 @@ import puppeteer from 'puppeteer';
 
 const PORT = 4399;
 const BASE = `http://localhost:${PORT}`;
-const POSTS_DIR = path.join('src', 'content', 'posts');
-const OG_DIR = path.join('src', 'assets', 'og');
+const LANG = process.env.PUBLIC_LANG === 'ru' ? 'ru' : 'en';
+const POSTS_DIR = path.join('src', 'content', LANG === 'ru' ? 'posts-ru' : 'posts');
+const OG_DIR = path.join('src', 'assets', 'og', LANG);
 const FORCE = process.argv.includes('--force');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -106,12 +110,14 @@ async function main() {
     return;
   }
 
-  console.log(`Генерю ${jobs.length} og-картинок (порт ${PORT})...`);
+  console.log(`Генерю ${jobs.length} og-картинок (${LANG}, порт ${PORT})...`);
 
-  // Свой dev-сервер: шаблоны существуют только в dev
+  // Свой dev-сервер: шаблоны существуют только в dev.
+  // Язык сервера = язык генерации: PUBLIC_LANG решает и контент, и словарь.
   const server = spawn('npm', ['run', 'dev', '--', '--port', String(PORT), '--strictPort'], {
     shell: true,
     stdio: 'ignore',
+    env: { ...process.env, PUBLIC_LANG: LANG },
   });
 
   let browser;

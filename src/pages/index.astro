@@ -5,6 +5,7 @@ import Sidebar from '../components/Sidebar.astro';
 import RightRail from '../components/RightRail.astro';
 import FeedPost from '../components/FeedPost.astro';
 import { isPublished } from '../lib/feed';
+import { t } from '../lib/i18n';
 
 // Единственный источник истины — src/content/posts/*.mdx
 // Порядок: welcome-закреп -> закрепы -> остальные, внутри — по дате, свежие сверху
@@ -18,7 +19,7 @@ const INITIAL_POSTS = 3;
 ---
 
 <Base
-  title="Twithor — a blog about development"
+  title={t.indexSrTitle}
   description="Twithor — a minimal feed about development: code, deep dives, and short notes without the SEO noise."
   isHome
 >
@@ -27,14 +28,14 @@ const INITIAL_POSTS = 3;
 
     <!-- ======================= MAIN FEED ======================= -->
     <main class="main">
-      <h1 class="sr-only">Twithor — a blog about development</h1>
+      <h1 class="sr-only">{t.indexSrTitle}</h1>
       <div class="feed" id="feed">
         {posts.map((post, i) => (
           <FeedPost post={post} hidden={i >= INITIAL_POSTS} />
         ))}
       </div>
 
-      {posts.length > INITIAL_POSTS && <button class="load-more" type="button">Show more</button>}
+      {posts.length > INITIAL_POSTS && <button class="load-more" type="button">{t.showMore}</button>}
 
       <footer class="main-footer">
         <p>a Ilya Agarishev production.</p>
@@ -48,6 +49,7 @@ const INITIAL_POSTS = 3;
 
 <script>
   import { copyToClipboard } from '../scripts/clipboard';
+  import { t } from '../lib/i18n';
 
   const feed = document.getElementById('feed');
   const loadMore = document.querySelector<HTMLButtonElement>('.load-more');
@@ -104,9 +106,9 @@ const INITIAL_POSTS = 3;
       const ok = await copyToClipboard(new URL(`/post/${scope?.dataset.postId}/`, location.origin).toString());
       if (!ok) return;
       const label = shareCopy.querySelector('span');
-      label.textContent = 'Copied';
+      label.textContent = t.copied;
       setTimeout(() => {
-        label.textContent = 'Copy link';
+        label.textContent = t.copyLink;
         closeAllPopovers();
       }, 1200);
       return;
@@ -120,7 +122,7 @@ const INITIAL_POSTS = 3;
     const label = button.querySelector('span');
     if (!label) return;
     const previous = label.textContent;
-    label.textContent = 'Copied';
+    label.textContent = t.copied;
     setTimeout(() => {
       label.textContent = previous;
     }, 2000);

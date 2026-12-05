@@ -1,0 +1,26 @@
+---
+title: "Accessibility — Twithor"
+heading: "Accessibility"
+label: "Accessibility"
+lead: "The site is built for everyone: it is keyboard-operable, screen-reader friendly, and the system's 'reduce motion' setting actually works."
+---
+
+## Keyboard control
+
+All interactive elements are real `button` and `a` elements, not clickable `div`s: you can Tab through them in the page's reading order. Focus is always visible — a contrasting outline appears around the element (no "invisible" states). The back button, the menu, bookmarks, sharing, and code copying all work without a mouse, and Escape closes whatever is open: the Share popover, the modal window, and the photo lightbox.
+
+## Screen readers and semantics
+
+The markup is semantic: `nav`, `main`, headings in a hierarchy, and the active menu item is marked with `aria-current="page"`. Icon buttons are labeled (`aria-label`: "Add to bookmarks", "Share", "Copy code"), decorative images are hidden with `aria-hidden` and `alt=""`, and state is conveyed through attributes: `aria-pressed` on bookmarks and `aria-expanded` on the menu and popover. Modal windows are declared as `role="dialog"` with `aria-modal`.
+
+## Reduced motion
+
+If "reduce motion" (`prefers-reduced-motion`) is enabled in your system, the site respects it: smooth scrolling and transitions are disabled, and the interface responds instantly. There are no auto-playing carousels or flashing blocks here even without that setting.
+
+## Contrast and text
+
+Body text is near-black on a light background, with contrast well above the WCAG AA threshold. Sizes and spacing are set so the page doesn't fall apart under system-level scaling, and on narrow screens the mobile layout takes over.
+
+## Images and fonts
+
+Meaningful images have descriptive `alt` text (a post's cover is its title, photos in the lightbox are captioned), decorative avatars are ignored by screen readers. Fonts are hosted on the site itself and loaded directly — no external CDNs that might fail to load.
