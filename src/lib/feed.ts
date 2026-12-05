@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 
 import { lang } from './i18n';
 
-type Post = CollectionEntry<'posts'>;
+type Post = CollectionEntry<'postsEn' | 'postsRu'>;
 
 /**
  * Лид может содержать HTML (ссылка на автора в закрепе).
@@ -84,15 +84,11 @@ export function readingMinutes(body: string | undefined): number {
 }
 
 /**
- * Относительное время для ленты: «N мин» / «N ч» / «N дн».
- * Считается на билде — как и раньше в захардкоженной ленте.
+ * Относительное время для ленты — только минуты: «N мин» (ru) / «N min» (en).
  */
 export function relativeTime(date: Date, now = new Date()): string {
   const minutes = Math.max(1, Math.round((now.getTime() - date.getTime()) / 60000));
-  if (minutes < 60) return `${minutes} min`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours} h`;
-  return `${Math.round(hours / 24)} d`;
+  return `${minutes} ${lang === 'ru' ? 'мин' : 'min'}`;
 }
 
 /**

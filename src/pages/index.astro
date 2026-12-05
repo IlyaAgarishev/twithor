@@ -7,7 +7,6 @@ import FeedPost from '../components/FeedPost.astro';
 import { isPublished } from '../lib/feed';
 import { t } from '../lib/i18n';
 import { POSTS_COLLECTION } from '../lib/content';
-
 // Единственный источник истины — src/content/posts/*.mdx
 // Порядок: welcome-закреп -> закрепы -> остальные, внутри — по дате, свежие сверху
 const tier = (post) => (post.data.welcome ? 0 : post.data.pinned ? 1 : 2);
@@ -21,7 +20,7 @@ const INITIAL_POSTS = 3;
 
 <Base
   title={t.indexSrTitle}
-  description="Twithor — a minimal feed about development: code, deep dives, and short notes without the SEO noise."
+  description={t.indexMetaDescription}
   isHome
 >
   <div class="app">

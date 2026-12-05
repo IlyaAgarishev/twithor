@@ -42,6 +42,8 @@ export const ru = {
   removeFromBookmarks: 'Убрать из закладок',
   showMore: 'Показать ещё',
   indexSrTitle: 'Twithor — блог о разработке',
+  indexMetaDescription:
+    'Twithor — минималистичная лента о разработке: код, разборы и короткие заметки без SEO-шума.',
 
   // Ссылки в подвале колонок
   about: 'О блоге',

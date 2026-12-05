@@ -42,6 +42,8 @@ export const en = {
   removeFromBookmarks: 'Remove bookmark',
   showMore: 'Show more',
   indexSrTitle: 'Twithor — a blog about development',
+  indexMetaDescription:
+    'Twithor — a minimal feed about development: code, deep dives, and short notes without the SEO noise.',
 
   // Ссылки в подвале колонок
   about: 'About',
