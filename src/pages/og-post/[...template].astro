@@ -14,8 +14,8 @@ import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
 import '../../styles/global.css';
 import { AUTHOR } from '../../config';
-import logo from '../../assets/static_raw/logo.png';
-import avatar from '../../assets/static_raw/media_1.jpg';
+import logo from '../../assets/media/logo.png';
+import avatar from '../../assets/media/media_1.jpg';
 
 export async function getStaticPaths() {
   return import.meta.env.DEV ? [{ params: { template: undefined } }] : [];

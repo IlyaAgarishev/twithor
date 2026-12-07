@@ -8,7 +8,9 @@ trend: true
 snippet:
   text: "Привет, это Twithor! Моя маленькая лаборатория, оформленная как соцсеть, где я копаюсь в IT, бизнесе и психологии продуктов, которые реально продают."
 ---
-import meButGif from '../../assets/optimized_animated/me_but.webp';
+import AnimatedVideo from '../../components/AnimatedVideo.astro';
+import meButVideo from '../../assets/video/me_but.mp4';
+import meButPoster from '../../assets/video/me_but_poster.webp';
 
 ## Чем я тут занимаюсь
 
@@ -17,6 +19,6 @@ import meButGif from '../../assets/optimized_animated/me_but.webp';
 - **Люди и психология** — что заставляет людей нажимать «купить», как проектируются дофаминовые петли и как цеплять (и удерживать) внимание.
 
 <figure class="article-figure article-figure-gif">
-  <img src={meButGif.src} width={meButGif.width} height={meButGif.height} alt="Я и этот проект" loading="lazy" />
+  <AnimatedVideo src={meButVideo} poster={meButPoster} width={meButPoster.width} height={meButPoster.height} alt="Я и этот проект" />
   <figcaption>Единственная настоящая причина, по которой я это построил.</figcaption>
 </figure>

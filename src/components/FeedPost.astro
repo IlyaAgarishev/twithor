@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import AnimatedVideo from './AnimatedVideo.astro';
 import SharePopover from './SharePopover.astro';
 import { formatDate, highlightSnippet, snippetTextHtml, stripTags } from '../lib/feed';
 import { buildShareLinks } from '../lib/share';
@@ -10,9 +11,11 @@ interface Props {
   post: CollectionEntry<'posts'>;
   /** Карточка скрыта до нажатия «Показать ещё». */
   hidden?: boolean;
+  /** Первая видимая карточка с медиа: картинка — кандидат в LCP, грузим сразу. */
+  eager?: boolean;
 }
 
-const { post, hidden = false } = Astro.props;
+const { post, hidden = false, eager = false } = Astro.props;
 const { snippet } = post.data;
 const isWelcome = post.data.welcome;
 
@@ -30,6 +33,24 @@ const imageMedia = media?.type === 'image' && media.image ? media : null;
 // Анимированные форматы (gif/webp) не прогоняем через <Image>: astro/sharp
 // перекодирует их заново и создаёт лишнюю копию. Отдаём файл как есть.
 const animatedMedia = imageMedia && (imageMedia.image.format === 'webp' || imageMedia.image.format === 'gif');
+
+// «Живая» карточка ленты: snippet.media.image указывает на постер из
+// src/assets/video/<имя>_poster.webp — если рядом лежит <имя>.mp4, рисуем
+// AnimatedVideo (карточка играет как гифка), иначе это просто статичная
+// картинка. Глоб даёт хешированный URL mp4 на билде.
+const feedVideos = import.meta.glob('/src/assets/video/*.mp4', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+const feedVideoSrc = (() => {
+  if (!imageMedia) return undefined;
+  const file = imageMedia.image.src.split('/').pop()?.split('?')[0] ?? '';
+  const base = file.split('.')[0]?.replace(/_poster$/, '');
+  if (!base) return undefined;
+  const key = Object.keys(feedVideos).find((k) => k.endsWith(`/${base}.mp4`));
+  return key ? feedVideos[key] : undefined;
+})();
 
 // Ссылки «Поделиться» — на билде, с текстом сниппета.
 // У welcome-карточки WhatsApp не показываем (только у неё).
@@ -80,11 +101,20 @@ const shareLinks = buildShareLinks(new URL(`/post/${post.id}/`, Astro.site), tit
 
     {imageMedia && (
       <figure class="feed-media">
-        {animatedMedia ? (
+        {feedVideoSrc ? (
+          <AnimatedVideo
+            src={feedVideoSrc}
+            poster={imageMedia.image}
+            width={imageMedia.image.width}
+            height={imageMedia.image.height}
+            alt={imageMedia.alt}
+          />
+        ) : animatedMedia ? (
           <img
             src={imageMedia.image.src}
             alt={imageMedia.alt}
-            loading="lazy"
+            loading={eager ? 'eager' : 'lazy'}
+            fetchpriority={eager ? 'high' : undefined}
             decoding="async"
           />
         ) : (
@@ -93,7 +123,8 @@ const shareLinks = buildShareLinks(new URL(`/post/${post.id}/`, Astro.site), tit
             alt={imageMedia.alt}
             widths={[480, 720]}
             sizes="(max-width: 600px) 100vw, 480px"
-            loading="lazy"
+            loading={eager ? 'eager' : 'lazy'}
+            fetchpriority={eager ? 'high' : undefined}
           />
         )}
       </figure>

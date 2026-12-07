@@ -8,11 +8,13 @@ snippet:
   text: "A cheat sheet of every article feature: code, gifs, video, quotes, tables. Open the source and copy."
   media:
     type: image
-    image: "../../assets/optimized_animated/me_but.webp"
+    image: "../../assets/video/me_but_poster.webp"
     alt: "Me and this project"
 ---
 import CodeCard from '../../components/CodeCard.astro';
-import meButGif from '../../assets/optimized_animated/me_but.webp';
+import AnimatedVideo from '../../components/AnimatedVideo.astro';
+import meButVideo from '../../assets/video/me_but.mp4';
+import meButPoster from '../../assets/video/me_but_poster.webp';
 
 export const components = { pre: CodeCard };
 
@@ -99,10 +101,10 @@ console.log(theme);
 
 ## Images and gifs
 
-Your own gif from the project (`src/assets/`, loaded via import — served as an optimized webp):
+Your own gif from the project (`src/assets/`, made into a video by `npm run video` — served as an mp4, five times lighter than an animated webp):
 
 <figure class="article-figure">
-  <img src={meButGif.src} width={meButGif.width} height={meButGif.height} alt="Me and this project" loading="lazy" />
+  <AnimatedVideo src={meButVideo} poster={meButPoster} width={meButPoster.width} height={meButPoster.height} alt="Me and this project" />
   <figcaption>The only real reason I built this project.</figcaption>
 </figure>
 

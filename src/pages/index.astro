@@ -17,6 +17,12 @@ const posts = (await getCollection(POSTS_COLLECTION, isPublished)).sort(
 
 // Сколько карточек видно сразу, остальное открывает «Показать ещё»
 const INITIAL_POSTS = 3;
+
+// Первая видимая карточка с медиа: её картинка — кандидат в LCP,
+// грузим eager с высоким приоритетом, остальным — lazy
+const firstMedia = posts.findIndex(
+  (post, i) => i < INITIAL_POSTS && post.data.snippet?.media?.type === 'image'
+);
 ---
 
 <Base
@@ -32,7 +38,7 @@ const INITIAL_POSTS = 3;
       <h1 class="sr-only">{t.indexSrTitle}</h1>
       <div class="feed" id="feed">
         {posts.map((post, i) => (
-          <FeedPost post={post} hidden={i >= INITIAL_POSTS} />
+          <FeedPost post={post} hidden={i >= INITIAL_POSTS} eager={i === firstMedia} />
         ))}
       </div>
 

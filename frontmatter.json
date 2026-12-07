@@ -35,20 +35,16 @@
   ],
   "frontMatter.media.folders": [
     {
+      "title": "Статичные картинки (media)",
+      "path": "[[workspace]]/src/assets/media"
+    },
+    {
+      "title": "Видео и постеры (video)",
+      "path": "[[workspace]]/src/assets/video"
+    },
+    {
       "title": "OG-картинки (og)",
       "path": "[[workspace]]/src/assets/og"
-    },
-    {
-      "title": "Статичные картинки (static_raw)",
-      "path": "[[workspace]]/src/assets/static_raw"
-    },
-    {
-      "title": "Готовые анимированные (optimized_animated)",
-      "path": "[[workspace]]/src/assets/optimized_animated"
-    },
-    {
-      "title": "Оригиналы анимированных (animated_raw)",
-      "path": "[[workspace]]/src/assets/animated_raw"
     }
   ],
   "frontMatter.taxonomy.contentTypes": [

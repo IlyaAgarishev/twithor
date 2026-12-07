@@ -1,0 +1,52 @@
+---
+/**
+ * «Гифка», собранная из видео: <video autoplay muted loop playsinline>.
+ *
+ * Зачем не <img>: анимированный webp/gif жмёт каждый кадр отдельно, а
+ * H.264 жмёт межкадрово — то же видео в разы легче (me_but: 567KB webp →
+ * 108KB mp4). Браузер играет его без единого скрипта, как обычную гифку.
+ *
+ * Файлы готовит scripts/make-video.mjs:
+ *   node scripts/make-video.mjs <имя из media>
+ * → src/assets/video/<имя>.mp4 (само видео, импортируется как строка-URL)
+ * → src/assets/video/<имя>_poster.webp (первый кадр, импортируется
+ *   как ImageMetadata). Постер уже готового размера — отдаём как есть,
+ *   без <Image>: пережимать его незачем.
+ *
+ * Атрибуты: muted/autoplay/loop — «поведение гифки», playsinline — чтобы
+ * iOS не разворачивал на весь экран. Ноль JS, кеш тот же годовой, что у
+ * картинок (mp4/webm есть в правилах кеша vercel.json / .htaccess / панели).
+ */
+import type { ImageMetadata } from 'astro:assets';
+
+interface Props {
+  /** URL видео (импорт .mp4 из src/assets/video) */
+  src: string;
+  /** Кадр-постер из src/assets/video: рисуется мгновенно, пока видео грузится */
+  poster?: ImageMetadata;
+  width: number;
+  height: number;
+  /** Описание для скринридеров: у <video> нет alt */
+  alt: string;
+  /** Видео — главный контент страницы (герой 404): высокий приоритет загрузки */
+  eager?: boolean;
+}
+
+const { src, poster, width, height, alt, eager = false } = Astro.props;
+const posterUrl = poster?.src;
+---
+
+<video
+  class="animated-video"
+  src={src}
+  poster={posterUrl}
+  width={width}
+  height={height}
+  autoplay
+  muted
+  loop
+  playsinline
+  role="img"
+  aria-label={alt}
+  fetchpriority={eager ? 'high' : undefined}
+></video>

@@ -5,6 +5,11 @@
  * /og/ и /og-post/ в headless-Chromium (puppeteer) и скриншотит карточки
  * ровно 1200×630. WYSIWYG: картинка = то, что видно на шаблоне.
  *
+ * Почему не жмём в усмерть: og-картинка НЕ участвует в отрисовке сайта —
+ * её качает только краулер соцсети/мессенджера по метатегу og:image.
+ * На скорость страниц она не влияет ни байтом, а карточку видят живые
+ * люди, когда постом делятся — поэтому просто jpeg q92, как есть.
+ *
  * Язык: берётся из PUBLIC_LANG (как у сборки). EN — дефолт, RU: npm run og:ru
  * (сам поднимает dev-сервер с PUBLIC_LANG=ru и берёт посты из posts-ru).
  *
@@ -20,7 +25,7 @@
  * Первый запуск качает Chromium (puppeteer сам) — это разово и долго.
  */
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { load as yamlLoad } from 'js-yaml';
 import puppeteer from 'puppeteer';
@@ -82,7 +87,8 @@ async function shoot(browser, url, outFile) {
   if (!card) throw new Error(`не нашли .og-card на ${url}`);
   await card.screenshot({ path: outFile, type: 'jpeg', quality: 92 });
   await page.close();
-  console.log(`  + ${outFile}`);
+  const kb = Math.round(statSync(outFile).size / 1024);
+  console.log(`  + ${outFile} (${kb}KB)`);
 }
 
 async function main() {

@@ -572,7 +572,8 @@ a.avatar:hover {
   margin: 12px 0 0;
 }
 
-.feed-media img {
+.feed-media img,
+.feed-media video {
   display: block;
   width: 100%;
   height: auto;
@@ -2125,7 +2126,8 @@ a.avatar:hover {
   margin: 26px 0;
 }
 
-.article-figure img {
+.article-figure img,
+.article-figure video {
   display: block;
   width: 100%;
   height: auto;

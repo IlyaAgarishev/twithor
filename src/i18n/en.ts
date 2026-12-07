@@ -62,7 +62,7 @@ export const en = {
   rssDescription: 'Code, deep dives, and short notes without the SEO noise.',
   authorMetaDescription: 'Ilya Agarishev — Senior Frontend Engineer. Creator of the Twithor blog.',
   authorBio:
-    'Senior Frontend Engineer. 8 years of experience across major fintech companies. Hooked on coding and startups since I was a kid. Deeply passionate about web design and building design systems. Creator of Twithor.',
+    'Senior Frontend Engineer. 8 years of experience across major fintech companies. Hooked on coding and startups since I was a kid. Deeply passionate about web design and building design systems. Running Twithor.',
 
   // Дефолтная OG-карточка (шаблон /og/, скриншотит npm run og / og:ru)
   ogTagline: 'Ilya Agarishev’s personal blog',
