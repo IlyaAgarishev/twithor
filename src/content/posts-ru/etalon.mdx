@@ -1,6 +1,6 @@
 ---
 title: "Справочная статья: все возможности Twithor в одном посте"
-lead: "Шпаргалка автора: что и как можно встроить в статью — код, гифки, видео, цитаты, таблицы. Черновик, на прод он никогда не выйдет."
+lead: "Шпаргалка автора: что и как можно встроить в статью - код, гифки, видео, цитаты, таблицы. Черновик, на прод он никогда не выйдет."
 pubDate: 2026-12-02
 category: "Разработка"
 draft: true
@@ -18,11 +18,11 @@ import meButPoster from '../../assets/video/me_but_poster.webp';
 
 export const components = { pre: CodeCard };
 
-Это справочная статья: в ней собраны все элементы оформления, которые понимает Twithor. Смотри исходник (`src/content/posts-ru/etalon.mdx`) — и копируй оттуда.
+Это справочная статья: в ней собраны все элементы оформления, которые понимает Twithor. Смотри исходник (`src/content/posts-ru/etalon.mdx`) - и копируй оттуда.
 
 ## Заголовки
 
-Заголовки начинаются с `##` (второй уровень) — `#` зарезервирован под название статьи.
+Заголовки начинаются с `##` (второй уровень) - `#` зарезервирован под название статьи.
 
 ### Третий уровень
 
@@ -32,7 +32,7 @@ export const components = { pre: CodeCard };
 
 Обычный текст, **жирный**, *курсив*, ***жирный курсив***, ~~зачёркнутый~~ и `инлайн-код`. Эмодзи тоже работают: 🎉 🚀 ✨.
 
-Ссылки: [внутренняя — на страницу автора](/author/) и [внешняя — на MDN](https://developer.mozilla.org/en/), плюс автоссылки: https://twithor.com
+Ссылки: [внутренняя - на страницу автора](/author/) и [внешняя - на MDN](https://developer.mozilla.org/en/), плюс автоссылки: https://twithor.com
 
 ## Списки
 
@@ -56,7 +56,7 @@ export const components = { pre: CodeCard };
 
 ## Цитаты
 
-> Это цитата — серый текст с синей полосой слева. Хорошо подходит для выдержек из других статей и комментариев под кодом.
+> Это цитата - серый текст с синей полосой слева. Хорошо подходит для выдержек из других статей и комментариев под кодом.
 
 > Цитаты бывают **многострочными**.
 >
@@ -79,7 +79,7 @@ const theme = {
   radius: 12,
 } satisfies Theme;
 
-// theme.accent — это "#1D9BF0", а не string
+// theme.accent - это "#1D9BF0", а не string
 console.log(theme);
 ```
 
@@ -101,7 +101,7 @@ console.log(theme);
 
 ## Картинки и гифки
 
-Своя гифка из проекта (`src/assets/`, скрипт `npm run video` делает из неё видео — mp4 в пять раз легче анимированного webp):
+Своя гифка из проекта (`src/assets/`, скрипт `npm run video` делает из неё видео - mp4 в пять раз легче анимированного webp):
 
 <figure class="article-figure">
   <AnimatedVideo src={meButVideo} poster={meButPoster} width={meButPoster.width} height={meButPoster.height} alt="Я и этот проект" />
@@ -112,7 +112,7 @@ console.log(theme);
 
 <figure class="article-figure">
   <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Кот печатает на клавиатуре" loading="lazy" />
-  <figcaption>Внешняя гифка — просто ссылка в src</figcaption>
+  <figcaption>Внешняя гифка - просто ссылка в src</figcaption>
 </figure>
 
 ## YouTube-видео
@@ -121,7 +121,7 @@ console.log(theme);
 
 <figure class="article-video">
   <iframe src="https://www.youtube.com/embed/OFpnlfB7yVQ" title="Cat with Chicks!" allowfullscreen loading="lazy"></iframe>
-  <figcaption>YouTube-видео — адаптивные 16:9 без единого скрипта</figcaption>
+  <figcaption>YouTube-видео - адаптивные 16:9 без единого скрипта</figcaption>
 </figure>
 
 ## Таблица
@@ -140,15 +140,15 @@ console.log(theme);
 
 У Twithor[^1] есть и RSS[^rss], если удобнее читать через ридер.
 
-[^1]: Личный блог Ilya Agarishev — twithor.com
-[^rss]: /rss.xml — фид, генерируется на билде
+[^1]: Личный блог Ilya Agarishev - twithor.com
+[^rss]: /rss.xml - фид, генерируется на билде
 
 ## Что НЕ встраивается
 
-- Формы и инпуты — сайт статический, отправлять некуда.
-- Комментарии — обсуждение живёт в соцсетях.
-- Куча скриптов — каждый килобайт JS на счету.
+- Формы и инпуты - сайт статический, отправлять некуда.
+- Комментарии - обсуждение живёт в соцсетях.
+- Куча скриптов - каждый килобайт JS на счету.
 
 ## Финал
 
-Справочник лежит рядом: `src/content/posts-ru/etalon.mdx`. Для нового поста — скопируй его и вычисти лишнее.
+Справочник лежит рядом: `src/content/posts-ru/etalon.mdx`. Для нового поста - скопируй его и вычисти лишнее.

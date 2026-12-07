@@ -1,6 +1,6 @@
 ---
 title: "Reference article: every Twithor feature in one post"
-lead: "The author's cheat sheet: what can be embedded in an article and how — code, gifs, video, quotes, tables. A draft post, it never goes to production."
+lead: "The author's cheat sheet: what can be embedded in an article and how - code, gifs, video, quotes, tables. A draft post, it never goes to production."
 pubDate: 2026-12-02
 category: "Development"
 draft: true
@@ -18,11 +18,11 @@ import meButPoster from '../../assets/video/me_but_poster.webp';
 
 export const components = { pre: CodeCard };
 
-This is the reference article: it contains every formatting element Twithor understands. Look at the source (`src/content/posts/etalon.mdx`) — and copy from there.
+This is the reference article: it contains every formatting element Twithor understands. Look at the source (`src/content/posts/etalon.mdx`) - and copy from there.
 
 ## Headings
 
-Start headings with `##` (second level) — `#` is reserved for the article title.
+Start headings with `##` (second level) - `#` is reserved for the article title.
 
 ### Third level
 
@@ -32,7 +32,7 @@ Start headings with `##` (second level) — `#` is reserved for the article titl
 
 Plain text, **bold**, *italic*, ***bold italic***, ~~strikethrough~~, and `inline code`. Emojis work too: 🍾 🚀 💀.
 
-Links: [an internal one — to the author page](/author/) and [an external one — to MDN](https://developer.mozilla.org/en/), plus auto-links: https://twithor.com
+Links: [an internal one - to the author page](/author/) and [an external one - to MDN](https://developer.mozilla.org/en/), plus auto-links: https://twithor.com
 
 ## Lists
 
@@ -56,7 +56,7 @@ Checklist:
 
 ## Quotes
 
-> This is a quote — gray text with a blue bar on the left. Good for excerpts from other articles and comments under code.
+> This is a quote - gray text with a blue bar on the left. Good for excerpts from other articles and comments under code.
 
 > Quotes can be **multiline**.
 >
@@ -101,7 +101,7 @@ console.log(theme);
 
 ## Images and gifs
 
-Your own gif from the project (`src/assets/`, made into a video by `npm run video` — served as an mp4, five times lighter than an animated webp):
+Your own gif from the project (`src/assets/`, made into a video by `npm run video` - served as an mp4, five times lighter than an animated webp):
 
 <figure class="article-figure">
   <AnimatedVideo src={meButVideo} poster={meButPoster} width={meButPoster.width} height={meButPoster.height} alt="Me and this project" />
@@ -112,7 +112,7 @@ A gif from an external site (pulled straight from giphy):
 
 <figure class="article-figure">
   <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="A cat typing on a keyboard" loading="lazy" />
-  <figcaption>An external gif — just a link in src</figcaption>
+  <figcaption>An external gif - just a link in src</figcaption>
 </figure>
 
 ## YouTube video
@@ -121,7 +121,7 @@ Embedded via iframe-embed (taken from «Share → Embed»):
 
 <figure class="article-video">
   <iframe src="https://www.youtube.com/embed/OFpnlfB7yVQ" title="Cat with Chicks!" allowfullscreen loading="lazy"></iframe>
-  <figcaption>A YouTube video — responsive 16:9 without a single script</figcaption>
+  <figcaption>A YouTube video - responsive 16:9 without a single script</figcaption>
 </figure>
 
 ## Table
@@ -140,15 +140,15 @@ Embedded via iframe-embed (taken from «Share → Embed»):
 
 Twithor[^1] also has an RSS[^rss] feed, if you prefer reading via a reader.
 
-[^1]: Ilya Agarishev's personal blog — twithor.com
-[^rss]: /rss.xml — the feed, generated at build time
+[^1]: Ilya Agarishev's personal blog - twithor.com
+[^rss]: /rss.xml - the feed, generated at build time
 
 ## What does NOT embed
 
-- Forms and inputs — the site is static, there's nowhere to send them.
-- Comments — the discussion lives on social media.
-- A pile of scripts — every kilobyte of JS counts.
+- Forms and inputs - the site is static, there's nowhere to send them.
+- Comments - the discussion lives on social media.
+- A pile of scripts - every kilobyte of JS counts.
 
 ## Wrap-up
 
-The reference lives nearby: `src/content/posts/etalon.mdx`. For a new post — copy it and strip what you don't need.
+The reference lives nearby: `src/content/posts/etalon.mdx`. For a new post - copy it and strip what you don't need.
