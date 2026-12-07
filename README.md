@@ -1,4 +1,4 @@
-# [Twithor](https://twithor.com/)
+# [Twithor](https://twithor.com/) - an ultra-lightweight blog.
 
 [![CI](https://github.com/IlyaAgarishev/twithor/actions/workflows/ci.yml/badge.svg)](https://github.com/IlyaAgarishev/twithor/actions/workflows/ci.yml)
 [![Deploy](https://github.com/IlyaAgarishev/twithor/actions/workflows/deploy.yml/badge.svg)](https://github.com/IlyaAgarishev/twithor/actions/workflows/deploy.yml)
