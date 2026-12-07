@@ -1,4 +1,4 @@
-# [Twithor ⚡🦸‍♂️](https://twithor.com/)
+# [Twithor](https://twithor.com/) - an ultra-lightweight blog.
 
 [![CI](https://github.com/IlyaAgarishev/twithor/actions/workflows/ci.yml/badge.svg)](https://github.com/IlyaAgarishev/twithor/actions/workflows/ci.yml)
 [![Deploy](https://github.com/IlyaAgarishev/twithor/actions/workflows/deploy.yml/badge.svg)](https://github.com/IlyaAgarishev/twithor/actions/workflows/deploy.yml)
@@ -50,13 +50,13 @@ Measured, not guessed. Two independent sources:
    locally, Chrome 158 headless) - the same reference device Lighthouse
    uses: Moto G Power emulation, **4x CPU throttle, Fast 3G**.
 
-| Metric      | Value       | Source and meaning                                                                                       |
-| ----------- | ----------- | -------------------------------------------------------------------------------------------------------- |
-| TTFB        | **~50 ms**  | Live production edge: static HTML, nothing to compute                                                    |
-| LCP         | **~90 ms**  | Desktop lab on the production build - hero media rides in the first HTML with `fetchpriority="high"`     |
-| LCP, mobile | **~0.7 s**  | Same build, 4x CPU throttle + Fast 3G - well inside Google's 2.5 s "good"                                |
-| CLS         | **0.000**   | `layout-shift` observer on every load: images carry `width`/`height`, `scrollbar-gutter: stable`, nothing injects late |
-| TBT         | **0**       | Full load trace: **zero long tasks** - 395 tasks, the largest 13 ms, all JS execution 0.6 ms combined     |
+| Metric      | Value      | Source and meaning                                                                                                     |
+| ----------- | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
+| TTFB        | **~50 ms** | Live production edge: static HTML, nothing to compute                                                                  |
+| LCP         | **~90 ms** | Desktop lab on the production build - hero media rides in the first HTML with `fetchpriority="high"`                   |
+| LCP, mobile | **~0.7 s** | Same build, 4x CPU throttle + Fast 3G - well inside Google's 2.5 s "good"                                              |
+| CLS         | **0.000**  | `layout-shift` observer on every load: images carry `width`/`height`, `scrollbar-gutter: stable`, nothing injects late |
+| TBT         | **0**      | Full load trace: **zero long tasks** - 395 tasks, the largest 13 ms, all JS execution 0.6 ms combined                  |
 
 **On INP:** it is a field metric (p75 of interaction latency) and has no
 honest lab stand-in, so no number is claimed. What the architecture
@@ -102,13 +102,13 @@ Today all interactivity is hand-written TypeScript:
 
 One codebase, five layers, each with a single responsibility:
 
-| Layer           | What lives there                                                                 |
-| --------------- | -------------------------------------------------------------------------------- |
-| `src/lib/`      | Pure functions: formatting, share links, nav, date/reading-time, i18n dictionary |
-| `src/scripts/`  | Client feature modules - bookmarks, overlay close-signals, clipboard, live counters - each one isolated, no shared mutable state |
-| `src/components/` | Astro components; server-rendered, they emit HTML and never ship               |
-| `src/layouts/`  | `Base` (head, SEO, fonts, caching contract) and `TextPage` wrappers              |
-| `src/pages/`    | Routes, content collections, RSS, OG-card templates                              |
+| Layer             | What lives there                                                                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/`        | Pure functions: formatting, share links, nav, date/reading-time, i18n dictionary                                                 |
+| `src/scripts/`    | Client feature modules - bookmarks, overlay close-signals, clipboard, live counters - each one isolated, no shared mutable state |
+| `src/components/` | Astro components; server-rendered, they emit HTML and never ship                                                                 |
+| `src/layouts/`    | `Base` (head, SEO, fonts, caching contract) and `TextPage` wrappers                                                              |
+| `src/pages/`      | Routes, content collections, RSS, OG-card templates                                                                              |
 
 **Data flow:** content collections are validated by zod at build time and
 become typed records; components consume only typed data; the only things
@@ -211,10 +211,10 @@ Deployed on **Vercel**, so the edge CDN comes out of the box: every page is
 served from the nearest edge location, static and pre-rendered. The cache
 strategy is deliberate, in `vercel.json`:
 
-| Content                                        | Cache-Control                 | Why                                                                                                    |
-| ---------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Content                                        | Cache-Control                 | Why                                                                                                   |
+| ---------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `/_astro/*` (hashed JS, CSS, WebP, WOFF2, mp4) | `max-age=31536000, immutable` | Filenames contain a content hash - change the file, the URL changes, caches never need to re-validate |
-| HTML, RSS, sitemap                             | `max-age=0, must-revalidate`  | Readers see new posts the second a deploy lands                                                        |
+| HTML, RSS, sitemap                             | `max-age=0, must-revalidate`  | Readers see new posts the second a deploy lands                                                       |
 
 Repeat visits after the first one download **almost nothing** - the entire
 asset set is already in the browser cache, valid for a year.
@@ -276,10 +276,10 @@ GitHub Actions runs three independent gates on every push and PR
 (`.github/workflows/ci.yml`); a new push cancels the stale run
 (`cancel-in-progress`):
 
-| Gate          | Checks                                                                                                   |
-| ------------- | -------------------------------------------------------------------------------------------------------- |
-| **Type check**  | `astro check` over all 61 files - components, inline scripts, content schemas; 0 errors or the run is red |
-| **Unit tests**  | vitest suite, including the i18n-dictionary invariant                                                     |
+| Gate            | Checks                                                                                                                                                |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Type check**  | `astro check` over all 61 files - components, inline scripts, content schemas; 0 errors or the run is red                                             |
+| **Unit tests**  | vitest suite, including the i18n-dictionary invariant                                                                                                 |
 | **Build + E2E** | production build with `check-media` / `check-og` guards, **client-JS size budget** (8 KB gzipped hard limit), then Playwright smoke on the built site |
 
 The **size budget** is the gate that keeps the zero-runtime promise
@@ -315,17 +315,17 @@ What happens when things break - decided in code, not in hope:
 
 ## The stack
 
-| Layer             | Choice                                 | Why                                      |
-| ----------------- | -------------------------------------- | ---------------------------------------- |
-| Framework         | **Astro 5**                            | Static-first, zero runtime, perfect HTML |
-| Content           | **MDX + zod**                          | Typed content collections, fail at build |
+| Layer             | Choice                                 | Why                                             |
+| ----------------- | -------------------------------------- | ----------------------------------------------- |
+| Framework         | **Astro 5**                            | Static-first, zero runtime, perfect HTML        |
+| Content           | **MDX + zod**                          | Typed content collections, fail at build        |
 | Interactivity     | **Vanilla TypeScript**                 | ~11 KB of source instead of ~66 KB of framework |
-| Testing           | **Vitest + Playwright**                | Unit layer + E2E on the production build |
-| Code highlighting | **Shiki**                              | Build-time, pixel-perfect, zero runtime  |
-| Fonts             | **Fontsource (Inter, JetBrains Mono)** | Self-hosted, preloaded                   |
-| Media             | **sharp + ffmpeg**                     | WebP everywhere, gif-to-mp4 conversions  |
-| Social images     | **Puppeteer pipeline**                 | WYSIWYG OG cards at build                |
-| Hosting           | **Vercel**                             | Edge CDN + smart caching out of the box  |
+| Testing           | **Vitest + Playwright**                | Unit layer + E2E on the production build        |
+| Code highlighting | **Shiki**                              | Build-time, pixel-perfect, zero runtime         |
+| Fonts             | **Fontsource (Inter, JetBrains Mono)** | Self-hosted, preloaded                          |
+| Media             | **sharp + ffmpeg**                     | WebP everywhere, gif-to-mp4 conversions         |
+| Social images     | **Puppeteer pipeline**                 | WYSIWYG OG cards at build                       |
+| Hosting           | **Vercel**                             | Edge CDN + smart caching out of the box         |
 
 ## The whole machine
 
