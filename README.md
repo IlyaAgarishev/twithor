@@ -1,12 +1,14 @@
-# Why Twithor is so fast ?
+# Twithor
 
-Twithor is a social-network-style blog where every post is **zero-runtime**:
-the browser receives finished HTML and almost no JavaScript. No framework,
-no hydration, no virtual DOM, no rehydration waterfall — just bytes, ready
-the moment they arrive.
+A social-network-style blog where every post is **zero-runtime**: the browser
+receives finished HTML and almost no JavaScript. No framework, no hydration,
+no virtual DOM, no rehydration waterfall — just bytes, ready the moment they
+arrive.
 
 Everything below is measured on the production build (`dist/`) and the live
 site, not estimated.
+
+## Why Twithor is sooo cool ?
 
 The name is its own marketing: **Twix + Thor**, one letter away from
 *Twitter* — a feed that looks like a social network, called like one.
@@ -14,7 +16,7 @@ The logo is literally the formula:
 
 ![The name](docs/png/name.png)
 
-## Architecture in one picture
+## Why Twithor is so fast ?
 
 Straight to the point: **there is no React in this project. There is no Vue.
 There is no framework at all — no hydration, no virtual DOM, no runtime to
@@ -236,6 +238,8 @@ Honest engineering: every decision has a price, and the price is accepted
 The point: **speed here is not an accident — it is a set of accepted
 trade-offs, each with a reason.**
 
+![Trade-offs](docs/png/trade-offs.png)
+
 ## The whole machine
 
 All of it, in one picture — every layer of the project, from the article
@@ -252,5 +256,3 @@ Sources for every diagram: `docs/html/*.html` (open in a browser,
 
 **PS** — want to see the **first version of Twithor**, the one I made
 **8 years ago** :D ? → [github.com/IlyaAgarishev/twithor-old](https://github.com/IlyaAgarishev/twithor-old)
-
-![The first Twithor, 8 years ago](https://camo.githubusercontent.com/e06e77a10f9484b65473e8e83cd5ff05d07a71572016123909847309e5cf47b7/68747470733a2f2f692e696d6775722e636f6d2f6c4c5a73676c692e676966)
