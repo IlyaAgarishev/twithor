@@ -1,4 +1,5 @@
 import { defineCollection, z } from 'astro:content';
+import type { ImageFunction } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { existsSync, readdirSync } from 'node:fs';
 
@@ -38,7 +39,7 @@ checkRuSlugs();
  * - в любом случае картинка ужмётся под лимиты ленты с сохранением пропорций:
  *   не шире карточки и не выше 260px.
  */
-const snippetMedia = ({ image }) =>
+const snippetMedia = ({ image }: { image: ImageFunction }) =>
   z.discriminatedUnion('type', [
     z.object({ type: z.literal('none') }),
     z.object({
@@ -60,7 +61,7 @@ const snippetMedia = ({ image }) =>
  * в src/lib/content.ts. Загружать обе обязательно: иначе два параллельных
  * dev-сервера дерутся за общий контент-стор .astro/data-store.json.
  */
-const postsSchema = ({ image }) =>
+const postsSchema = ({ image }: { image: ImageFunction }) =>
   z.object({
     title: z.string(),
     // Лид — единственный описательный текст: статья под заголовком,

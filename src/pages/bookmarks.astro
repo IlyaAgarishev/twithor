@@ -65,16 +65,24 @@ const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
     import { getBookmarks } from '../scripts/bookmarks';
     import { t } from '../lib/i18n';
 
-    const manifest = JSON.parse(document.getElementById('bookmarks-manifest').textContent);
-    const list = document.getElementById('bookmarks-list');
-    const empty = document.getElementById('bookmarks-empty');
-    const footer = document.getElementById('bookmarks-footer');
-    const more = document.getElementById('bookmarks-more');
+    interface ManifestItem {
+      id: string;
+      title: string;
+      desc: string;
+    }
 
-    const esc = (s) =>
+    const manifest = JSON.parse(
+      document.getElementById('bookmarks-manifest')!.textContent!,
+    ) as ManifestItem[];
+    const list = document.getElementById('bookmarks-list')!;
+    const empty = document.getElementById('bookmarks-empty')!;
+    const footer = document.getElementById('bookmarks-footer')!;
+    const more = document.getElementById('bookmarks-more') as HTMLButtonElement;
+
+    const esc = (s: string) =>
       s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-    const itemHtml = (item) => `
+    const itemHtml = (item: ManifestItem) => `
       <article class="snippet" data-post-id="${esc(item.id)}">
         <a class="post-stretch" href="/post/${esc(item.id)}/" aria-label="${esc(item.title)}"></a>
         <h3 class="snippet-title">${esc(item.title)}</h3>
@@ -87,13 +95,15 @@ const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
     function render() {
       // Порядок карточек = порядок в хранилище: свежие закладки вверху.
       // Ищем манифест по id — то, чего нет в манифесте (пост удалён), пропускаем.
-      const byId = new Map(manifest.map((item) => [item.id, item]));
-      const items = getBookmarks().map((id) => byId.get(id)).filter(Boolean);
+      const byId = new Map(manifest.map((item: ManifestItem) => [item.id, item]));
+      const items = getBookmarks()
+        .map((id) => byId.get(id))
+        .filter((item): item is ManifestItem => Boolean(item));
 
       // Первые 6 видны, остальное открывает «Показать ещё»
       list.innerHTML = items.map(itemHtml).join('');
       [...list.children].forEach((card, i) => {
-        card.hidden = i >= 6;
+        (card as HTMLElement).hidden = i >= 6;
       });
 
       more.hidden = items.length <= 6;
@@ -101,11 +111,11 @@ const manifestJson = JSON.stringify(manifest).replace(/</g, '\\u003c');
       empty.hidden = items.length > 0;
     }
 
-    // Клик по закладке меняет только окрас кнопки —
+    // Клик по закладке меняет только окрас кнопки -
     // состав карточек обновится после перезагрузки страницы.
-    // «Показать ещё»: до 6 карточек за клик, блюр — чтобы пробел не прожимал кнопку.
+    // «Показать ещё»: до 6 карточек за клик, блюр - чтобы пробел не прожимал кнопку.
     more.addEventListener('click', () => {
-      const hidden = [...list.querySelectorAll('.snippet[hidden]')];
+      const hidden = [...list.querySelectorAll<HTMLElement>('.snippet[hidden]')];
       hidden.slice(0, 6).forEach((card) => card.removeAttribute('hidden'));
       more.blur();
       if (!list.querySelector('.snippet[hidden]')) more.hidden = true;

@@ -103,13 +103,14 @@ const shareLinks = buildShareLinks(new URL(`/post/${post.id}/`, Astro.site), pos
     import { initOverlayClose } from '../../scripts/overlay';
     import { t } from '../../lib/i18n';
 
-    // «Поделиться»: тоггл поповера свой, закрытие по Esc/клику мимо/скроллу —
+    // «Поделиться»: тоггл поповера свой, закрытие по Esc/клику мимо/скроллу -
     // общие сигналы из scripts/overlay.ts
     const shareWrap = document.querySelector<HTMLElement>('.share-wrap');
-    if (shareWrap) {
-      const shareBtn = shareWrap.querySelector('.action-share');
-      const popover = shareWrap.querySelector('.share-popover');
-      const copyBtn = popover.querySelector('[data-share-copy]');
+    const shareBtn = shareWrap?.querySelector<HTMLElement>('.action-share');
+    const popover = shareWrap?.querySelector<HTMLElement>('.share-popover');
+    const copyBtn = popover?.querySelector<HTMLElement>('[data-share-copy]');
+
+    if (shareWrap && shareBtn && popover && copyBtn) {
 
       const close = () => {
         popover.classList.remove('is-open');
@@ -147,10 +148,11 @@ const shareLinks = buildShareLinks(new URL(`/post/${post.id}/`, Astro.site), pos
       });
     }
 
-    // «Копировать» в карточках кода статей — делегированный клик
+    // «Копировать» в карточках кода статей - делегированный клик
     // (CodeCard рендерится на сервере, живых обработчиков у него нет)
     document.addEventListener('click', async (event) => {
-      const button = event.target.closest('.code-copy');
+      const target = event.target as HTMLElement | null;
+      const button = target?.closest<HTMLButtonElement>('.code-copy');
       const pre = button?.closest('.code-card')?.querySelector('pre');
       if (!button || !pre) return;
       const ok = await copyToClipboard(pre.innerText);

@@ -34,7 +34,7 @@ interface CloseSignals {
   /** Закрывать по скроллу (поповеры и меню; модалкам не нужно) */
   closeOnScroll?: boolean;
   /** Куда вернуть фокус после закрытия по Esc */
-  restoreFocus?: () => Element | null;
+  restoreFocus?: () => HTMLElement | null;
 }
 
 const isInside = (interactive: Element | Element[], target: EventTarget | null): boolean => {
@@ -60,7 +60,7 @@ export function initOverlayClose({
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && isopen()) {
       close();
-      if (restoreFocus) restoreFocus()?.focus?.();
+      restoreFocus?.()?.focus();
     }
   });
 

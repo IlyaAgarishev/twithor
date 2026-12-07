@@ -17,7 +17,7 @@
  * iOS не разворачивал на весь экран. Ноль JS, кеш тот же годовой, что у
  * картинок (mp4/webm есть в правилах кеша vercel.json / .htaccess / панели).
  */
-import type { ImageMetadata } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
 interface Props {
   /** URL видео (импорт .mp4 из src/assets/video) */
@@ -34,9 +34,13 @@ interface Props {
 
 const { src, poster, width, height, alt, eager = false } = Astro.props;
 const posterUrl = poster?.src;
+// DOM-типизации ещё не знают атрибут fetchpriority у <video> (он валиден по
+// спецификации и работает в Chromium) - расширяем типы точечно.
+const videoAttrs = (eager ? { fetchpriority: 'high' } : {}) as Record<string, string>;
 ---
 
 <video
+  {...videoAttrs}
   class="animated-video"
   src={src}
   poster={posterUrl}
@@ -48,5 +52,4 @@ const posterUrl = poster?.src;
   playsinline
   role="img"
   aria-label={alt}
-  fetchpriority={eager ? 'high' : undefined}
 ></video>

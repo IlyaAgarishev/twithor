@@ -1,14 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import AnimatedVideo from './AnimatedVideo.astro';
-import SharePopover from './SharePopover.astro';
+import AnimatedVideo from './AnimatedVideo.astro';import SharePopover from './SharePopover.astro';
 import { formatDate, highlightSnippet, snippetTextHtml, stripTags } from '../lib/feed';
 import { buildShareLinks } from '../lib/share';
 import { t } from '../lib/i18n';
 
 interface Props {
-  post: CollectionEntry<'posts'>;
+  post: CollectionEntry<'postsEn' | 'postsRu'>;
   /** Карточка скрыта до нажатия «Показать ещё». */
   hidden?: boolean;
   /** Первая видимая карточка с медиа: картинка — кандидат в LCP, грузим сразу. */
@@ -29,7 +28,10 @@ const published = post.data.pubDate.toISOString();
 
 const codeLang = media?.type === 'code' ? media.lang : '';
 const codeHtml = media?.type === 'code' ? await highlightSnippet(media.code, media.lang) : null;
-const imageMedia = media?.type === 'image' && media.image ? media : null;
+const imageMedia =
+  media?.type === 'image' && media.image
+    ? { type: 'image' as const, image: media.image, alt: media.alt }
+    : null;
 // Анимированные форматы (gif/webp) не прогоняем через <Image>: astro/sharp
 // перекодирует их заново и создаёт лишнюю копию. Отдаём файл как есть.
 const animatedMedia = imageMedia && (imageMedia.image.format === 'webp' || imageMedia.image.format === 'gif');
@@ -49,7 +51,7 @@ const feedVideoSrc = (() => {
   const base = file.split('.')[0]?.replace(/_poster$/, '');
   if (!base) return undefined;
   const key = Object.keys(feedVideos).find((k) => k.endsWith(`/${base}.mp4`));
-  return key ? feedVideos[key] : undefined;
+  return key ? (feedVideos[key] as string) : undefined;
 })();
 
 // Ссылки «Поделиться» — на билде, с текстом сниппета.

@@ -6,3 +6,8 @@ DEPLOY.md
 
 # Front Matter CMS: локальная база медиа-файлов
 .frontmatter/database/
+
+# Локальные артефакты
+dev.log
+test-results/
+playwright-report/

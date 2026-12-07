@@ -11,6 +11,12 @@
     "build": "node scripts/check-media.mjs && node scripts/check-og.mjs && astro build",
     "build:ru": "node scripts/check-media.mjs && node scripts/check-og.mjs && cross-env PUBLIC_LANG=ru astro build",
     "preview": "astro preview --host",
+    "check": "astro check",
+    "test:unit": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "size-budget": "node scripts/size-budget.mjs",
+    "measure": "node scripts/measure.mjs",
     "video": "node scripts/make-video.mjs",
     "og": "node scripts/generate-og.mjs",
     "og:ru": "cross-env PUBLIC_LANG=ru node scripts/generate-og.mjs",
@@ -26,9 +32,14 @@
     "shiki": "^4.6.0"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.65.2",
     "concurrently": "^10.1.0",
     "cross-env": "^10.1.0",
     "js-yaml": "^5.5.0",
-    "puppeteer": "^26.0.0"
+    "playwright-core": "^1.65.2",
+    "puppeteer": "^26.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }

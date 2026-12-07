@@ -5,6 +5,7 @@ import TextPage from '../layouts/TextPage.astro';
 import { PAGES_COLLECTION } from '../lib/content';
 
 const page = await getEntry(PAGES_COLLECTION, 'rules');
+if (!page) throw new Error(`Missing "rules" entry in ${PAGES_COLLECTION}`);
 const { Content } = await render(page);
 ---
 

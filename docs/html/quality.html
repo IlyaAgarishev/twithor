@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Twithor CI/CD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --accent: #1d9bf0;
+    --accent-soft: #e8f5fe;
+    --green: #00ba7c;
+    --pink: #f91880;
+    --orange: #f59336;
+    --text: #0f1419;
+    --muted: #536471;
+    --mono: "JetBrains Mono", Consolas, monospace;
+    --font: "Inter", -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1480px;
+    padding: 40px 44px 36px;
+    background-color: #fafafa;
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,.05) 1px, transparent 1px),
+      linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px);
+    background-size: 8px 8px, 8px 8px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+  .frame { width: 1392px; margin: 0 auto; }
+
+  .head { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .logo {
+    width: 52px; height: 52px; border: 2px solid #000; box-shadow: 4px 4px 0 #000;
+    background: linear-gradient(135deg, #F59336 0%, #F59336 50%, #A72131 50%, #A72131 100%);
+    border-radius: 12px; position: relative; flex: 0 0 auto;
+  }
+  .logo::after {
+    content: "T"; position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font: 800 26px/1 var(--font); color: #fff; text-shadow: 1px 2px 0 rgba(0,0,0,.55);
+  }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -.5px; }
+  .head .sub { color: var(--muted); font-size: 15px; margin-top: 3px; }
+  .pin {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+    border: 2px solid #000; box-shadow: 3px 3px 0 #000; border-radius: 999px;
+    padding: 7px 14px; background: #fff; font: 700 12px var(--mono); letter-spacing: .4px;
+  }
+  .pin i {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--green);
+    border: 1.5px solid #000; display: inline-block;
+  }
+
+  .pipeline { display: flex; align-items: stretch; gap: 0; }
+  .stage {
+    flex: 1 1 0; min-width: 0;
+    background: #fff; border: 2.5px solid #000; box-shadow: 7px 7px 0 #000;
+    display: flex; flex-direction: column;
+  }
+  .stage-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 14px; border-bottom: 2.5px solid #000;
+  }
+  .num {
+    width: 26px; height: 26px; flex: 0 0 auto;
+    border: 2px solid #000; box-shadow: 2px 2px 0 #000;
+    display: flex; align-items: center; justify-content: center;
+    font: 800 13px var(--mono); color: #fff; background: var(--accent);
+  }
+  .s2 .num { background: var(--orange); }
+  .s3 .num { background: #A72131; }
+  .s4 .num { background: var(--green); }
+  .stage-title { font-size: 16.5px; font-weight: 800; letter-spacing: -.2px; }
+  .stage-note { margin-left: auto; font: 500 10.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .rows { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .row { display: flex; gap: 8px; font-size: 13.5px; line-height: 1.35; }
+  .row b { font-weight: 700; }
+  .tick { color: var(--green); font-weight: 800; flex: 0 0 auto; }
+  .row .mut { color: var(--muted); }
+  .out {
+    margin: 0 14px 14px; border-top: 2px dashed rgba(0,0,0,.35); padding-top: 9px;
+    font: 600 11.5px var(--mono); color: var(--muted);
+  }
+  .out span { color: var(--text); }
+  code.k { font: 600 12px var(--mono); background: var(--accent-soft); border: 1px solid rgba(0,0,0,.25); padding: 0 4px; border-radius: 4px; }
+
+  .arrow { display: flex; align-items: center; justify-content: center; width: 46px; flex: 0 0 auto; }
+  .arrow .a {
+    width: 0; height: 0; position: relative;
+    border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 20px solid #000;
+  }
+  .arrow .a::after {
+    content: ""; position: absolute; left: -34px; top: -5px; width: 22px; height: 10px; background: #000;
+  }
+
+  .big {
+    display: flex; align-items: baseline; gap: 8px; padding: 12px 14px; border-top: 2.5px solid #000; background: #f0fdf7;
+  }
+  .big .v { font: 800 26px var(--mono); letter-spacing: -1px; }
+  .big .l { font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+
+  .strip { display: flex; gap: 18px; margin-top: 30px; }
+  .stat {
+    flex: 1; background: #fff; border: 2.5px solid #000; box-shadow: 5px 5px 0 #000;
+    padding: 13px 16px 12px; position: relative;
+  }
+  .stat .v { font: 800 27px var(--mono); letter-spacing: -1.2px; }
+  .stat .l { font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin-top: 4px; }
+  .stat.good .v { color: var(--green); }
+  .stat.accent .v { color: var(--accent); }
+
+  .punch {
+    margin-top: 26px; display: flex; align-items: center; gap: 14px;
+    background: #0d1117; color: #e6edf3; border: 2.5px solid #000; box-shadow: 7px 7px 0 #000;
+    padding: 14px 18px; font: 500 14px var(--mono);
+  }
+  .punch .dollar { color: #7ee787; font-weight: 700; }
+  .punch .cmt { color: #8b949e; }
+  .punch b { color: #79c0ff; font-weight: 700; }
+  .punch .warn { color: #ffa657; }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <div class="head">
+    <div>
+      <h1>Every push passes three gates</h1>
+    </div>
+    <div class="pin"><i></i>GitHub Actions - on every push and PR</div>
+  </div>
+
+  <div class="pipeline">
+    <div class="stage s1">
+      <div class="stage-head"><div class="num">1</div><div class="stage-title">Type check</div><div class="stage-note">static first</div></div>
+      <div class="rows">
+        <div class="row"><span class="tick">✓</span><span><b>astro check</b> over all 61 files - components, inline scripts, content schemas</span></div>
+        <div class="row"><span class="tick">✓</span><span>0 errors required: a missing dictionary key or a wrong prop <b>never reaches CI green</b></span></div>
+      </div>
+      <div class="out">GATE&nbsp;&rarr;&nbsp;<span>types match reality</span></div>
+    </div>
+
+    <div class="arrow"><div class="a"></div></div>
+
+    <div class="stage s2">
+      <div class="stage-head"><div class="num">2</div><div class="stage-title">Unit tests</div><div class="stage-note">vitest, 25 tests</div></div>
+      <div class="rows">
+        <div class="row"><span class="tick">✓</span><span><b>lib/</b> pure functions: formatting, share links, reading time, trends</span></div>
+        <div class="row"><span class="tick">✓</span><span><b>i18n invariant</b>: both locale dictionaries must keep identical key sets</span></div>
+        <div class="row"><span class="tick">✓</span><span><b>GitHub fetcher</b>: invalid or broken API response degrades to <code class="k">null</code>, no throw</span></div>
+      </div>
+      <div class="out">GATE&nbsp;&rarr;&nbsp;<span>behavior locked by tests</span></div>
+    </div>
+
+    <div class="arrow"><div class="a"></div></div>
+
+    <div class="stage s3">
+      <div class="stage-head"><div class="num">3</div><div class="stage-title">Build + E2E</div><div class="stage-note">the real thing</div></div>
+      <div class="rows">
+        <div class="row"><span class="tick">✓</span><span><b>Production build</b> with content guards: <code class="k">check-media</code>, <code class="k">check-og</code></span></div>
+        <div class="row"><span class="tick">✓</span><span><b>Size budget</b>: whole-site JS gzipped must stay under 8 KB - unexplained growth fails the build</span></div>
+        <div class="row"><span class="tick">✓</span><span><b>Playwright smoke</b> on the built site, desktop + mobile: feed, bookmarks, popovers, menu</span></div>
+      </div>
+      <div class="big"><span class="v">3&nbsp;gates</span><span class="l">then - and only then - deploy is possible</span></div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="stat good"><div class="v">25</div><div class="l">Unit tests (vitest)</div></div>
+    <div class="stat good"><div class="v">9</div><div class="l">E2E smoke tests (2 projections)</div></div>
+    <div class="stat accent"><div class="v">8 KB</div><div class="l">Hard client-JS budget in CI</div></div>
+    <div class="stat accent"><div class="v">0</div><div class="l">Manual steps before deploy</div></div>
+  </div>
+
+  <div class="punch">
+    <span class="dollar">$</span>
+    <span>npm run build && npm run size-budget && npm run test:e2e&nbsp;&nbsp;<span class="cmt">//</span>&nbsp;&nbsp;deploy is boring on purpose: <b>broken code never gets there</b>.&nbsp;&nbsp;<span class="warn">Concurrency: a new push cancels the stale run.</span></span>
+  </div>
+
+</div>
+</body>
+</html>

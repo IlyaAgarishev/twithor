@@ -10,19 +10,19 @@
 
 <div class="card" id="c-vitals">
   <h2>Core Web Vitals: <span class="grn">all green, by construction.</span></h2>
-  <div class="sub">Not lab guesses on a tuned benchmark - <b>real numbers from the live site</b>, fresh load, PerformanceObserver. The page doesn't hydrate into being fast; <b>it is born fast.</b></div>
+  <div class="sub">Measured, not guessed: <b>edge TTFB from live production</b> (median of repeated fresh loads) and a <b>throttled lab run</b> on the production build - Lighthouse reference device, 4x CPU throttle, Fast 3G. The page doesn't hydrate into being fast; <b>it is born fast.</b></div>
   <div class="vitals">
-    <div class="vital dark"><div class="m">TTFB</div><div class="v">50 ms</div><div class="l">static HTML from the edge - nothing to compute</div></div>
-    <div class="vital dark"><div class="m">LCP</div><div class="v">100 ms</div><div class="l">full text &amp; hero media in the first HTML</div></div>
-    <div class="vital dark"><div class="m">FCP</div><div class="v">104 ms</div><div class="l">content paints immediately - the page arrives complete</div></div>
+    <div class="vital dark"><div class="m">TTFB</div><div class="v">~50 ms</div><div class="l">live production edge - static HTML, nothing to compute</div></div>
+    <div class="vital dark"><div class="m">LCP</div><div class="v">~90 ms</div><div class="l">desktop lab on the production build - hero media rides in the first HTML</div></div>
+    <div class="vital dark"><div class="m">LCP mobile</div><div class="v">~0.7 s</div><div class="l">4x CPU throttle + Fast 3G - well inside Google's 2.5 s "good"</div></div>
     <div class="vital soft"><div class="m">CLS</div><div class="v">0.000</div><div class="l">zero layout shift, by construction</div></div>
   </div>
   <div class="rows">
     <div class="row"><span class="tick">✓</span><span><b>Why CLS is 0</b>: every image carries <code class="k">width</code>/<code class="k">height</code>, the header height is reserved, <code class="k">scrollbar-gutter: stable</code> kills the scrollbar jump, nothing injects late</span></div>
-    <div class="row"><span class="tick">✓</span><span><b>Why LCP is ~100 ms</b>: the LCP element rides in the first HTML with <code class="k">fetchpriority="high"</code>, fonts are preloaded - no waterfall to wait for</span></div>
-    <div class="row"><span class="tick">✓</span><span><b>Why INP is instant</b>: ~3 KB of delegated listeners handle a click in <b>under a millisecond</b> of JS - there is no framework re-render to schedule</span></div>
+    <div class="row"><span class="tick">✓</span><span><b>Why the main thread stays free</b>: a full load trace shows <b>zero long tasks</b> - 395 tasks, largest 13 ms, all JS execution 0.6 ms total. TBT = 0</span></div>
+    <div class="row"><span class="tick">✓</span><span><b>Why interactions feel instant</b>: delegated listeners handle a click in microseconds - there is no framework re-render to schedule</span></div>
   </div>
-  <div class="punch">Lighthouse on production: <span class="hl">SEO 100 · Best Practices 100</span> - the head ships complete, crawlable and safe by default.</div>
+  <div class="punch">Lighthouse on production: <span class="hl">SEO 100</span> - the head ships complete, crawlable and static by default.</div>
 </div>
 
 </body>

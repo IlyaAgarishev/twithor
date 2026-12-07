@@ -1,5 +1,7 @@
 # [Twithor](https://twithor.com/)
 
+[![CI](https://github.com/IlyaAgarishev/twithor/actions/workflows/ci.yml/badge.svg)](https://github.com/IlyaAgarishev/twithor/actions/workflows/ci.yml)
+
 A social-network-style blog where every post is **zero-runtime**: the browser
 receives finished HTML and almost no JavaScript. No framework, no hydration,
 no virtual DOM, no rehydration waterfall - just bytes, ready the moment they
@@ -15,64 +17,82 @@ The logo is literally the formula:
 
 ![The name](docs/png/name.png)
 
+## The vibe is doing work too
+
+The UI borrows X's grammar - feed, cards, a verified badge, a right rail -
+because familiarity is a feature: a reader who has ever opened a social
+network already knows how to use the site. There is nothing to learn, so
+there is nothing between the reader and the content.
+
+- **Minimalism by constraint, not by taste.** One CSS file, no UI framework,
+  no icon pack - every icon is a hand-drawn inline SVG, the favicon is an
+  inline data-URI. Nothing here exists to be removed later.
+- **Zero friction as a business decision.** No cookie banners, no consent
+  walls, no trackers, no third-party scripts - the reader gets the content
+  on the first byte, and the site keeps 100% of the conversion it could
+  have paid for a tracking pixel.
+- **A brand that costs nothing to serve.** The logo preloads with the
+  header, the favicon makes zero requests, self-hosted fonts keep every
+  third party out - the "brand experience" ships in the same ~4 KB of
+  HTML as the content.
+
 ## Why Twithor is so fast ?
 
 Straight to the point: **there is no React in this project. There is no Vue.
 There is no framework at all - no hydration, no virtual DOM, no runtime to
 ship.** This is a full social-network-style blog (feed, posts, bookmarks,
 sharing, modals, a lightbox) and the _entire site_ carries **6.6 KB of
-JavaScript, gzipped - less than one React button.** For its functionality
-this is the absolute ceiling of lightweight: the project doesn't just load
-fast, it _flies_ - every page is pre-rendered HTML that is interactive the
+JavaScript, gzipped**. For its functionality this is the practical ceiling
+of lightweight: every page is pre-rendered HTML that is interactive the
 moment it arrives, because the browser has nothing left to do.
 
-For what this site does, this is the most brilliant strategy possible:
+For what this site does, this is the most rational strategy possible:
 **all the expensive work happens exactly once, at build time - the reader's
 device only paints.**
-
-![Twithor in one card](docs/png/architecture-simple.png)
-
-How the pipeline is arranged, stage by stage - the build compiles _everything_
-(HTML, CSS, images, code highlighting, social cards), the edge serves finished
-pages, and there is no expensive step anywhere on the hot path:
 
 ![Twithor architecture: zero-runtime pipeline](docs/png/architecture.png)
 
 ## Core Web Vitals
 
-Measured **live on production** (fresh load, PerformanceObserver), not on a
-tuned benchmark:
+Measured, not guessed. Two independent sources:
 
-| Metric | Value       | Why                                                                                                                                            |
-| ------ | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| TTFB   | **50 ms**   | Static HTML served from the edge - nothing to compute                                                                                          |
-| LCP    | **100 ms**  | The LCP element rides in the first HTML with `fetchpriority="high"`; fonts preloaded - no waterfall                                            |
-| FCP    | **104 ms**  | Content paints immediately - the page arrives complete                                                                                         |
-| CLS    | **0.000**   | Every image carries `width`/`height`, the header height is reserved, `scrollbar-gutter: stable` kills the scrollbar jump, nothing injects late |
-| INP    | **instant** | ~3 KB of delegated listeners handle a click in under a millisecond of JS - there is no framework re-render to schedule                         |
+1. **Live production edge** - TTFB from repeated fresh loads of the deployed
+   site (median);
+2. **Throttled lab run on the production build** (`npm run build`, served
+   locally, Chrome 158 headless) - the same reference device Lighthouse
+   uses: Moto G Power emulation, **4x CPU throttle, Fast 3G**.
 
-Lighthouse on production: **SEO 100 · Best Practices 100** - the head ships
-complete, crawlable and safe by default. The page doesn't hydrate into being
-fast; **it is born fast.**
+| Metric      | Value       | Source and meaning                                                                                       |
+| ----------- | ----------- | -------------------------------------------------------------------------------------------------------- |
+| TTFB        | **~50 ms**  | Live production edge: static HTML, nothing to compute                                                    |
+| LCP         | **~90 ms**  | Desktop lab on the production build - hero media rides in the first HTML with `fetchpriority="high"`     |
+| LCP, mobile | **~0.7 s**  | Same build, 4x CPU throttle + Fast 3G - well inside Google's 2.5 s "good"                                |
+| CLS         | **0.000**   | `layout-shift` observer on every load: images carry `width`/`height`, `scrollbar-gutter: stable`, nothing injects late |
+| TBT         | **0**       | Full load trace: **zero long tasks** - 395 tasks, the largest 13 ms, all JS execution 0.6 ms combined     |
+
+**On INP:** it is a field metric (p75 of interaction latency) and has no
+honest lab stand-in, so no number is claimed. What the architecture
+guarantees: there is no framework re-render to schedule, listeners are
+delegated (one per feature, not one per element), and the load trace shows
+event dispatch completing in microseconds.
 
 ![Rendering speed](docs/png/vitals.png)
 
 ## The numbers
 
-Real production bytes from `dist/` - the entire site, summed:
+Real production bytes from `dist/` - reproducible at any time with
+`npm run build && npm run measure`:
 
 | Metric                                                 | Value                             |
 | ------------------------------------------------------ | --------------------------------- |
 | Client JS for the **entire site** (all pages combined) | **12.3 KB raw / 6.6 KB gzipped**  |
-| Client JS a visitor actually downloads per page        | **~3 KB gzipped**                 |
+| Client JS a visitor actually downloads per page        | **~4 KB gzipped**                 |
 | Framework runtime shipped to the client                | **0 bytes**                       |
 | Hydrated components                                    | **0**                             |
-| HTML per page                                          | **~10 KB raw / ~4 KB gzipped**    |
+| HTML per page                                          | **~14 KB raw / ~4 KB gzipped**    |
 | CSS (one hashed file, cached for a year)               | **63.5 KB raw / 22.2 KB gzipped** |
-| Cold-load payload saved by the media pipeline          | **−1.2 MB**                       |
+| Cold-load payload saved by the media pipeline          | **-1.2 MB**                       |
 | Runtime dependencies in the browser                    | **0**                             |
-
-![The numbers](docs/png/numbers.png)
 
 ## Zero-JavaScript architecture
 
@@ -81,17 +101,33 @@ React used to be in this project and was cut - it dragged ~66 KB gzipped
 (React + react-dom) onto every page for one "contact the author" button.
 Today all interactivity is hand-written TypeScript:
 
-- **~7 KB of source** for every interactive feature: bookmarks, copy-to-clipboard,
-  popovers, modals, a lightbox slider;
+- **~11 KB of source** for every interactive feature: bookmarks,
+  copy-to-clipboard, popovers, modals, a lightbox - compiled down to
+  **6.6 KB gzipped for the whole site**;
 - **delegated events** - one listener per feature, not one per element;
 - the lightbox uses native `scroll-snap`; the "gif" animations are plain
   `<video autoplay muted loop playsinline>` the browser plays itself;
 - Astro's component model means **what renders is what ships** - the HTML
-  leaves the build byte-for-byte identical to what the browser paints, so
-  the page is interactive when its HTML arrives: **time-to-interactive ≈
-  time-to-first-byte**.
+  leaves the build byte-for-byte identical to what the browser paints.
 
-![Zero-JavaScript architecture](docs/png/zero-js.png)
+## Internal architecture
+
+One codebase, five layers, each with a single responsibility:
+
+| Layer           | What lives there                                                                 |
+| --------------- | -------------------------------------------------------------------------------- |
+| `src/lib/`      | Pure functions: formatting, share links, nav, date/reading-time, i18n dictionary |
+| `src/scripts/`  | Client feature modules - bookmarks, overlay close-signals, clipboard, live counters - each one isolated, no shared mutable state |
+| `src/components/` | Astro components; server-rendered, they emit HTML and never ship               |
+| `src/layouts/`  | `Base` (head, SEO, fonts, caching contract) and `TextPage` wrappers              |
+| `src/pages/`    | Routes, content collections, RSS, OG-card templates                              |
+
+**Data flow:** content collections are validated by zod at build time and
+become typed records; components consume only typed data; the only things
+that cross the client boundary are the finished HTML and the `scripts/`
+modules. State is deliberately minimal: URL is the routing state,
+`localStorage` is the bookmarks store, and there is no client state shared
+between features - that is what keeps the vanilla layer maintainable.
 
 ## Instant navigation: prefetch
 
@@ -100,14 +136,6 @@ The visitor's cursor lands on a link - and the next page's HTML is already
 streaming into the cache before the click happens. Since the whole site is
 static, this costs ~1 KB of configuration and makes navigation feel instant:
 the click only paints, it doesn't wait for the network.
-
-| Aspect                             | Value                             |
-| ---------------------------------- | --------------------------------- |
-| Cost of the entire prefetch system | **~1 KB**                         |
-| Waiting after the click            | **0 ms - HTML is already there**  |
-| Trigger                            | **hover - intent is predictable** |
-
-![Prefetch](docs/png/prefetch.png)
 
 ## Work at build time, not in the browser
 
@@ -120,15 +148,15 @@ Anything that _can_ happen at build time _does_ happen at build time:
   variants for retina screens. A 147 KB original avatar ships as **0.3 KB**.
 - **Content pipeline** - MDX posts validated by zod schemas; broken
   frontmatter fails the build, never the page.
-- **Type-safe i18n** - the build language is statically pinned via
-  `vite.define`, and the second locale dictionary is type-checked against
-  the first: a missing key is a _compile error_, not a broken button.
+- **Locale-parameterized build** - the build language is statically pinned
+  via `vite.define`, so one codebase produces any locale with zero runtime
+  branching; the second locale dictionary is type-checked against the
+  first: a missing key is a _compile error_, not a broken button.
 - **OG images** - a headless-Chromium pipeline (`npm run og`) screenshots
-  real page templates at 1200×630, so share cards are WYSIWYG.
-- **Build-time guards** - `check-media` and `check-og` keep the asset set
-  complete. Bad content never reaches production silently.
-
-![Build-time work](docs/png/build-time.png)
+  real page templates at 1200x630, so share cards are WYSIWYG.
+- **Build-time guards** - `check-media` and `check-og` run before every
+  build and keep the asset set complete. Bad content never reaches
+  production silently.
 
 ## The media pipeline
 
@@ -138,15 +166,13 @@ and rendered as a looping muted video:
 
 | Asset           | Before      | After                    |
 | --------------- | ----------- | ------------------------ |
-| Hero animation  | 567 KB webp | **108 KB mp4 (−81%)**    |
-| 404 animation   | 874 KB webp | **144 KB mp4 (−83%)**    |
+| Hero animation  | 567 KB webp | **108 KB mp4 (-81%)**    |
+| 404 animation   | 874 KB webp | **144 KB mp4 (-83%)**    |
 | Original avatar | 147 KB jpg  | **0.3 KB WebP at 116px** |
 
-Cold load with two animations: **−1.2 MB**. Each video ships with a 7-15 KB
+Cold load with two animations: **-1.2 MB**. Each video ships with a 7-15 KB
 poster that paints instantly - never a gray box on mobile.
 `fetchpriority="high"` on the LCP element, `lazy` everywhere else.
-
-![Media pipeline](docs/png/media.png)
 
 ## Fonts and assets that don't cost anything
 
@@ -158,8 +184,6 @@ poster that paints instantly - never a gray box on mobile.
   page transitions;
 - the favicon is an **inline SVG data-URI**: zero requests.
 
-![Fonts and assets](docs/png/fonts.png)
-
 ## Caching and delivery
 
 Deployed on **Vercel**, so the edge CDN comes out of the box: every page is
@@ -168,13 +192,11 @@ strategy is deliberate, in `vercel.json`:
 
 | Content                                        | Cache-Control                 | Why                                                                                                    |
 | ---------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `/_astro/*` (hashed JS, CSS, WebP, WOFF2, mp4) | `max-age=31536000, immutable` | Filenames contain a content hash → change the file, the URL changes → caches never need to re-validate |
+| `/_astro/*` (hashed JS, CSS, WebP, WOFF2, mp4) | `max-age=31536000, immutable` | Filenames contain a content hash - change the file, the URL changes, caches never need to re-validate |
 | HTML, RSS, sitemap                             | `max-age=0, must-revalidate`  | Readers see new posts the second a deploy lands                                                        |
 
 Repeat visits after the first one download **almost nothing** - the entire
 asset set is already in the browser cache, valid for a year.
-
-![Caching and delivery](docs/png/cache.png)
 
 ## SEO: fully covered, statically
 
@@ -189,11 +211,82 @@ crawlable by anything:
 - generated `sitemap.xml`, `robots.txt`, full-text **RSS**;
 - semantic HTML (`article`, `nav`, `time`), a screen-reader-only `h1`,
   zero cookie banners, zero consent walls - nothing between the crawler
-  and the content;
-- every response is pre-rendered: crawlers get the full HTML on the first
-  byte, no CSR race, no "waiting for JavaScript to render the page".
+  and the content.
 
-![SEO](docs/png/seo.png)
+Lighthouse on the live site: **SEO 100**.
+
+## Testing
+
+The test suite protects the two things this site actually lives on: the
+pure build-time logic and the handful of client interactions.
+
+**Unit - vitest, 25 tests** over the `lib/` layer:
+
+- follower/post formatting and plural forms (`format.ts`);
+- share-link construction and URL encoding (`share.ts`);
+- reading-time and date logic, including the code-fence rules (`feed.ts`);
+- **the i18n invariant**: both locale dictionaries must keep exactly the
+  same key set - a drifted dictionary fails the test before it fails a
+  button;
+- the GitHub fetcher's contract: a non-numeric or broken API response
+  degrades to `null`, never a throw (`github.ts`).
+
+**E2E - Playwright smoke on the production build** (not the dev server),
+in two projections - desktop and mobile:
+
+- home feed renders; "show more" reveals hidden posts;
+- a post opens from the feed with title and back link;
+- the bookmark roundtrip: feed -> `localStorage` -> bookmarks page;
+- the share popover opens and closes with Escape;
+- the mobile burger menu opens and closes with Escape.
+
+```sh
+npm run test:unit   # vitest, seconds
+npm run build && npm run test:e2e   # playwright against the built site
+```
+
+## CI/CD
+
+GitHub Actions runs three independent gates on every push and PR
+(`.github/workflows/ci.yml`); a new push cancels the stale run
+(`cancel-in-progress`):
+
+| Gate          | Checks                                                                                                   |
+| ------------- | -------------------------------------------------------------------------------------------------------- |
+| **Type check**  | `astro check` over all 61 files - components, inline scripts, content schemas; 0 errors or the run is red |
+| **Unit tests**  | vitest suite, including the i18n-dictionary invariant                                                     |
+| **Build + E2E** | production build with `check-media` / `check-og` guards, **client-JS size budget** (8 KB gzipped hard limit), then Playwright smoke on the built site |
+
+The **size budget** is the gate that keeps the zero-runtime promise
+enforceable: if a change quietly drags in a dependency, CI goes red with
+the offending chunk named - growth has to be argued for, not slipped in.
+Deploy is a separate workflow: CI never ships anything, it only decides
+whether a change is allowed to ship.
+
+![CI/CD](docs/png/quality.png)
+
+## Failure modes and trust boundaries
+
+What happens when things break - decided in code, not in hope:
+
+- **Broken content fails the build, not the page.** zod schemas reject
+  malformed frontmatter at build time; missing OG assets fail
+  `check-media` / `check-og`; a locale entry without a pair is a loud
+  warning on the build.
+- **All untrusted content is escaped before it touches the DOM.** The
+  bookmarks page renders data through an `esc()` boundary; the client
+  manifest travels in a `<script type="application/json">` tag with `<`
+  escaped, so injected markup cannot break out of the script tag.
+- **External data is validated, never trusted.** The GitHub API response
+  is type-checked at runtime (`typeof followers === 'number'`) and any
+  failure degrades silently to the build-time value - the page never
+  shows an error because a third-party API blinked.
+- **Clipboard has a fallback path** for non-secure contexts (hidden
+  textarea + `execCommand`), so copy-to-clipboard works on plain-HTTP
+  origins and older mobile browsers too.
+- **The trust boundary is one host.** No analytics, no fonts CDN, no
+  widget iframes - the only external call the browser ever makes is the
+  GitHub API for a follower count.
 
 ## The stack
 
@@ -201,33 +294,36 @@ crawlable by anything:
 | ----------------- | -------------------------------------- | ---------------------------------------- |
 | Framework         | **Astro 5**                            | Static-first, zero runtime, perfect HTML |
 | Content           | **MDX + zod**                          | Typed content collections, fail at build |
-| Interactivity     | **Vanilla TypeScript**                 | ~7 KB instead of ~66 KB of framework     |
+| Interactivity     | **Vanilla TypeScript**                 | ~11 KB of source instead of ~66 KB of framework |
+| Testing           | **Vitest + Playwright**                | Unit layer + E2E on the production build |
 | Code highlighting | **Shiki**                              | Build-time, pixel-perfect, zero runtime  |
 | Fonts             | **Fontsource (Inter, JetBrains Mono)** | Self-hosted, preloaded                   |
-| Media             | **sharp + ffmpeg**                     | WebP everywhere, gif→mp4 conversions     |
+| Media             | **sharp + ffmpeg**                     | WebP everywhere, gif-to-mp4 conversions  |
 | Social images     | **Puppeteer pipeline**                 | WYSIWYG OG cards at build                |
 | Hosting           | **Vercel**                             | Edge CDN + smart caching out of the box  |
-
-No UI framework. No state library. No CSS framework. Nothing here exists
-to be removed later.
-
-![The stack](docs/png/stack.png)
 
 ## Trade-offs (yes, they exist)
 
 Honest engineering: every decision has a price, and the price is accepted
 _on purpose_:
 
-- **Zero-runtime means zero client state.** There is deliberately no complex
-  client-side logic. If a feature ever needs it (live comments, an editor),
-  Astro islands load a framework _only there_ - the rest of the site stays
-  0 KB. The architecture scales to that without a rewrite.
-- **Static output means no server logic.** Bookmarks are localStorage;
+- **This project stays deliberately small.** Twithor was designed as a
+  compact, static, content-first blog - and that is what it will remain.
+  Features that would bloat it (live comments, editors, dashboards,
+  client-heavy anything) are not on the roadmap; "growth" here means more
+  and better content, not more product surface. Every architecture
+  decision above is optimized for a site that fits in a reader's first
+  round-trip - and refuses to grow out of that budget.
+- **Zero-runtime means zero client state.** Bookmarks are localStorage;
   anything genuinely dynamic would need an API. For a content site this
-  trade-off is the whole point.
-- **~7 KB of vanilla TypeScript has no framework guardrails.** Mitigated by
-  small scope, types everywhere, delegated events - and zero dependencies
-  to upgrade.
+  trade-off is the whole point. If a single feature ever needed real
+  client-side state, Astro islands load a framework _only inside that
+  island_ - the rest of the site stays 0 KB. The escape hatch exists;
+  using it is not planned.
+- **~11 KB of vanilla TypeScript has no framework guardrails.** Mitigated
+  by design: tiny scope, no shared mutable state between features,
+  delegated events, one module per feature - and zero dependencies to
+  upgrade. The i18n dictionary invariant is even pinned by a test.
 - **OG images ship at full quality (~160 KB).** Deliberate: crawlers fetch
   them, readers never do. A crisp share card beats a few hundred KB that
   never hit the page.
@@ -236,8 +332,6 @@ _on purpose_:
 
 The point: **speed here is not an accident - it is a set of accepted
 trade-offs, each with a reason.**
-
-![Trade-offs](docs/png/trade-offs.png)
 
 ## The whole machine
 
