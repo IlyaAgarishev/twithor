@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Twithor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="card" id="c-prefetch">
+  <div class="kicker"><b>03</b> · navigation</div>
+  <h2>The next page loads <span class="good">before the click.</span></h2>
+  <div class="sub">Every link on the site prefetches <b>on hover</b> (Astro <code class="k">prefetchAll</code>). The cursor lands on a link — the next page's HTML is already streaming into the cache. The click only paints; it doesn't wait for the network.</div>
+  <div class="stats">
+    <div class="stat dark"><div class="v">~1 KB</div><div class="l">Cost of the entire prefetch system</div></div>
+    <div class="stat soft blue"><div class="v">0 ms</div><div class="l">Waiting after the click — HTML is already there</div></div>
+    <div class="stat dark"><div class="v">hover</div><div class="l">The trigger — intent is predictable</div></div>
+  </div>
+</div>
+</body>
+</html>
