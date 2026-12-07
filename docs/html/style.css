@@ -70,18 +70,13 @@
   .vital.dark .l { color: #8b949e; }
 
   /* ---------- brand hero row ---------- */
-  .brand { display: flex; align-items: center; gap: 26px; margin: 6px 0 4px; }
-  .b-word { font-size: 74px; font-weight: 900; letter-spacing: -3px; }
-  .b-eq { font-size: 74px; font-weight: 800; color: var(--muted); }
-  .b-logo {
-    width: 92px; height: 92px; flex: 0 0 auto; position: relative;
-    border: 3px solid #000; box-shadow: 8px 8px 0 #000; border-radius: 22px;
-    background: linear-gradient(135deg, #F59336 0%, #F59336 50%, #A72131 50%, #A72131 100%);
-  }
-  .b-logo .b-t {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    font: 800 50px/1 var(--font); color: #fff; text-shadow: 2px 3px 0 rgba(0,0,0,.55);
+  .brand { display: flex; align-items: center; gap: 24px; margin: 6px 0 4px; }
+  .b-twi, .b-thor { font-size: 86px; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+  .b-twi { color: #F59336; }
+  .b-thor { color: #A72131; }
+  .b-plus, .b-eq { font-size: 66px; font-weight: 800; color: var(--muted); }
+  .b-img {
+    height: 150px; width: auto; display: block; flex: 0 0 auto;
   }
 
   /* ================= final poster ================= */
