@@ -70,6 +70,10 @@
       <h3>Cache layer - the delivery strategy</h3>
       <div class="t">hashed assets → <b>immutable, 1 year</b> · HTML/RSS/sitemap → <b>must-revalidate</b>, deploys visible instantly · repeat visits download <b>~0 KB</b> · edge CDN from the nearest location</div>
     </div>
+    <div class="layer quality">
+      <h3>Quality layer - every push passes three gates</h3>
+      <div class="t"><b>astro check</b> - 0 errors over 61 files · <b>vitest</b> - 25 unit tests incl. the i18n invariant · <b>Playwright E2E</b> - desktop + mobile on the production build · <b>8 KB</b> client-JS budget in CI</div>
+    </div>
   </div>
 
   <div class="p-stats">

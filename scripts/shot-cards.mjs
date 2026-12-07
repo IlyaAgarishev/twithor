@@ -11,7 +11,13 @@ const HTML_DIR = path.resolve('docs/html');
 const PNG_DIR = path.resolve('docs/png');
 fs.mkdirSync(PNG_DIR, { recursive: true });
 
-const files = fs.readdirSync(HTML_DIR).filter((f) => f.endsWith('.html'));
+// Без аргументов - все карточки; с аргументами - только перечисленные:
+//   node scripts/shot-cards.mjs seo testing machine
+const only = process.argv.slice(2);
+const files = fs
+  .readdirSync(HTML_DIR)
+  .filter((f) => f.endsWith('.html'))
+  .filter((f) => !only.length || only.includes(f.replace(/\.html$/, '')));
 
 const browser = await puppeteer.launch();
 const page = await browser.newPage();

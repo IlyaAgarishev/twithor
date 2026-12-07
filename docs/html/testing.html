@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Twithor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="card" id="c-testing">
+  <h2>What is tested: <span class="grn">the two things this site lives on.</span></h2>
+  <div class="sub">A zero-runtime site has two surfaces that can break: the <b>build-time logic</b> (content, formatting, dictionaries) and the <b>thin client layer</b>. Both are pinned by tests - on the production build, not the dev server.</div>
+  <div class="vitals">
+    <div class="vital dark"><div class="m">25</div><div class="v">unit tests</div><div class="l">vitest - pure functions of the lib/ layer: formatting, plurals, share links, reading time</div></div>
+    <div class="vital soft"><div class="m">1</div><div class="v">hard invariant</div><div class="l">both locale dictionaries must keep identical key sets - a drifted key fails the test, not a button</div></div>
+    <div class="vital dark"><div class="m">12</div><div class="v">e2e scenarios</div><div class="l">Playwright on the built site, desktop + mobile: feed, bookmarks, popovers, burger menu, Escape semantics</div></div>
+    <div class="vital soft"><div class="m">0</div><div class="v">mocks needed</div><div class="l">the site's contract is simple: static HTML in, finished page out - tests assert the real thing</div></div>
+  </div>
+  <div class="rows">
+    <div class="row"><span class="tick">✓</span><span><b>Bookmark roundtrip</b>: feed click -&gt; localStorage -&gt; bookmarks page renders the card</span></div>
+    <div class="row"><span class="tick">✓</span><span><b>Overlay semantics</b>: share popover and burger menu open, close on Escape, restore <code class="k">aria-expanded</code></span></div>
+    <div class="row"><span class="tick">✓</span><span><b>Graceful degradation</b>: the GitHub fetcher contract - non-numeric or broken response degrades to <code class="k">null</code>, never a throw</span></div>
+  </div>
+  <div class="punch"><code class="k">npm run test:unit</code> runs in seconds; <code class="k">npm run build && npm run test:e2e</code> tests the exact bytes readers get. <span class="hl">The suite runs in CI on every push.</span></div>
+</div>
+
+</body>
+</html>

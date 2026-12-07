@@ -1,6 +1,7 @@
 # [Twithor](https://twithor.com/)
 
 [![CI](https://github.com/IlyaAgarishev/twithor/actions/workflows/ci.yml/badge.svg)](https://github.com/IlyaAgarishev/twithor/actions/workflows/ci.yml)
+[![Deploy](https://github.com/IlyaAgarishev/twithor/actions/workflows/deploy.yml/badge.svg)](https://github.com/IlyaAgarishev/twithor/actions/workflows/deploy.yml)
 
 A social-network-style blog where every post is **zero-runtime**: the browser
 receives finished HTML and almost no JavaScript. No framework, no hydration,
@@ -17,25 +18,6 @@ The logo is literally the formula:
 
 ![The name](docs/png/name.png)
 
-## The vibe is doing work too
-
-The UI borrows X's grammar - feed, cards, a verified badge, a right rail -
-because familiarity is a feature: a reader who has ever opened a social
-network already knows how to use the site. There is nothing to learn, so
-there is nothing between the reader and the content.
-
-- **Minimalism by constraint, not by taste.** One CSS file, no UI framework,
-  no icon pack - every icon is a hand-drawn inline SVG, the favicon is an
-  inline data-URI. Nothing here exists to be removed later.
-- **Zero friction as a business decision.** No cookie banners, no consent
-  walls, no trackers, no third-party scripts - the reader gets the content
-  on the first byte, and the site keeps 100% of the conversion it could
-  have paid for a tracking pixel.
-- **A brand that costs nothing to serve.** The logo preloads with the
-  header, the favicon makes zero requests, self-hosted fonts keep every
-  third party out - the "brand experience" ships in the same ~4 KB of
-  HTML as the content.
-
 ## Why Twithor is so fast ?
 
 Straight to the point: **there is no React in this project. There is no Vue.
@@ -49,6 +31,12 @@ moment it arrives, because the browser has nothing left to do.
 For what this site does, this is the most rational strategy possible:
 **all the expensive work happens exactly once, at build time - the reader's
 device only paints.**
+
+![Twithor in one picture](docs/png/architecture-simple.png)
+
+How the pipeline is arranged, stage by stage - the build compiles _everything_
+(HTML, CSS, images, code highlighting, social cards), the edge serves finished
+pages, and there is no expensive step anywhere on the hot path:
 
 ![Twithor architecture: zero-runtime pipeline](docs/png/architecture.png)
 
@@ -215,6 +203,8 @@ crawlable by anything:
 
 Lighthouse on the live site: **SEO 100**.
 
+![SEO](docs/png/seo.png)
+
 ## Testing
 
 The test suite protects the two things this site actually lives on: the
@@ -244,6 +234,8 @@ in two projections - desktop and mobile:
 npm run test:unit   # vitest, seconds
 npm run build && npm run test:e2e   # playwright against the built site
 ```
+
+![Testing](docs/png/testing.png)
 
 ## CI/CD
 

@@ -115,6 +115,7 @@
   .layer h3 { font: 800 13px var(--mono); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 8px; }
   .layer.seo h3 { color: var(--accent); }
   .layer.cache h3 { color: var(--green); }
+  .layer.quality h3 { color: var(--pink); }
   .layer .t { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
   .layer .t b { color: var(--text); font-weight: 800; }
 

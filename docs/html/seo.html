@@ -7,15 +7,19 @@
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
 <div class="card" id="c-seo">
-  <h2>Crawlers get the full HTML <span class="good">on the first byte.</span></h2>
+  <h2>SEO: the problem every framework fights - <span class="grn">here it does not exist.</span></h2>
+  <div class="sub">Client-rendered apps pay a whole industry tax for SEO: SSR servers, hydration waterfalls, prerender proxies, headless render farms. This site pays <b>zero</b> - the crawler and the reader receive the same finished HTML on the first byte. Perfect crawlability is not a feature bolted on top; <b>it is what the architecture produces for free.</b></div>
   <div class="rows">
-    <div class="row"><span class="tick">✓</span><span><code class="k">canonical</code> on every page, OG + Twitter Cards with per-post generated images</span></div>
+    <div class="row"><span class="tick">✓</span><span><code class="k">canonical</code> on every page, OG + Twitter Cards with <b>per-post generated images</b> (real page templates screenshot at 1200x630)</span></div>
     <div class="row"><span class="tick">✓</span><span><b>JSON-LD</b>: <code class="k">WebSite</code> everywhere, <code class="k">BlogPosting</code> with <code class="k">datePublished</code> on articles</span></div>
-    <div class="row"><span class="tick">✓</span><span>Generated <code class="k">sitemap.xml</code>, <code class="k">robots.txt</code>, full-text <b>RSS</b></span></div>
+    <div class="row"><span class="tick">✓</span><span>Generated <code class="k">sitemap.xml</code>, <code class="k">robots.txt</code>, full-text <b>RSS</b> - the feed ships as content, not as a JS bundle</span></div>
     <div class="row"><span class="tick">✓</span><span>Semantic HTML, screen-reader-only <code class="k">h1</code> - <b>no cookie banners, no consent walls</b>, nothing between the crawler and the content</span></div>
-    <div class="row"><span class="tick">✓</span><span>Every response is pre-rendered - <b>no CSR race</b>, no "waiting for JavaScript to render the page"</span></div>
+    <div class="row"><span class="tick">✓</span><span>Every response is pre-rendered - <b>no CSR race</b>, no "waiting for JavaScript to render the page", no render-time penalties ever</span></div>
   </div>
+  <div class="punch">Lighthouse on the live site: <span class="hl">SEO 100</span> - measured, not aspirational. The head ships complete, crawlable and static by construction.</div>
 </div>
+
 </body>
 </html>
