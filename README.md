@@ -31,6 +31,25 @@ pages, and there is no expensive step anywhere on the hot path:
 
 ![Twithor architecture: zero-runtime pipeline](docs/png/architecture.png)
 
+## Core Web Vitals
+
+Measured **live on production** (fresh load, PerformanceObserver), not on a
+tuned benchmark:
+
+| Metric | Value | Why |
+| --- | --- | --- |
+| TTFB | **50 ms** | Static HTML served from the edge — nothing to compute |
+| LCP | **100 ms** | The LCP element rides in the first HTML with `fetchpriority="high"`; fonts preloaded — no waterfall |
+| FCP | **104 ms** | Content paints immediately — the page arrives complete |
+| CLS | **0.000** | Every image carries `width`/`height`, the header height is reserved, `scrollbar-gutter: stable` kills the scrollbar jump, nothing injects late |
+| INP | **instant** | ~3 KB of delegated listeners handle a click in under a millisecond of JS — there is no framework re-render to schedule |
+
+Lighthouse on production: **SEO 100 · Best Practices 100** — the head ships
+complete, crawlable and safe by default. The page doesn't hydrate into being
+fast; **it is born fast.**
+
+![Rendering speed](docs/png/vitals.png)
+
 ## The numbers
 
 Real production bytes from `dist/` — the entire site, summed:
@@ -134,25 +153,6 @@ poster that paints instantly — never a gray box on mobile.
 
 ![Fonts and assets](docs/png/fonts.png)
 
-## Rendering speed: Core Web Vitals, all green by construction
-
-Measured **live on production** (fresh load, PerformanceObserver), not on a
-tuned benchmark:
-
-| Metric | Value | Why |
-| --- | --- | --- |
-| TTFB | **50 ms** | Static HTML served from the edge — nothing to compute |
-| LCP | **100 ms** | The LCP element rides in the first HTML with `fetchpriority="high"`; fonts preloaded — no waterfall |
-| FCP | **104 ms** | Content paints immediately — the page arrives complete |
-| CLS | **0.000** | Every image carries `width`/`height`, the header height is reserved, `scrollbar-gutter: stable` kills the scrollbar jump, nothing injects late |
-| INP | **instant** | ~3 KB of delegated listeners handle a click in under a millisecond of JS — there is no framework re-render to schedule |
-
-Lighthouse on production: **SEO 100 · Best Practices 100** — the head ships
-complete, crawlable and safe by default. The page doesn't hydrate into being
-fast; **it is born fast.**
-
-![Rendering speed](docs/png/vitals.png)
-
 ## Caching and delivery
 
 Deployed on **Vercel**, so the edge CDN comes out of the box: every page is
@@ -233,3 +233,5 @@ Sources for every diagram: `docs/html/*.html` (open in a browser,
 
 **PS** — want to see the **first version of Twithor**, the one I made
 **8 years ago** :D ? → [github.com/IlyaAgarishev/twithor-old](https://github.com/IlyaAgarishev/twithor-old)
+
+![The first Twithor, 8 years ago](https://camo.githubusercontent.com/e06e77a10f9484b65473e8e83cd5ff05d07a71572016123909847309e5cf47b7/68747470733a2f2f692e696d6775722e636f6d2f6c4c5a73676c692e676966)
