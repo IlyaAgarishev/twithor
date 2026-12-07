@@ -5,8 +5,7 @@ receives finished HTML and almost no JavaScript. No framework, no hydration,
 no virtual DOM, no rehydration waterfall — just bytes, ready the moment they
 arrive.
 
-Everything below is measured on the production build (`dist/`) and the live
-site, not estimated.
+![Twithor home feed](docs/png/home.png)
 
 ## Why Twithor is sooo cool ?
 
