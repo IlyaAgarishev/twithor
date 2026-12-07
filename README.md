@@ -8,6 +8,12 @@ the moment they arrive.
 Everything below is measured on the production build (`dist/`) and the live
 site, not estimated.
 
+The name is its own marketing: **Twix + Thor**, one letter away from
+*Twitter* — a feed that looks like a social network, called like one.
+The logo is literally the formula:
+
+![The name](docs/png/name.png)
+
 ## Architecture in one picture
 
 Straight to the point: **there is no React in this project. There is no Vue.
@@ -206,16 +212,29 @@ to be removed later.
 
 ![The stack](docs/png/stack.png)
 
-## The name: Twix + Thor
+## Trade-offs (yes, they exist)
 
-The design is genius marketing too — starting with the name itself.
-**Twithor = Twix + Thor**, the god of thunder, and it lands one letter away
-from *Twitter*: two instantly recognizable brands in one word, the whole
-format clear from the name alone. Hear it once — you can spell it. The name
-gets the click, the design keeps the reader: branding starts working before
-the page even loads.
+Honest engineering: every decision has a price, and the price is accepted
+*on purpose*:
 
-![The name](docs/png/name.png)
+- **Zero-runtime means zero client state.** There is deliberately no complex
+  client-side logic. If a feature ever needs it (live comments, an editor),
+  Astro islands load a framework *only there* — the rest of the site stays
+  0 KB. The architecture scales to that without a rewrite.
+- **Static output means no server logic.** Bookmarks are localStorage;
+  anything genuinely dynamic would need an API. For a content site this
+  trade-off is the whole point.
+- **~7 KB of vanilla TypeScript has no framework guardrails.** Mitigated by
+  small scope, types everywhere, delegated events — and zero dependencies
+  to upgrade.
+- **OG images ship at full quality (~160 KB).** Deliberate: crawlers fetch
+  them, readers never do. A crisp share card beats a few hundred KB that
+  never hit the page.
+- **Hover-prefetch requests pages that may never be opened.** Each costs
+  ~4 KB gzipped HTML, and repeat visits ride the immutable cache anyway.
+
+The point: **speed here is not an accident — it is a set of accepted
+trade-offs, each with a reason.**
 
 ## The whole machine
 
