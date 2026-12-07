@@ -1,4 +1,4 @@
-# [Twithor](https://twithor.com/)
+# [Twithor ⚡🦸‍♂️](https://twithor.com/)
 
 [![CI](https://github.com/IlyaAgarishev/twithor/actions/workflows/ci.yml/badge.svg)](https://github.com/IlyaAgarishev/twithor/actions/workflows/ci.yml)
 [![Deploy](https://github.com/IlyaAgarishev/twithor/actions/workflows/deploy.yml/badge.svg)](https://github.com/IlyaAgarishev/twithor/actions/workflows/deploy.yml)
@@ -116,6 +116,39 @@ that cross the client boundary are the finished HTML and the `scripts/`
 modules. State is deliberately minimal: URL is the routing state,
 `localStorage` is the bookmarks store, and there is no client state shared
 between features - that is what keeps the vanilla layer maintainable.
+
+## Trade-offs (yes, they exist)
+
+Honest engineering: every decision has a price, and the price is accepted
+_on purpose_.
+
+- **This project stays deliberately small.** Twithor was designed as a
+  compact, static, content-first blog - and that is what it will remain.
+  Features that would bloat it (live comments, editors, dashboards,
+  client-heavy anything) are not on the roadmap; "growth" here means more
+  and better content, not more product surface. Every architecture
+  decision above is optimized for a site that fits in a reader's first
+  round-trip - and refuses to grow out of that budget.
+- **Vanilla TypeScript instead of a framework.** The interactive layer is
+  ~11 KB of source with one module per feature, no shared mutable state,
+  delegated events, and zero dependencies to upgrade - and the i18n
+  dictionary invariant is pinned by a test, so the hand-written layer
+  cannot drift silently. The architecture already answers the "what if it
+  grows" question: a feature that ever needs real client state becomes an
+  Astro island - a framework loads only inside that island, and the rest
+  of the site stays 0 KB. The escape hatch is designed in advance, not
+  improvised under pressure.
+- **Zero-runtime means zero client state.** Bookmarks are localStorage;
+  anything genuinely dynamic would need an API. For a content site this
+  trade-off is the whole point.
+- **OG images ship at full quality (~160 KB).** Deliberate: crawlers fetch
+  them, readers never do. A crisp share card beats a few hundred KB that
+  never hit the page.
+- **Hover-prefetch requests pages that may never be opened.** Each costs
+  ~4 KB gzipped HTML, and repeat visits ride the immutable cache anyway.
+
+The point: **speed here is not an accident - it is a set of accepted
+trade-offs, each with a reason.**
 
 ## Instant navigation: prefetch
 
@@ -293,37 +326,6 @@ What happens when things break - decided in code, not in hope:
 | Media             | **sharp + ffmpeg**                     | WebP everywhere, gif-to-mp4 conversions  |
 | Social images     | **Puppeteer pipeline**                 | WYSIWYG OG cards at build                |
 | Hosting           | **Vercel**                             | Edge CDN + smart caching out of the box  |
-
-## Trade-offs (yes, they exist)
-
-Honest engineering: every decision has a price, and the price is accepted
-_on purpose_:
-
-- **This project stays deliberately small.** Twithor was designed as a
-  compact, static, content-first blog - and that is what it will remain.
-  Features that would bloat it (live comments, editors, dashboards,
-  client-heavy anything) are not on the roadmap; "growth" here means more
-  and better content, not more product surface. Every architecture
-  decision above is optimized for a site that fits in a reader's first
-  round-trip - and refuses to grow out of that budget.
-- **Zero-runtime means zero client state.** Bookmarks are localStorage;
-  anything genuinely dynamic would need an API. For a content site this
-  trade-off is the whole point. If a single feature ever needed real
-  client-side state, Astro islands load a framework _only inside that
-  island_ - the rest of the site stays 0 KB. The escape hatch exists;
-  using it is not planned.
-- **~11 KB of vanilla TypeScript has no framework guardrails.** Mitigated
-  by design: tiny scope, no shared mutable state between features,
-  delegated events, one module per feature - and zero dependencies to
-  upgrade. The i18n dictionary invariant is even pinned by a test.
-- **OG images ship at full quality (~160 KB).** Deliberate: crawlers fetch
-  them, readers never do. A crisp share card beats a few hundred KB that
-  never hit the page.
-- **Hover-prefetch requests pages that may never be opened.** Each costs
-  ~4 KB gzipped HTML, and repeat visits ride the immutable cache anyway.
-
-The point: **speed here is not an accident - it is a set of accepted
-trade-offs, each with a reason.**
 
 ## The whole machine
 
