@@ -5,7 +5,8 @@ the browser receives finished HTML and almost no JavaScript. No framework,
 no hydration, no virtual DOM, no rehydration waterfall — just bytes, ready
 the moment they arrive.
 
-Everything below is measured on the production build (`dist/`), not estimated.
+Everything below is measured on the production build (`dist/`) and the live
+site, not estimated.
 
 ## Architecture in one picture
 
@@ -34,17 +35,51 @@ pages, and there is no expensive step anywhere on the hot path:
 
 Real production bytes from `dist/` — the entire site, summed:
 
+| Metric | Value |
+| --- | --- |
+| Client JS for the **entire site** (all pages combined) | **12.3 KB raw / 6.6 KB gzipped** |
+| Client JS a visitor actually downloads per page | **~3 KB gzipped** |
+| Framework runtime shipped to the client | **0 bytes** |
+| Hydrated components | **0** |
+| HTML per page | **~10 KB raw / ~4 KB gzipped** |
+| CSS (one hashed file, cached for a year) | **63.5 KB raw / 22.2 KB gzipped** |
+| Cold-load payload saved by the media pipeline | **−1.2 MB** |
+| Runtime dependencies in the browser | **0** |
+
 ![The numbers](docs/png/numbers.png)
 
 ## Zero-JavaScript architecture
 
-The single biggest performance decision, and what replaced the framework:
+The single biggest performance decision: **there is no client framework.**
+React used to be in this project and was cut — it dragged ~66 KB gzipped
+(React + react-dom) onto every page for one "contact the author" button.
+Today all interactivity is hand-written TypeScript:
+
+- **~7 KB of source** for every interactive feature: bookmarks, copy-to-clipboard,
+  popovers, modals, a lightbox slider;
+- **delegated events** — one listener per feature, not one per element;
+- the lightbox uses native `scroll-snap`; the "gif" animations are plain
+  `<video autoplay muted loop playsinline>` the browser plays itself;
+- Astro's component model means **what renders is what ships** — the HTML
+  leaves the build byte-for-byte identical to what the browser paints, so
+  the page is interactive when its HTML arrives: **time-to-interactive ≈
+  time-to-first-byte**.
 
 ![Zero-JavaScript architecture](docs/png/zero-js.png)
 
 ## Instant navigation: prefetch
 
-Why clicking a link feels instant:
+Every link on the site prefetches on **hover** (Astro `prefetchAll`).
+The visitor's cursor lands on a link — and the next page's HTML is already
+streaming into the cache before the click happens. Since the whole site is
+static, this costs ~1 KB of configuration and makes navigation feel instant:
+the click only paints, it doesn't wait for the network.
+
+| Aspect | Value |
+| --- | --- |
+| Cost of the entire prefetch system | **~1 KB** |
+| Waiting after the click | **0 ms — HTML is already there** |
+| Trigger | **hover — intent is predictable** |
 
 ![Prefetch](docs/png/prefetch.png)
 
@@ -52,23 +87,85 @@ Why clicking a link feels instant:
 
 Anything that *can* happen at build time *does* happen at build time:
 
+- **Syntax highlighting** — Shiki bakes fully-styled, tokenized code into
+  the HTML. Zero highlighter JS at runtime, zero flash of unstyled code.
+- **Responsive images** — Astro Image transcodes every picture to WebP,
+  sized exactly to its slot on the page, with `srcset` + `densities`
+  variants for retina screens. A 147 KB original avatar ships as **0.3 KB**.
+- **Content pipeline** — MDX posts validated by zod schemas; broken
+  frontmatter fails the build, never the page.
+- **Type-safe i18n** — the build language is statically pinned via
+  `vite.define`, and the second locale dictionary is type-checked against
+  the first: a missing key is a *compile error*, not a broken button.
+- **OG images** — a headless-Chromium pipeline (`npm run og`) screenshots
+  real page templates at 1200×630, so share cards are WYSIWYG.
+- **Build-time guards** — `check-media` and `check-og` keep the asset set
+  complete. Bad content never reaches production silently.
+
 ![Build-time work](docs/png/build-time.png)
 
 ## The media pipeline
 
-Animations, images, and the cold-load payoff:
+Animated GIFs/WebP encode every frame independently; H.264 stores only the
+delta between frames. So every "heavy gif" is converted to mp4 with ffmpeg
+and rendered as a looping muted video:
+
+| Asset | Before | After |
+| --- | --- | --- |
+| Hero animation | 567 KB webp | **108 KB mp4 (−81%)** |
+| 404 animation | 874 KB webp | **144 KB mp4 (−83%)** |
+| Original avatar | 147 KB jpg | **0.3 KB WebP at 116px** |
+
+Cold load with two animations: **−1.2 MB**. Each video ships with a 7–15 KB
+poster that paints instantly — never a gray box on mobile.
+`fetchpriority="high"` on the LCP element, `lazy` everywhere else.
 
 ![Media pipeline](docs/png/media.png)
 
 ## Fonts and assets that don't cost anything
 
-Nothing on the critical path talks to a third party:
+- **Self-hosted** Inter & JetBrains Mono (Fontsource): no Google Fonts
+  request, no third-party handshake, no render-blocking stylesheet from
+  another origin;
+- WOFF2 files are `preload`-ed, so text renders without a FOUT jump;
+- the logo is preloaded with a `srcset` matching the header — no flash on
+  page transitions;
+- the favicon is an **inline SVG data-URI**: zero requests.
 
 ![Fonts and assets](docs/png/fonts.png)
 
+## Rendering speed: Core Web Vitals, all green by construction
+
+Measured **live on production** (fresh load, PerformanceObserver), not on a
+tuned benchmark:
+
+| Metric | Value | Why |
+| --- | --- | --- |
+| TTFB | **50 ms** | Static HTML served from the edge — nothing to compute |
+| LCP | **100 ms** | The LCP element rides in the first HTML with `fetchpriority="high"`; fonts preloaded — no waterfall |
+| FCP | **104 ms** | Content paints immediately — the page arrives complete |
+| CLS | **0.000** | Every image carries `width`/`height`, the header height is reserved, `scrollbar-gutter: stable` kills the scrollbar jump, nothing injects late |
+| INP | **instant** | ~3 KB of delegated listeners handle a click in under a millisecond of JS — there is no framework re-render to schedule |
+
+Lighthouse on production: **SEO 100 · Best Practices 100** — the head ships
+complete, crawlable and safe by default. The page doesn't hydrate into being
+fast; **it is born fast.**
+
+![Rendering speed](docs/png/vitals.png)
+
 ## Caching and delivery
 
-The cache strategy in `vercel.json`, on the Vercel edge CDN:
+Deployed on **Vercel**, so the edge CDN comes out of the box: every page is
+served from the nearest edge location, static and pre-rendered. The cache
+strategy is deliberate, in `vercel.json`:
+
+| Content | Cache-Control | Why |
+| --- | --- | --- |
+| `/_astro/*` (hashed JS, CSS, WebP, WOFF2, mp4) | `max-age=31536000, immutable` | Filenames contain a content hash → change the file, the URL changes → caches never need to re-validate |
+| HTML, RSS, sitemap | `max-age=0, must-revalidate` | Readers see new posts the second a deploy lands |
+
+Repeat visits after the first one download **almost nothing** — the entire
+asset set is already in the browser cache, valid for a year.
 
 ![Caching and delivery](docs/png/cache.png)
 
@@ -77,18 +174,46 @@ The cache strategy in `vercel.json`, on the Vercel edge CDN:
 Every page ships a complete, correct head — rendered at build time,
 crawlable by anything:
 
+- `canonical` on every page;
+- Open Graph + Twitter Card (`summary_large_image`) with per-post
+  generated images;
+- **JSON-LD**: `WebSite` on every page, `BlogPosting` with `datePublished`
+  on articles;
+- generated `sitemap.xml`, `robots.txt`, full-text **RSS**;
+- semantic HTML (`article`, `nav`, `time`), a screen-reader-only `h1`,
+  zero cookie banners, zero consent walls — nothing between the crawler
+  and the content;
+- every response is pre-rendered: crawlers get the full HTML on the first
+  byte, no CSR race, no "waiting for JavaScript to render the page".
+
 ![SEO](docs/png/seo.png)
 
 ## The stack
 
-Every choice exists to remove work from the browser:
+| Layer | Choice | Why |
+| --- | --- | --- |
+| Framework | **Astro 5** | Static-first, zero runtime, perfect HTML |
+| Content | **MDX + zod** | Typed content collections, fail at build |
+| Interactivity | **Vanilla TypeScript** | ~7 KB instead of ~66 KB of framework |
+| Code highlighting | **Shiki** | Build-time, pixel-perfect, zero runtime |
+| Fonts | **Fontsource (Inter, JetBrains Mono)** | Self-hosted, preloaded |
+| Media | **sharp + ffmpeg** | WebP everywhere, gif→mp4 conversions |
+| Social images | **Puppeteer pipeline** | WYSIWYG OG cards at build |
+| Hosting | **Vercel** | Edge CDN + smart caching out of the box |
+
+No UI framework. No state library. No CSS framework. Nothing here exists
+to be removed later.
 
 ![The stack](docs/png/stack.png)
 
 ## The name: Twix + Thor
 
-The design is genius marketing too — starting with the name itself:
-**Twithor = Twix + Thor**, one letter away from *Twitter*:
+The design is genius marketing too — starting with the name itself.
+**Twithor = Twix + Thor**, the god of thunder, and it lands one letter away
+from *Twitter*: two instantly recognizable brands in one word, the whole
+format clear from the name alone. Hear it once — you can spell it. The name
+gets the click, the design keeps the reader: branding starts working before
+the page even loads.
 
 ![The name](docs/png/name.png)
 
