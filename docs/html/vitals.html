@@ -2,28 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Twithor — rendering speed</title>
+<title>Twithor - rendering speed</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
 <div class="card" id="c-vitals">
-  <div class="kicker"><b>11</b> · Google metrics, measured live on production</div>
   <h2>Core Web Vitals: <span class="grn">all green, by construction.</span></h2>
-  <div class="sub">Not lab guesses on a tuned benchmark — <b>real numbers from the live site</b>, fresh load, PerformanceObserver. The page doesn't hydrate into being fast; <b>it is born fast.</b></div>
+  <div class="sub">Not lab guesses on a tuned benchmark - <b>real numbers from the live site</b>, fresh load, PerformanceObserver. The page doesn't hydrate into being fast; <b>it is born fast.</b></div>
   <div class="vitals">
-    <div class="vital dark"><div class="m">TTFB</div><div class="v">50 ms</div><div class="l">static HTML from the edge — nothing to compute</div></div>
+    <div class="vital dark"><div class="m">TTFB</div><div class="v">50 ms</div><div class="l">static HTML from the edge - nothing to compute</div></div>
     <div class="vital dark"><div class="m">LCP</div><div class="v">100 ms</div><div class="l">full text &amp; hero media in the first HTML</div></div>
-    <div class="vital dark"><div class="m">FCP</div><div class="v">104 ms</div><div class="l">content paints immediately — the page arrives complete</div></div>
+    <div class="vital dark"><div class="m">FCP</div><div class="v">104 ms</div><div class="l">content paints immediately - the page arrives complete</div></div>
     <div class="vital soft"><div class="m">CLS</div><div class="v">0.000</div><div class="l">zero layout shift, by construction</div></div>
   </div>
   <div class="rows">
     <div class="row"><span class="tick">✓</span><span><b>Why CLS is 0</b>: every image carries <code class="k">width</code>/<code class="k">height</code>, the header height is reserved, <code class="k">scrollbar-gutter: stable</code> kills the scrollbar jump, nothing injects late</span></div>
-    <div class="row"><span class="tick">✓</span><span><b>Why LCP is ~100 ms</b>: the LCP element rides in the first HTML with <code class="k">fetchpriority="high"</code>, fonts are preloaded — no waterfall to wait for</span></div>
-    <div class="row"><span class="tick">✓</span><span><b>Why INP is instant</b>: ~3 KB of delegated listeners handle a click in <b>under a millisecond</b> of JS — there is no framework re-render to schedule</span></div>
+    <div class="row"><span class="tick">✓</span><span><b>Why LCP is ~100 ms</b>: the LCP element rides in the first HTML with <code class="k">fetchpriority="high"</code>, fonts are preloaded - no waterfall to wait for</span></div>
+    <div class="row"><span class="tick">✓</span><span><b>Why INP is instant</b>: ~3 KB of delegated listeners handle a click in <b>under a millisecond</b> of JS - there is no framework re-render to schedule</span></div>
   </div>
-  <div class="punch">Lighthouse on production: <span class="hl">SEO 100 · Best Practices 100</span> — the head ships complete, crawlable and safe by default.</div>
+  <div class="punch">Lighthouse on production: <span class="hl">SEO 100 · Best Practices 100</span> - the head ships complete, crawlable and safe by default.</div>
 </div>
 
 </body>

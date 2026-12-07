@@ -8,13 +8,12 @@
 </head>
 <body>
 <div class="poster" id="c-machine">
+  
   <div class="p-head">
-    <div class="logo"></div>
     <div class="p-title">
-      <h1>Twithor — the whole machine</h1>
+      <h1>Twithor - the whole machine</h1>
       <div class="s">Every layer of the project, from the article file to the reader's screen. Nothing expensive on the hot path.</div>
     </div>
-    <div class="pin"><i></i>PRODUCTION&nbsp;/&nbsp;MEASURED</div>
   </div>
 
   <div class="pipe">
@@ -22,30 +21,30 @@
       <div class="sh"><div class="num">1</div><div class="st">Content</div><div class="sn">authored<br/>once</div></div>
       <div class="sr">
         <div class="li"><span class="t">✓</span><span><b>MDX posts</b> in typed collections</span></div>
-        <div class="li"><span class="t">✓</span><span><b>zod schemas</b> — bad frontmatter fails the build</span></div>
-        <div class="li"><span class="t">✓</span><span><b>Type-checked i18n</b> — missing key = compile error</span></div>
+        <div class="li"><span class="t">✓</span><span><b>zod schemas</b> - bad frontmatter fails the build</span></div>
+        <div class="li"><span class="t">✓</span><span><b>Type-checked i18n</b> - missing key = compile error</span></div>
         <div class="li"><span class="t">✓</span><span>Media pipeline: <b>gif → mp4</b>, posters, guards</span></div>
       </div>
       <div class="out">OUT → <span>validated typed content</span></div>
     </div>
     <div class="arr"><div class="a"></div></div>
     <div class="stage s2">
-      <div class="sh"><div class="num">2</div><div class="st">Build — Astro</div><div class="sn">everything<br/>once</div></div>
+      <div class="sh"><div class="num">2</div><div class="st">Build - Astro</div><div class="sn">everything<br/>once</div></div>
       <div class="sr">
-        <div class="li"><span class="t">✓</span><span><b>Shiki</b> — code styled into HTML</span></div>
+        <div class="li"><span class="t">✓</span><span><b>Shiki</b> - code styled into HTML</span></div>
         <div class="li"><span class="t">✓</span><span><b>sharp</b> → WebP srcset (147 KB → 0.3 KB)</span></div>
-        <div class="li"><span class="t">✓</span><span><b>Puppeteer</b> — WYSIWYG OG cards</span></div>
-        <div class="li"><span class="t">✓</span><span><b>Guards</b> — check-media, check-og</span></div>
+        <div class="li"><span class="t">✓</span><span><b>Puppeteer</b> - WYSIWYG OG cards</span></div>
+        <div class="li"><span class="t">✓</span><span><b>Guards</b> - check-media, check-og</span></div>
       </div>
       <div class="out">OUT → <span>pure HTML + hashed assets</span></div>
     </div>
     <div class="arr"><div class="a"></div></div>
     <div class="stage s3">
-      <div class="sh"><div class="num">3</div><div class="st">Edge — Vercel</div><div class="sn">cache is<br/>the app</div></div>
+      <div class="sh"><div class="num">3</div><div class="st">Edge - Vercel</div><div class="sn">cache is<br/>the app</div></div>
       <div class="sr">
-        <div class="li"><span class="t">✓</span><span><b>Pre-rendered HTML</b> at the nearest edge — full page on the first byte</span></div>
+        <div class="li"><span class="t">✓</span><span><b>Pre-rendered HTML</b> at the nearest edge - full page on the first byte</span></div>
         <div class="li"><span class="t">✓</span><span><code class="k">/_astro/*</code> hashed → <b>immutable 1 year</b></span></div>
-        <div class="li"><span class="t">✓</span><span>HTML <code class="k">must-revalidate</code> — deploys are visible instantly</span></div>
+        <div class="li"><span class="t">✓</span><span>HTML <code class="k">must-revalidate</code> - deploys are visible instantly</span></div>
       </div>
       <div class="out">OUT → <span>~4 KB gzipped HTML</span></div>
     </div>
@@ -54,8 +53,8 @@
       <div class="sh"><div class="num">4</div><div class="st">Browser</div><div class="sn">nothing<br/>left to do</div></div>
       <div class="sr">
         <div class="li"><span class="t">✓</span><span><b>0 framework bytes</b>, 0 hydration, 0 virtual DOM</span></div>
-        <div class="li"><span class="t">✓</span><span><b>~3 KB JS</b> gzipped — delegated events, native scroll-snap</span></div>
-        <div class="li"><span class="t">✓</span><span><b>Hover-prefetch</b> — next page cached before the click</span></div>
+        <div class="li"><span class="t">✓</span><span><b>~3 KB JS</b> gzipped - delegated events, native scroll-snap</span></div>
+        <div class="li"><span class="t">✓</span><span><b>Hover-prefetch</b> - next page cached before the click</span></div>
         <div class="li"><span class="t">✓</span><span><b>Self-hosted fonts</b> preloaded, inline SVG favicon</span></div>
       </div>
       <div class="out" style="border-top: 2.5px solid #000; background: #f0fdf7; padding: 9px 0 11px; margin: 0; text-align: center; font: 800 15px var(--mono); color: var(--text);">TTI = TTFB</div>
@@ -64,11 +63,11 @@
 
   <div class="layers">
     <div class="layer seo">
-      <h3>SEO layer — baked into every page</h3>
+      <h3>SEO layer - baked into every page</h3>
       <div class="t"><b>canonical</b> · OG + Twitter Cards with per-post generated images · <b>JSON-LD</b> (WebSite + BlogPosting, datePublished) · sitemap.xml · robots.txt · full-text RSS · semantic HTML · no cookie walls · <b>no CSR race</b></div>
     </div>
     <div class="layer cache">
-      <h3>Cache layer — the delivery strategy</h3>
+      <h3>Cache layer - the delivery strategy</h3>
       <div class="t">hashed assets → <b>immutable, 1 year</b> · HTML/RSS/sitemap → <b>must-revalidate</b>, deploys visible instantly · repeat visits download <b>~0 KB</b> · edge CDN from the nearest location</div>
     </div>
   </div>
@@ -83,7 +82,7 @@
 
   <div class="term">
     <span class="d">$</span>
-    <span>astro build&nbsp;&nbsp;<span class="c">//</span>&nbsp;&nbsp;the entire site is finished here — <b>HTML, CSS, images, code highlighting, social cards</b>.&nbsp;&nbsp;<span class="w">Nothing expensive ever reaches the reader's device.</span></span>
+    <span>astro build&nbsp;&nbsp;<span class="c">//</span>&nbsp;&nbsp;the entire site is finished here - <b>HTML, CSS, images, code highlighting, social cards</b>.&nbsp;&nbsp;<span class="w">Nothing expensive ever reaches the reader's device.</span></span>
   </div>
 </div>
 </body>
