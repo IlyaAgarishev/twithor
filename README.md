@@ -7,6 +7,32 @@ the moment they arrive.
 
 Everything below is measured on the production build (`dist/`), not estimated.
 
+## Architecture in one picture
+
+Straight to the point: **there is no React in this project. There is no Vue.
+There is no framework at all — no hydration, no virtual DOM, no runtime to
+ship.** This is a full social-network-style blog (feed, posts, bookmarks,
+sharing, modals, a lightbox) and the *entire site* carries **6.6 KB of
+JavaScript, gzipped — less than one React button.** For its functionality
+this is the absolute ceiling of lightweight: the project doesn't just load
+fast, it *flies* — every page is pre-rendered HTML that is interactive the
+moment it arrives, because the browser has nothing left to do.
+
+For what this site does, this is the most brilliant strategy possible:
+**all the expensive work happens exactly once, at build time — the reader's
+device only paints.**
+
+![Twithor in one card](docs/architecture-simple.png)
+
+How the pipeline is arranged, stage by stage — the build compiles *everything*
+(HTML, CSS, images, code highlighting, social cards), the edge serves finished
+pages, and there is no expensive step anywhere on the hot path:
+
+![Twithor architecture: zero-runtime pipeline](docs/architecture.png)
+
+Source files for both diagrams: `docs/architecture-simple.html` and
+`docs/architecture.html`.
+
 ## The numbers
 
 | Metric | Value |

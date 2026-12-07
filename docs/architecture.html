@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Twithor architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --accent: #1d9bf0;
+    --accent-soft: #e8f5fe;
+    --green: #00ba7c;
+    --pink: #f91880;
+    --orange: #f59336;
+    --text: #0f1419;
+    --muted: #536471;
+    --border: #000;
+    --mono: "JetBrains Mono", Consolas, monospace;
+    --font: "Inter", -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1480px;
+    padding: 40px 44px 36px;
+    background-color: #fafafa;
+    background-image:
+      linear-gradient(to right, rgba(0,0,0,.05) 1px, transparent 1px),
+      linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px);
+    background-size: 8px 8px, 8px 8px;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+  .frame { width: 1392px; margin: 0 auto; }
+
+  /* ---------- header ---------- */
+  .head { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .logo {
+    width: 52px; height: 52px; border: 2px solid #000; box-shadow: 4px 4px 0 #000;
+    background: linear-gradient(135deg, #F59336 0%, #F59336 50%, #A72131 50%, #A72131 100%);
+    border-radius: 12px; position: relative; flex: 0 0 auto;
+  }
+  .logo::after {
+    content: "T"; position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font: 800 26px/1 var(--font); color: #fff; text-shadow: 1px 2px 0 rgba(0,0,0,.55);
+  }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -.5px; }
+  .head .sub { color: var(--muted); font-size: 15px; margin-top: 3px; }
+  .pin {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+    border: 2px solid #000; box-shadow: 3px 3px 0 #000; border-radius: 999px;
+    padding: 7px 14px; background: #fff; font: 700 12px var(--mono); letter-spacing: .4px;
+  }
+  .pin i {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--green);
+    border: 1.5px solid #000; display: inline-block;
+  }
+
+  /* ---------- pipeline ---------- */
+  .pipeline { display: flex; align-items: stretch; gap: 0; }
+  .stage {
+    flex: 1 1 0; min-width: 0;
+    background: #fff; border: 2.5px solid #000; box-shadow: 7px 7px 0 #000;
+    display: flex; flex-direction: column;
+  }
+  .stage-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 14px; border-bottom: 2.5px solid #000;
+  }
+  .num {
+    width: 26px; height: 26px; flex: 0 0 auto;
+    border: 2px solid #000; box-shadow: 2px 2px 0 #000;
+    display: flex; align-items: center; justify-content: center;
+    font: 800 13px var(--mono); color: #fff; background: var(--accent);
+  }
+  .s2 .num { background: var(--orange); }
+  .s3 .num { background: #A72131; }
+  .s4 .num { background: var(--green); }
+  .stage-title { font-size: 16.5px; font-weight: 800; letter-spacing: -.2px; }
+  .stage-note { margin-left: auto; font: 500 10.5px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .rows { padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .row { display: flex; gap: 8px; font-size: 13.5px; line-height: 1.35; }
+  .row b { font-weight: 700; }
+  .tick { color: var(--green); font-weight: 800; flex: 0 0 auto; }
+  .row .mut { color: var(--muted); }
+  .out {
+    margin: 0 14px 14px; border-top: 2px dashed rgba(0,0,0,.35); padding-top: 9px;
+    font: 600 11.5px var(--mono); color: var(--muted);
+  }
+  .out span { color: var(--text); }
+  code.k { font: 600 12px var(--mono); background: var(--accent-soft); border: 1px solid rgba(0,0,0,.25); padding: 0 4px; border-radius: 4px; }
+
+  .arrow { display: flex; align-items: center; justify-content: center; width: 46px; flex: 0 0 auto; }
+  .arrow .a {
+    width: 0; height: 0; position: relative;
+    border-top: 13px solid transparent; border-bottom: 13px solid transparent; border-left: 20px solid #000;
+  }
+  .arrow .a::after {
+    content: ""; position: absolute; left: -34px; top: -5px; width: 22px; height: 10px; background: #000;
+  }
+
+  /* browser stage footer */
+  .big {
+    display: flex; align-items: baseline; gap: 8px; padding: 12px 14px; border-top: 2.5px solid #000; background: #f0fdf7;
+  }
+  .big .v { font: 800 26px var(--mono); letter-spacing: -1px; }
+  .big .l { font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+
+  /* ---------- banner strip ---------- */
+  .strip { display: flex; gap: 18px; margin-top: 30px; }
+  .stat {
+    flex: 1; background: #fff; border: 2.5px solid #000; box-shadow: 5px 5px 0 #000;
+    padding: 13px 16px 12px; position: relative;
+  }
+  .stat .v { font: 800 27px var(--mono); letter-spacing: -1.2px; }
+  .stat .l { font: 600 11px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .6px; margin-top: 4px; }
+  .stat.good .v { color: var(--green); }
+  .stat.accent .v { color: var(--accent); }
+
+  .punch {
+    margin-top: 26px; display: flex; align-items: center; gap: 14px;
+    background: #0d1117; color: #e6edf3; border: 2.5px solid #000; box-shadow: 7px 7px 0 #000;
+    padding: 14px 18px; font: 500 14px var(--mono);
+  }
+  .punch .dollar { color: #7ee787; font-weight: 700; }
+  .punch .cmt { color: #8b949e; }
+  .punch b { color: #79c0ff; font-weight: 700; }
+  .punch .warn { color: #ffa657; }
+</style>
+</head>
+<body>
+<div class="frame">
+
+  <div class="head">
+    <div class="logo"></div>
+    <div>
+      <h1>Twithor &mdash; the zero-runtime pipeline</h1>
+      <div class="sub">Every expensive decision happens once, at build time. The browser just paints.</div>
+    </div>
+    <div class="pin"><i></i>PRODUCTION&nbsp;/&nbsp;MEASURED&nbsp;ON&nbsp;DIST</div>
+  </div>
+
+  <div class="pipeline">
+    <div class="stage s1">
+      <div class="stage-head"><div class="num">1</div><div class="stage-title">Content</div><div class="stage-note">authored once</div></div>
+      <div class="rows">
+        <div class="row"><span class="tick">✓</span><span><b>MDX posts</b> in typed content collections</span></div>
+        <div class="row"><span class="tick">✓</span><span><b>zod schemas</b> &mdash; bad frontmatter fails the <i>build</i>, never the page</span></div>
+        <div class="row"><span class="tick">✓</span><span><b>Type-checked i18n</b> &mdash; a missing key is a compile error</span></div>
+        <div class="row"><span class="mut">Raw markdown in, typed records out</span></div>
+      </div>
+      <div class="out">OUT&nbsp;&rarr;&nbsp;<span>validated typed content</span></div>
+    </div>
+
+    <div class="arrow"><div class="a"></div></div>
+
+    <div class="stage s2">
+      <div class="stage-head"><div class="num">2</div><div class="stage-title">Build &mdash; Astro</div><div class="stage-note">everything once</div></div>
+      <div class="rows">
+        <div class="row"><span class="tick">✓</span><span><b>Shiki</b> bakes styled code into HTML</span></div>
+        <div class="row"><span class="tick">✓</span><span><b>sharp</b> &rarr; WebP <code class="k">srcset</code> (147&nbsp;KB&nbsp;&rarr;&nbsp;<b>0.3&nbsp;KB</b>)</span></div>
+        <div class="row"><span class="tick">✓</span><span><b>ffmpeg</b> gif&nbsp;&rarr;&nbsp;mp4 (&minus;83%)</span></div>
+        <div class="row"><span class="tick">✓</span><span><b>Puppeteer</b> WYSIWYG OG cards</span></div>
+      </div>
+      <div class="out">OUT&nbsp;&rarr;&nbsp;<span>pure HTML + hashed assets</span></div>
+    </div>
+
+    <div class="arrow"><div class="a"></div></div>
+
+    <div class="stage s3">
+      <div class="stage-head"><div class="num">3</div><div class="stage-title">Edge CDN &mdash; Vercel</div><div class="stage-note">cache is the app</div></div>
+      <div class="rows">
+        <div class="row"><span class="tick">✓</span><span><b>Pre-rendered HTML</b> at the nearest edge: full page on the first byte</span></div>
+        <div class="row"><span class="tick">✓</span><span><code class="k">/_astro/*</code> hashed &rarr; <b>immutable, 1 year</b></span></div>
+        <div class="row"><span class="tick">✓</span><span>HTML <code class="k">must-revalidate</code> &mdash; readers get new posts instantly</span></div>
+      </div>
+      <div class="out">OUT&nbsp;&rarr;&nbsp;<span>~4&nbsp;KB gzipped HTML</span></div>
+    </div>
+
+    <div class="arrow"><div class="a"></div></div>
+
+    <div class="stage s4">
+      <div class="stage-head"><div class="num">4</div><div class="stage-title">Browser</div><div class="stage-note">nothing left to do</div></div>
+      <div class="rows">
+        <div class="row"><span class="tick">✓</span><span><b>0 framework bytes</b>, 0 hydration, 0 virtual DOM</span></div>
+        <div class="row"><span class="tick">✓</span><span><b>~3 KB JS</b> gzipped &mdash; hand-written TS, delegated events</span></div>
+        <div class="row"><span class="tick">✓</span><span><b>Hover-prefetch</b> &mdash; next page is cached before the click</span></div>
+      </div>
+      <div class="big"><span class="v">TTI&nbsp;=&nbsp;TTFB</span><span class="l">page is interactive when it arrives</span></div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="stat good"><div class="v">6.6 KB</div><div class="l">Total client JS, gzipped (whole site)</div></div>
+    <div class="stat"><div class="v">0 B</div><div class="l">Framework runtime shipped</div></div>
+    <div class="stat accent"><div class="v">&minus;1.2 MB</div><div class="l">Cold load, media pipeline</div></div>
+    <div class="stat good"><div class="v">1 year</div><div class="l">Immutable asset cache</div></div>
+    <div class="stat accent"><div class="v">100%</div><div class="l">Static, pre-rendered pages</div></div>
+  </div>
+
+  <div class="punch">
+    <span class="dollar">$</span>
+    <span>astro build&nbsp;&nbsp;<span class="cmt">//</span>&nbsp;&nbsp;the entire site is finished here &mdash; <b>HTML, CSS, images, code highlighting, social cards</b>.&nbsp;&nbsp;<span class="warn">Nothing expensive ever reaches the reader's device.</span></span>
+  </div>
+
+</div>
+</body>
+</html>
