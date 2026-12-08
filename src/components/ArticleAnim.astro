@@ -1,0 +1,531 @@
+---
+/**
+ * Анимированные иллюстрации для статьи «Почему Twithor такой быстрый?».
+ *
+ * Принцип совпадает с темой статьи: ноль JavaScript. Каждый блок - чистый
+ * CSS (keyframes, infinite loop), уважает prefers-reduced-motion и вписан
+ * в дизайн-токены сайта (--border, --shadow-sm, --mono, --accent...).
+ *
+ * Варианты (kind):
+ *  pipeline - работа уезжает в билд, читатель только красит
+ *  weight   - 66 KB React против 6.6 KB всего сайта
+ *  prefetch - страница летит в кэш до клика
+ *  media    - gif сжимается в mp4
+ *  cache    - первый визит против повторного
+ */
+interface Props {
+  kind: 'pipeline' | 'weight' | 'prefetch' | 'media' | 'cache';
+}
+
+const { kind } = Astro.props;
+---
+
+{
+  kind === 'pipeline' && (
+    <div class="anim anim-pipeline">
+      <div class="pl-track">
+        <div class="pl-stage">
+          <b>MDX</b>
+          <span>контент</span>
+        </div>
+        <div class="pl-stage">
+          <b>astro build</b>
+          <span>билд</span>
+        </div>
+        <div class="pl-stage">
+          <b>edge</b>
+          <span>CDN</span>
+        </div>
+        <div class="pl-stage">
+          <b>браузер</b>
+          <span>красит</span>
+        </div>
+      </div>
+      <div class="anim-cap">вся дорогая работа - на билде; дальше байты уже готовые</div>
+    </div>
+  )
+}
+
+{
+  kind === 'weight' && (
+    <div class="anim anim-weight">
+      <div class="wt-row">
+        <span class="wt-bar wt-react" />
+        <span class="wt-label">React + react-dom - 66 KB за одну кнопку</span>
+      </div>
+      <div class="wt-row">
+        <span class="wt-bar wt-ours" />
+        <span class="wt-label">весь Twithor, целиком - 6.6 KB</span>
+      </div>
+      <div class="anim-cap">одна кнопка фреймворка весила в 10 раз больше всего сайта</div>
+    </div>
+  )
+}
+
+{
+  kind === 'prefetch' && (
+    <div class="anim anim-prefetch">
+      <div class="pf-scene">
+        <div class="pf-link">/post/why-twithor-is-so-fast/</div>
+        <div class="pf-line" />
+        <div class="pf-ghost" />
+        <div class="pf-cache">
+          cache<b>hover</b>
+        </div>
+        <div class="pf-zero">0 ms</div>
+      </div>
+      <div class="anim-cap">курсор навёл - страница уже в кэше; клик только красит</div>
+    </div>
+  )
+}
+
+{
+  kind === 'media' && (
+    <div class="anim anim-media">
+      <div class="md-big">
+        gif<b>567 KB</b>
+      </div>
+      <div class="md-arrow">→</div>
+      <div class="md-small">
+        mp4<b>108 KB</b>
+      </div>
+    </div>
+  )
+}
+
+{kind === 'cache' && (
+  <div class="anim anim-cache">
+    <div class="cs-row">
+      <span class="cs-file">
+        /_astro/app.<i>a91f4c</i>.webp
+      </span>
+      <span class="cs-chip cs-good">immutable · 1 год</span>
+    </div>
+    <div class="cs-row">
+      <span class="cs-file">/post/why-twithor-is-so-fast/</span>
+      <span class="cs-chip">must-revalidate</span>
+      <span class="cs-chip cs-blue">новое - сразу</span>
+    </div>
+    <div class="anim-cap">хэш в имени файла = кэшу нечего перепроверять; HTML всегда свежий</div>
+  </div>
+)}
+
+<style>
+  .anim {
+    position: relative;
+    margin: 22px 0;
+    padding: 16px 18px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .anim-cap {
+    margin-top: 12px;
+    font: 500 11px var(--mono);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- pipeline ---------- */
+  .anim-pipeline .pl-track {
+    display: flex;
+    gap: 8px;
+  }
+
+  .anim-pipeline .pl-stage {
+    flex: 1;
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    animation: pl-pulse 4.8s infinite;
+  }
+
+  .anim-pipeline .pl-stage b {
+    font: 700 12px var(--mono);
+  }
+
+  .anim-pipeline .pl-stage span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .anim-pipeline .pl-stage:nth-child(2) {
+    animation-delay: 1.2s;
+  }
+
+  .anim-pipeline .pl-stage:nth-child(3) {
+    animation-delay: 2.4s;
+  }
+
+  .anim-pipeline .pl-stage:nth-child(4) {
+    animation-delay: 3.6s;
+  }
+
+  @keyframes pl-pulse {
+    0%,
+    12%,
+    100% {
+      background: var(--surface);
+    }
+    5% {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+  }
+
+  /* ---------- weight ---------- */
+  .anim-weight .wt-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 9px 0;
+  }
+
+  .anim-weight .wt-bar {
+    height: 24px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    transform-origin: left center;
+  }
+
+  .anim-weight .wt-react {
+    width: 78%;
+    background: var(--red);
+    animation: wt-grow 4s ease-in-out infinite;
+  }
+
+  .anim-weight .wt-ours {
+    width: 9%;
+    background: var(--green);
+    animation: wt-grow 4s ease-in-out infinite;
+  }
+
+  @keyframes wt-grow {
+    0% {
+      transform: scaleX(0);
+    }
+    30%,
+    85% {
+      transform: scaleX(1);
+    }
+    100% {
+      transform: scaleX(0);
+    }
+  }
+
+  .anim-weight .wt-label {
+    font: 600 12px var(--mono);
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  /* ---------- prefetch ---------- */
+  .anim-prefetch .pf-scene {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 4px 6px;
+  }
+
+  .anim-prefetch .pf-link {
+    padding: 9px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font: 600 12px var(--mono);
+    animation: pf-click 5s infinite;
+  }
+
+  .anim-prefetch .pf-line {
+    flex: 1;
+    border-top: 2px dashed var(--muted);
+    opacity: 0.6;
+  }
+
+  .anim-prefetch .pf-cache {
+    position: relative;
+    padding: 9px 14px;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    font: 600 12px var(--mono);
+    animation: pf-cache-glow 5s infinite;
+  }
+
+  .anim-prefetch .pf-cache b {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    font-size: 10px;
+  }
+
+  .anim-prefetch .pf-ghost {
+    position: absolute;
+    top: 22px;
+    left: 28%;
+    width: 34px;
+    height: 24px;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent-soft);
+    opacity: 0;
+    animation: pf-fly 5s ease-in-out infinite;
+  }
+
+  .anim-prefetch .pf-zero {
+    position: absolute;
+    right: 10px;
+    bottom: -4px;
+    padding: 2px 8px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    background: var(--green);
+    box-shadow: 2px 2px 0 var(--border);
+    font: 800 12px var(--mono);
+    color: #fff;
+    opacity: 0;
+    animation: pf-zero-pop 5s infinite;
+  }
+
+  @keyframes pf-fly {
+    0%,
+    34% {
+      left: 28%;
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    40% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    64% {
+      left: 82%;
+      opacity: 1;
+      transform: scale(0.85);
+    }
+    72%,
+    100% {
+      left: 84%;
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  @keyframes pf-cache-glow {
+    0%,
+    60%,
+    100% {
+      border-color: var(--border);
+      background: var(--bg);
+    }
+    70%,
+    90% {
+      border-color: var(--green);
+      background: #e7f9f2;
+    }
+  }
+
+  @keyframes pf-click {
+    0%,
+    74%,
+    100% {
+      background: var(--surface);
+    }
+    78%,
+    86% {
+      background: var(--accent-soft);
+      transform: scale(0.97);
+    }
+  }
+
+  @keyframes pf-zero-pop {
+    0%,
+    86%,
+    100% {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    90% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* ---------- media ---------- */
+  .anim-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 22px 18px;
+  }
+
+  .anim-media .md-big {
+    display: grid;
+    gap: 2px;
+    place-items: center;
+    padding: 16px 26px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-hover);
+    font: 700 15px var(--mono);
+    transform-origin: right center;
+    animation: md-squish 3.6s ease-in-out infinite;
+  }
+
+  .anim-media .md-small {
+    display: grid;
+    gap: 2px;
+    place-items: center;
+    padding: 16px 26px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    font: 700 15px var(--mono);
+    animation: md-pop 3.6s ease-in-out infinite;
+  }
+
+  .anim-media .md-big b,
+  .anim-media .md-small b {
+    font-size: 13px;
+  }
+
+  .anim-media .md-arrow {
+    font: 800 22px var(--mono);
+    color: var(--muted);
+    animation: md-arrow 3.6s ease-in-out infinite;
+  }
+
+  @keyframes md-arrow {
+    0%,
+    25%,
+    70%,
+    100% {
+      opacity: 0.5;
+      transform: translateX(0);
+    }
+    45% {
+      opacity: 1;
+      transform: translateX(8px);
+    }
+  }
+
+  @keyframes md-squish {
+    0%,
+    25%,
+    70%,
+    100% {
+      transform: scaleX(1) translateX(0);
+      opacity: 1;
+    }
+    45% {
+      transform: scaleX(0.2) translateX(110px);
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes md-pop {
+    0%,
+    50%,
+    100% {
+      background: #fff;
+      box-shadow: none;
+    }
+    60%,
+    78% {
+      background: #e7f9f2;
+      border-color: var(--green);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  /* ---------- cache: контракт доставки ---------- */
+  .anim-cache .cs-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .anim-cache .cs-file {
+    font: 600 12.5px var(--mono);
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  .anim-cache .cs-file i {
+    font-style: normal;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .anim-cache .cs-chip {
+    margin-left: auto;
+    padding: 4px 10px;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    font: 700 11px var(--mono);
+    white-space: nowrap;
+  }
+
+  .anim-cache .cs-good {
+    background: #e7f9f2;
+    border-color: var(--green);
+    color: var(--green);
+    animation: cs-pulse 2.8s ease-in-out infinite;
+  }
+
+  .anim-cache .cs-blue {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  @keyframes cs-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(0, 186, 124, 0);
+    }
+    50% {
+      box-shadow: 0 0 0 4px rgba(0, 186, 124, 0.18);
+    }
+  }
+
+  /* ---------- доступность ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .anim *,
+    .anim {
+      animation: none !important;
+    }
+  }
+
+  /* ---------- компактность на мобильных ---------- */
+  @media (max-width: 700px) {
+    .anim-weight .wt-label {
+      font-size: 10px;
+    }
+
+    .anim-pipeline .pl-stage b {
+      font-size: 10px;
+    }
+
+    .anim-prefetch .pf-link {
+      font-size: 10px;
+    }
+  }
+</style>
