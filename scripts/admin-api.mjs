@@ -22,6 +22,8 @@
  *   POST /api/admin/add    {slug,after,text}    — вставить блок после after (-1 — в начало тела)
  *   POST /api/admin/meta   {slug,field,text,expect} — заменить title или lead
  *                            в frontmatter (field: 'title' | 'lead')
+ *   POST /api/admin/draft  {slug,expect}        — переключить draft в frontmatter
+ *                            (expect — текущее значение boolean, защита от гонки)
  *
  * Статья = frontmatter + «пролог» (import/export — не трогаем) + контент-блоки.
  * Блок — кусок исходника между пустыми строками; заголовок и fence-код
@@ -202,6 +204,33 @@ function findMetaLine(lines, field) {
   return null;
 }
 
+/** Текущее значение boolean-поля frontmatter (draft): строки нет = false. */
+function findBoolMeta(lines, field) {
+  return findMetaLine(lines, field)?.value === 'true';
+}
+
+/**
+ * Записать boolean-поле frontmatter (draft): есть строка — заменить её,
+ * нет — добавить после category (или в самый конец frontmatter).
+ */
+function setBoolMeta(lines, field, value) {
+  const line = findMetaLine(lines, field);
+  if (line) {
+    lines[line.index] = `${field}: ${value}`;
+    return;
+  }
+  let closing = -1;
+  for (let i = 1; i < lines.length; i++) {
+    if (lines[i].trim() === '---') {
+      closing = i;
+      break;
+    }
+  }
+  if (closing < 0) return; // frontmatter нет — нечего и писать
+  const category = lines.slice(1, closing).findIndex((l) => /^category:/.test(l));
+  lines.splice(category >= 0 ? category + 2 : closing, 0, `${field}: ${value}`);
+}
+
 /** Словарь импортов MDX: имя переменной → путь импорта. */
 function collectImports(lines) {
   const imports = new Map();
@@ -278,6 +307,8 @@ export function adminApi() {
               const line = findMetaLine(lines, field);
               meta[field] = line ? line.value : null;
             }
+            // текущий draft — для подписи кнопки-переключателя в админ-баре
+            meta.draft = findBoolMeta(lines, 'draft');
             return send(res, 200, { blocks: out, meta });
           }
 
@@ -348,6 +379,16 @@ export function adminApi() {
               lines[line.index] = `${field}: ${quoteYaml(String(body.text ?? ''))}`;
               write();
               return send(res, 200, { ok: true });
+            }
+
+            if (url.pathname === '/api/admin/draft') {
+              const current = findBoolMeta(lines, 'draft');
+              if (current !== Boolean(body.expect)) {
+                return send(res, 409, { error: 'Файл изменился с момента загрузки — обновляю страницу' });
+              }
+              setBoolMeta(lines, 'draft', !current);
+              write();
+              return send(res, 200, { ok: true, draft: !current });
             }
           }
 

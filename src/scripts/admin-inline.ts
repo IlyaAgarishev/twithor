@@ -14,7 +14,8 @@
  *    быстро сослаться на конкретное медиа в переписке;
  *  - заголовок h1 и lead под ним тоже редактируются кликом — правится
  *    frontmatter (title/lead) своего языка;
- *  - админ-панель справа сверху: «+ блок» (в конец статьи).
+ *  - админ-панель справа сверху: тоггл draft (черновик/публикация — правит
+ *    frontmatter через /api/admin/draft) и «+ блок» (в конец статьи).
  *
  * Блоки DOM сопоставляются с блоками исходника по порядку и типу; что не
  * сопоставилось (MDX-пролог, сноски, неожиданные вложенности) — не
@@ -51,14 +52,14 @@ async function init(): Promise<void> {
   const {
     blocks,
     meta,
-  }: { blocks: Block[]; meta: { title: string | null; lead: string | null } } = await res.json();
+  }: { blocks: Block[]; meta: { title: string | null; lead: string | null; draft?: boolean } } = await res.json();
   bind(bodyEl!, blocks);
   // title/lead — только на странице поста, этот скрипт больше нигде не живёт
   const titleEl = document.querySelector<HTMLElement>('.article-title');
   const leadEl = document.querySelector<HTMLElement>('.article-lead');
   if (meta.title && titleEl) attachMeta(titleEl, 'title', meta.title);
   if (meta.lead && leadEl) attachMeta(leadEl, 'lead', meta.lead);
-  addBar(blocks);
+  addBar(blocks, meta.draft);
   addStyles();
 }
 
@@ -248,14 +249,27 @@ function mkBtn(label: string, className: string): HTMLButtonElement {
   return btn;
 }
 
-/** Панель справа сверху: статус и «+ блок». */
-function addBar(blocks: Block[], note?: string): void {
+/** Панель справа сверху: статус, тоггл draft и «+ блок». */
+function addBar(blocks: Block[], draft?: boolean, note?: string): void {
   const bar = document.createElement('div');
   bar.className = 'admin-bar';
 
   const title = document.createElement('span');
   title.textContent = note ?? `Admin · ${slug}`;
   bar.appendChild(title);
+
+  // Тоггл draft: черновик не виден на проде (isPublished), в dev — виден всем.
+  // Кнопка появляется только когда API отдал текущее значение.
+  if (typeof draft === 'boolean') {
+    const draftBtn = mkBtn('', 'admin-bar-btn');
+    const setLabel = (on: boolean) => {
+      draftBtn.textContent = on ? 'черновик: вкл' : 'черновик: выкл';
+      draftBtn.classList.toggle('admin-bar-btn-draft', on);
+    };
+    setLabel(draft);
+    draftBtn.addEventListener('click', () => post('draft', { slug, expect: draft }));
+    bar.appendChild(draftBtn);
+  }
 
   const addBtn = mkBtn('+ блок', 'admin-bar-btn');
   // «после последнего блока» — берём последний РЕДАКТИРУЕМЫЙ блок
@@ -279,7 +293,7 @@ function addBar(blocks: Block[], note?: string): void {
 
 function showBar(note: string): void {
   addStyles();
-  addBar([], note);
+  addBar([], undefined, note);
 }
 
 function addStyles(): void {
@@ -342,6 +356,9 @@ function addStyles(): void {
       background: #1d9bf0; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
     }
     .admin-bar-btn:hover { background: #1a8cd8; }
+    /* черновик активен — предупреждающий цвет: на проде пост скрыт */
+    .admin-bar-btn-draft { background: #ff7a00; }
+    .admin-bar-btn-draft:hover { background: #e06d00; }
   `;
   document.head.appendChild(style);
 }
