@@ -49,7 +49,7 @@ export const ru = {
   about: 'О блоге',
   rules: 'Правила',
   contacts: 'Контакты',
-  privacy: 'Приватность',
+  privacy: 'Конфиденциальность',
   accessibility: 'Доступность',
 
   // Страница «Контакты»

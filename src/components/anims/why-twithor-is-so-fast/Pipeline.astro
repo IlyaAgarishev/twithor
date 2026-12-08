@@ -1,8 +1,8 @@
 ---
 /**
- * Анимация «пайплайн»: билд-чеклист дотягивается до «HTML собран» (Shiki →
- * WebP → шрифты → HTML — ровно пункты из текста раздела), и только после
- * «деплоя» карточки читателей получают готовую страницу с нулём JS.
+ * Анимация «пайплайн»: билд-чеклист astro build дотягивается до «HTML собран»
+ * (Shiki → WebP → шрифты → HTML — ровно пункты из текста раздела), и только
+ * после «деплоя» карточки юзеров получают готовую страницу с нулём JS.
  * Иллюстрация к разделу о билд-времени в посте «Почему Twithor такой быстрый».
  *
  * Ничего не вылетает за пределы сцены: все появления — на месте
@@ -11,10 +11,10 @@
 import Box from '../shared/Box.astro';
 ---
 
-<Box caption="ноутбук пашет один раз на деплое - читатель только красит">
+<Box caption="ноутбук пашет один раз на деплое - браузер юзера только красит">
   <div class="pl-build">
     <div class="pl-head">
-      <b>ноутбук · деплой</b>
+      <b>ноутбук · astro build</b>
       <span class="pl-once">×1</span>
     </div>
     <div class="pl-tasks">
@@ -26,9 +26,9 @@ import Box from '../shared/Box.astro';
   </div>
   <div class="pl-wire"><span>деплой →</span></div>
   <div class="pl-readers">
-    <div class="pl-reader pl-r1">читатель<b>0 ms JS</b></div>
-    <div class="pl-reader pl-r2">читатель<b>0 ms JS</b></div>
-    <div class="pl-reader pl-r3">читатель<b>0 ms JS</b></div>
+    <div class="pl-reader pl-r1">юзер #1<b>0 ms JS</b></div>
+    <div class="pl-reader pl-r2">юзер #2<b>0 ms JS</b></div>
+    <div class="pl-reader pl-r3">юзер #3<b>0 ms JS</b></div>
   </div>
 </Box>
 
