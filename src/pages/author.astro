@@ -10,7 +10,7 @@ import media2 from '../assets/media/media_2.jpg';
 import media3 from '../assets/media/media_3.jpg';
 import media4 from '../assets/media/media_4.jpg';
 import { getCollection } from 'astro:content';
-import { getGithubFollowers } from '../lib/github';
+import { FOLLOWERS_FALLBACK, getGithubFollowers } from '../lib/github';
 import { isPublished } from '../lib/feed';
 import { followersWord, formatFollowers, postsWord } from '../lib/format';
 import { t } from '../lib/i18n';
@@ -18,9 +18,11 @@ import { AUTHOR } from '../config';
 import { POSTS_COLLECTION } from '../lib/content';
 
 // Число подписчиков берём из GitHub API на этапе сборки.
-const followers = await getGithubFollowers();
-const followersCount = followers === null ? null : formatFollowers(followers);
-const followersWordText = followers === null ? t.followers : followersWord(followers);
+// Если API недоступен — рендерим дефолт (FOLLOWERS_FALLBACK), чтобы цифра
+// не прыгала при живом обновлении на клиенте.
+const followers = (await getGithubFollowers()) ?? FOLLOWERS_FALLBACK;
+const followersCount = formatFollowers(followers);
+const followersWordText = followersWord(followers);
 
 // Статьи считаем из коллекции content (src/content/posts) — она же «база данных» статей.
 // Черновики не считаем: их нигде на сайте не видно.
@@ -84,7 +86,7 @@ const postsWordText = postsWord(postsCount);
 
           <p class="profile-stats">
             <span><b>{postsCount}</b> {postsWordText}</span>
-            <span><b data-followers-count>{followersCount ?? '—'}</b> <span data-followers-word>{followersWordText}</span> {t.githubOn} <a class="profile-github" href={AUTHOR.githubUrl} target="_blank" rel="noopener">github</a></span>
+            <span><b data-followers-count>{followersCount}</b> <span data-followers-word>{followersWordText}</span> {t.githubOn} <a class="profile-github" href={AUTHOR.githubUrl} target="_blank" rel="noopener">github</a></span>
           </p>
         </div>
 

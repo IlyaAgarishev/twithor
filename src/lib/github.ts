@@ -10,6 +10,10 @@ const TIMEOUT_MS = 5_000;
 // в dev-режиме страница рендерится на каждый запрос — не дёргаем API каждый раз
 const CACHE_TTL_MS = 10 * 60 * 1_000;
 
+// Дефолт на случай, если API недоступен: страница сразу рендерит это число,
+// и при живом обновлении цифра не «прыгает» с прочерка на реальное значение.
+export const FOLLOWERS_FALLBACK = 600;
+
 type GithubUser = { followers?: unknown };
 
 let cache: { followers: number | null; at: number } | null = null;
