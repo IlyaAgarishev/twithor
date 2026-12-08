@@ -16,15 +16,15 @@ import puppeteer from 'puppeteer';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const URL = process.env.VITALS_URL || 'https://twithor.com/';
+const TARGET_URL = process.env.VITALS_URL || 'https://twithor.com/';
 const RUNS = 3;
 // Для удалённого хоста: Chrome с DoH обрывает соединение - пинаем A-запись напрямую
-const HOST_RESOLVER = URL.startsWith('http://localhost')
+const HOST_RESOLVER = /^http:\/\/(localhost|127\.0\.0\.1|\[::1\])/.test(TARGET_URL)
   ? []
   : [
-      `--host-resolver-rules=MAP ${new URL(URL).host} ${await (async () => {
+      `--host-resolver-rules=MAP ${new URL(TARGET_URL).host} ${await (async () => {
         const dns = await import('node:dns/promises');
-        const records = await dns.resolve4(new URL(URL).host);
+        const records = await dns.resolve4(new URL(TARGET_URL).host);
         return records[0];
       })()}`,
     ];
@@ -55,7 +55,7 @@ const collect = async (browser, mobile) => {
   // соединение с edge иногда сбрасывается - ретраим навигацию свежей вкладкой
   for (let attempt = 1; ; attempt++) {
     try {
-      await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 45_000 });
+      await page.goto(TARGET_URL, { waitUntil: 'domcontentloaded', timeout: 45_000 });
       break;
     } catch (err) {
       console.log(`  attempt ${attempt} failed: ${(err && err.message) || err}`.slice(0, 90));
@@ -139,5 +139,5 @@ console.log('--- raw runs ---');
 console.log(JSON.stringify({ desktop: desktop.runs, mobile: mobile.runs }, null, 2));
 
 const outPath = path.resolve('docs/vitals-measured.json');
-fs.writeFileSync(outPath, JSON.stringify({ measuredAt: new Date().toISOString(), url: URL, desktop, mobile }, null, 2));
+fs.writeFileSync(outPath, JSON.stringify({ measuredAt: new Date().toISOString(), url: TARGET_URL, desktop, mobile }, null, 2));
 console.log(`saved -> ${outPath}`);
