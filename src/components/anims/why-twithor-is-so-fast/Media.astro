@@ -1,0 +1,112 @@
+---
+/**
+ * Анимация «media»: карточка «gif 567 KB» сплющивается и превращается в
+ * «mp4 108 KB» со стрелкой между ними. Иллюстрация к разделу о конвертации
+ * gif → mp4 (npm run video) в посте «Почему Twithor такой быстрый».
+ *
+ * Раскладка «в ряд» живёт на собственном .md-scene, а не на внешнем боксе:
+ * бокс — общая обёртка (shared/Box.astro) и вариантам не принадлежит.
+ */
+import Box from '../shared/Box.astro';
+---
+
+<Box>
+  <div class="md-scene">
+    <div class="md-big">
+      gif<b>567 KB</b>
+    </div>
+    <div class="md-arrow">→</div>
+    <div class="md-small">
+      mp4<b>108 KB</b>
+    </div>
+  </div>
+</Box>
+
+<style>
+  .md-scene {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 22px 18px;
+  }
+
+  .md-big {
+    display: grid;
+    gap: 2px;
+    place-items: center;
+    padding: 16px 26px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-hover);
+    font: 700 15px var(--mono);
+    transform-origin: right center;
+    animation: md-squish 3.6s ease-in-out infinite;
+  }
+
+  .md-small {
+    display: grid;
+    gap: 2px;
+    place-items: center;
+    padding: 16px 26px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    font: 700 15px var(--mono);
+    animation: md-pop 3.6s ease-in-out infinite;
+  }
+
+  .md-big b,
+  .md-small b {
+    font-size: 13px;
+  }
+
+  .md-arrow {
+    font: 800 22px var(--mono);
+    color: var(--muted);
+    animation: md-arrow 3.6s ease-in-out infinite;
+  }
+
+  @keyframes md-arrow {
+    0%,
+    25%,
+    70%,
+    100% {
+      opacity: 0.5;
+      transform: translateX(0);
+    }
+    45% {
+      opacity: 1;
+      transform: translateX(8px);
+    }
+  }
+
+  @keyframes md-squish {
+    0%,
+    25%,
+    70%,
+    100% {
+      transform: scaleX(1) translateX(0);
+      opacity: 1;
+    }
+    45% {
+      transform: scaleX(0.2) translateX(110px);
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes md-pop {
+    0%,
+    50%,
+    100% {
+      background: #fff;
+      box-shadow: none;
+    }
+    60%,
+    78% {
+      background: #e7f9f2;
+      border-color: var(--green);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+</style>

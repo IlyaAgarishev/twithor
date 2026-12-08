@@ -1,0 +1,161 @@
+---
+/**
+ * Анимация «prefetch»: курсор наводится на ссылку — призрак страницы летит
+ * в кэш, и клик отдаёт 0 ms. Иллюстрация к разделу о prefetch в посте
+ * «Почему Twithor такой быстрый».
+ */
+import Box from '../shared/Box.astro';
+---
+
+<Box caption="курсор навёл - страница уже в кэше; клик только красит">
+  <div class="pf-scene">
+    <div class="pf-link">/post/why-twithor-is-so-fast/</div>
+    <div class="pf-line" />
+    <div class="pf-ghost" />
+    <div class="pf-cache">
+      cache<b>hover</b>
+    </div>
+    <div class="pf-zero">0 ms</div>
+  </div>
+</Box>
+
+<style>
+  .pf-scene {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 4px 6px;
+  }
+
+  .pf-link {
+    padding: 9px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    font: 600 12px var(--mono);
+    animation: pf-click 5s infinite;
+  }
+
+  .pf-line {
+    flex: 1;
+    border-top: 2px dashed var(--muted);
+    opacity: 0.6;
+  }
+
+  .pf-cache {
+    position: relative;
+    padding: 9px 14px;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    font: 600 12px var(--mono);
+    animation: pf-cache-glow 5s infinite;
+  }
+
+  .pf-cache b {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    font-size: 10px;
+  }
+
+  .pf-ghost {
+    position: absolute;
+    top: 22px;
+    left: 28%;
+    width: 34px;
+    height: 24px;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent-soft);
+    opacity: 0;
+    animation: pf-fly 5s ease-in-out infinite;
+  }
+
+  .pf-zero {
+    position: absolute;
+    right: 10px;
+    bottom: -4px;
+    padding: 2px 8px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    background: var(--green);
+    box-shadow: 2px 2px 0 var(--border);
+    font: 800 12px var(--mono);
+    color: #fff;
+    opacity: 0;
+    animation: pf-zero-pop 5s infinite;
+  }
+
+  @keyframes pf-fly {
+    0%,
+    34% {
+      left: 28%;
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    40% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    64% {
+      left: 82%;
+      opacity: 1;
+      transform: scale(0.85);
+    }
+    72%,
+    100% {
+      left: 84%;
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  @keyframes pf-cache-glow {
+    0%,
+    60%,
+    100% {
+      border-color: var(--border);
+      background: var(--bg);
+    }
+    70%,
+    90% {
+      border-color: var(--green);
+      background: #e7f9f2;
+    }
+  }
+
+  @keyframes pf-click {
+    0%,
+    74%,
+    100% {
+      background: var(--surface);
+    }
+    78%,
+    86% {
+      background: var(--accent-soft);
+      transform: scale(0.97);
+    }
+  }
+
+  @keyframes pf-zero-pop {
+    0%,
+    86%,
+    100% {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    90% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .pf-link {
+      font-size: 10px;
+    }
+  }
+</style>

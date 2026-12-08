@@ -1,6 +1,13 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+// Dev-only админ-API: правка текста статей инплейс со страницы поста.
+// apply: 'serve' — в prod-сборку не попадает, на проде роутов не существует.
+import { adminApi } from './scripts/admin-api.mjs';
+// Гард от EPERM-гонки двух параллельных dev-серверов за общий .astro-стор
+import { patchContentStoreGuard } from './scripts/content-store-guard.mjs';
+
+patchContentStoreGuard();
 
 // Язык сборки: PUBLIC_LANG=ru → сборка для twithor.ru (русский интерфейс),
 // иначе дефолт en → twithor.com. Один код, два билда.
@@ -16,6 +23,7 @@ export default defineConfig({
     define: {
       'import.meta.env.PUBLIC_LANG': JSON.stringify(lang),
     },
+    plugins: [adminApi()],
   },
   // Предзагрузка страниц: курсор навёл / ссылка во вьюпорте — HTML уже тянется.
   // Сайт статический, prefetch стоит ~1KB, а переходы становятся мгновенными.

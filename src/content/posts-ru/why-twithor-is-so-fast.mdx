@@ -1,6 +1,6 @@
 ---
-title: "Почему Twithor такой быстрый?"
-lead: "Неудобное признание: этот блог выглядит как соцсеть, но весь его JavaScript весит меньше одной кнопки на React. Рассказываю, куда я дел фреймворк и почему клик на сайте опаздывает."
+title: "Почему Twithor такой быстрый ?"
+lead: "Этот блог выглядит как соцсеть, но весь его JavaScript весит меньше одной кнопки на React. Рассказываю, куда я дел фреймворк."
 pubDate: 2026-12-08
 category: "Разработка"
 draft: true
@@ -11,8 +11,14 @@ snippet:
     image: "../../assets/video/thor_poster.webp"
     alt: "Тор сжимает молнию, как я сжимаю JavaScript"
 ---
-import ArticleAnim from '../../components/ArticleAnim.astro';
 import AnimatedVideo from '../../components/AnimatedVideo.astro';
+// Анимации этого поста: каждая — отдельный компонент рядом с постом,
+// общая рамка (Box) внутри них, всё чисто на CSS
+import WeightAnim from '../../components/anims/why-twithor-is-so-fast/Weight.astro';
+import PipelineAnim from '../../components/anims/why-twithor-is-so-fast/Pipeline.astro';
+import PrefetchAnim from '../../components/anims/why-twithor-is-so-fast/Prefetch.astro';
+import MediaAnim from '../../components/anims/why-twithor-is-so-fast/Media.astro';
+import CacheAnim from '../../components/anims/why-twithor-is-so-fast/Cache.astro';
 import thorVideo from '../../assets/video/thor.mp4';
 import thorPoster from '../../assets/video/thor_poster.webp';
 
@@ -21,13 +27,13 @@ import thorPoster from '../../assets/video/thor_poster.webp';
   <figcaption>:D</figcaption>
 </figure>
 
-Сначала неудобное признание. Twithor - это «социальная сеть»: лента, карточки, закладки, шеринг, модалки, лайтбокс. Весь JavaScript, который скачивает браузер на любой странице, - **6.6 KB в gzip**. Для масштаба: одна кнопка «написать автору» на React когда-то тащила за собой ~66 KB.
+Twithor - это лента, карточки, закладки, шеринг, модалки, лайтбокс. Весь JavaScript, который скачивает браузер на любой странице, - **6.6 KB в gzip**. Для масштаба: одна кнопка «написать автору» на React когда-то тащила за собой ~66 KB.
 
-Я не гений оптимизации. Я просто однажды спросил себя: «А за что, собственно, я плачу этими 66 KB?»
+Я просто однажды спросил себя: «А за что, собственно, я плачу этими 66 KB?»
 
 ## Секрет без секрета: здесь нет фреймворка
 
-<ArticleAnim kind="weight" />
+<WeightAnim />
 
 React в проекте был. Я его выпилил - и сайт не изменился. Ни один читатель не заметил пропажу виртуального DOM, потому что ему нечего было делать в блоге из статей.
 
@@ -35,7 +41,7 @@ React в проекте был. Я его выпилил - и сайт не из
 
 ## Вся дорогая работа случается до читателя
 
-<ArticleAnim kind="pipeline" />
+<PipelineAnim />
 
 Посмотрите, кто на самом деле пашет в этой схеме: мой ноутбук, ровно один раз, на билде. Он подсвечивает код, жмёт картинки в WebP, конвертирует гифки в mp4, рисует OG-карточки. Читателю отгружается готовый HTML - его устройство не считает, оно красит.
 
@@ -43,7 +49,7 @@ React в проекте был. Я его выпилил - и сайт не из
 
 ## Клик опаздывает
 
-<ArticleAnim kind="prefetch" />
+<PrefetchAnim />
 
 Каждая ссылка prefetch'ится на hover - это ~1 KB конфигурации в Astro. Курсор ещё едет к ссылке, а следующая страница уже летит в кэш. К моменту клика ждать нечего: клик - формальность, осталось только отрисовать.
 
@@ -51,7 +57,7 @@ React в проекте был. Я его выпилил - и сайт не из
 
 ## Гифки, которые не гифки
 
-<ArticleAnim kind="media" />
+<MediaAnim />
 
 Анимированный GIF жмёт каждый кадр отдельно - как будто кадры друг о друга не знают. H.264 жмёт межкадрово: хранит только дельту между кадрами. Поэтому каждая «гифка» на сайте - это mp4 с атрибутами `autoplay muted loop playsinline`, и браузер играет его сам, без единого скрипта.
 
@@ -61,7 +67,7 @@ React в проекте был. Я его выпилил - и сайт не из
 
 ## Второй визит стоит почти ноль
 
-<ArticleAnim kind="cache" />
+<CacheAnim />
 
 Все ассеты уезжают с хэшем в имени файла и кэшируются на год с `immutable`. Поменялся файл - поменялся URL - кэшу нечего проверять. HTML, наоборот, `must-revalidate`: новый пост виден читателю сразу после деплоя.
 

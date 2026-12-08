@@ -1,0 +1,81 @@
+---
+/**
+ * Анимация «cache»: контракт доставки — файл с хэшем (`app.a91f4c.webp`)
+ * с immutable-кэшем на год против HTML, который всегда свежий.
+ * Иллюстрация к разделу о кэшировании в посте «Почему Twithor такой быстрый».
+ */
+import Box from '../shared/Box.astro';
+---
+
+<Box caption="хэш в имени файла = кэшу нечего перепроверять; HTML всегда свежий">
+  <div class="cs-row">
+    <span class="cs-file">
+      /_astro/app.<i>a91f4c</i>.webp
+    </span>
+    <span class="cs-chip cs-good">immutable · 1 год</span>
+  </div>
+  <div class="cs-row">
+    <span class="cs-file">/post/why-twithor-is-so-fast/</span>
+    <span class="cs-chip">must-revalidate</span>
+    <span class="cs-chip cs-blue">новое - сразу</span>
+  </div>
+</Box>
+
+<style>
+  .cs-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .cs-file {
+    font: 600 12.5px var(--mono);
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  .cs-file i {
+    font-style: normal;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .cs-chip {
+    margin-left: auto;
+    padding: 4px 10px;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    font: 700 11px var(--mono);
+    white-space: nowrap;
+  }
+
+  .cs-good {
+    background: #e7f9f2;
+    border-color: var(--green);
+    color: var(--green);
+    animation: cs-pulse 2.8s ease-in-out infinite;
+  }
+
+  .cs-blue {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  @keyframes cs-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(0, 186, 124, 0);
+    }
+    50% {
+      box-shadow: 0 0 0 4px rgba(0, 186, 124, 0.18);
+    }
+  }
+</style>

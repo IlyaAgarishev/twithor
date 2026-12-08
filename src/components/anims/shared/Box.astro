@@ -1,0 +1,50 @@
+---
+/**
+ * Общая рамка статьевых CSS-анимаций: бокс с рамкой + подпись снизу.
+ * Заменяет базовые .anim / .anim-cap из старого ArticleAnim.astro: теперь
+ * каждая анимация поста лежит в src/components/anims/<slug>/<Anim>.astro
+ * (содержимое поста живёт рядом с постом), а визуальная «упаковка» — общая.
+ *
+ * Сюда же переехал guard prefers-reduced-motion: он должен глушить анимации
+ * вложенного содержимого, а то содержимое отрендерено из соседнего
+ * компонента (слоты не наследуют scoped-стили Box), поэтому без :global()
+ * правило до keyframes вариантов не дотянулось бы.
+ */
+interface Props {
+  caption?: string;
+}
+
+const { caption } = Astro.props;
+---
+
+<div class="anim">
+  <slot />
+  {caption && <div class="anim-cap">{caption}</div>}
+</div>
+
+<style>
+  .anim {
+    position: relative;
+    margin: 22px 0;
+    padding: 16px 18px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .anim-cap {
+    margin-top: 12px;
+    font: 500 11px var(--mono);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim :global(*) {
+      animation: none !important;
+    }
+  }
+</style>

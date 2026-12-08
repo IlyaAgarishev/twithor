@@ -98,6 +98,14 @@ const shareLinks = buildShareLinks(new URL(`/post/${post.id}/`, Astro.site), pos
 
   <SiteFooter />
 
+  {/* DEV-ONLY: инплейс-редактор текста статьи (правит MDX через /api/admin).
+      Astro хойстит script-теги в бандл, не вырезая по условию, поэтому тег
+      вставлен сырым через set:html: на проде (DEV === false) его нет ни в
+      HTML, ни в бандле. В dev файл /src/scripts/admin-inline.ts отдаёт сам Vite. */}
+  {import.meta.env.DEV && (
+    <Fragment set:html={'<script type="module" src="/src/scripts/admin-inline.ts"></script>'} />
+  )}
+
   <script>
     import { copyToClipboard, flashLabel } from '../../scripts/clipboard';
     import { initOverlayClose } from '../../scripts/overlay';

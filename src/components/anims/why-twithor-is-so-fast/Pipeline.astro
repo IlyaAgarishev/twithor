@@ -1,0 +1,86 @@
+---
+/**
+ * Анимация «пайплайн»: работа уезжает по дорожке MDX → astro build → CDN →
+ * браузер, и читателю остаётся только «раскрасить» байты. Иллюстрация к
+ * разделу о билд-времени в посте «Почему Twithor такой быстрый».
+ */
+import Box from '../shared/Box.astro';
+---
+
+<Box caption="вся дорогая работа - на билде; дальше байты уже готовые">
+  <div class="pl-track">
+    <div class="pl-stage">
+      <b>MDX</b>
+      <span>контент</span>
+    </div>
+    <div class="pl-stage">
+      <b>astro build</b>
+      <span>билд</span>
+    </div>
+    <div class="pl-stage">
+      <b>edge</b>
+      <span>CDN</span>
+    </div>
+    <div class="pl-stage">
+      <b>браузер</b>
+      <span>красит</span>
+    </div>
+  </div>
+</Box>
+
+<style>
+  .pl-track {
+    display: flex;
+    gap: 8px;
+  }
+
+  .pl-stage {
+    flex: 1;
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    animation: pl-pulse 4.8s infinite;
+  }
+
+  .pl-stage b {
+    font: 700 12px var(--mono);
+  }
+
+  .pl-stage span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .pl-stage:nth-child(2) {
+    animation-delay: 1.2s;
+  }
+
+  .pl-stage:nth-child(3) {
+    animation-delay: 2.4s;
+  }
+
+  .pl-stage:nth-child(4) {
+    animation-delay: 3.6s;
+  }
+
+  @keyframes pl-pulse {
+    0%,
+    12%,
+    100% {
+      background: var(--surface);
+    }
+    5% {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .pl-stage b {
+      font-size: 10px;
+    }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+/**
+ * Анимация «вес»: столбик React (66 KB за одну кнопку) растёт против
+ * столбика всего сайта (6.6 KB). Иллюстрация к разделу о размере бандла
+ * в посте «Почему Twithor такой быстрый». Чистый CSS, зацикленная,
+ * контент специфичен для этого поста — поэтому лежит в его папке.
+ */
+import Box from '../shared/Box.astro';
+---
+
+<Box caption="одна кнопка фреймворка весила в 10 раз больше всего сайта">
+  <div class="wt-row">
+    <span class="wt-bar wt-react" />
+    <span class="wt-label">React + react-dom - 66 KB за одну кнопку</span>
+  </div>
+  <div class="wt-row">
+    <span class="wt-bar wt-ours" />
+    <span class="wt-label">весь Twithor, целиком - 6.6 KB</span>
+  </div>
+</Box>
+
+<style>
+  .wt-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 9px 0;
+  }
+
+  .wt-bar {
+    height: 24px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    transform-origin: left center;
+  }
+
+  .wt-react {
+    width: 78%;
+    background: var(--red);
+    animation: wt-grow 4s ease-in-out infinite;
+  }
+
+  .wt-ours {
+    width: 9%;
+    background: var(--green);
+    animation: wt-grow 4s ease-in-out infinite;
+  }
+
+  @keyframes wt-grow {
+    0% {
+      transform: scaleX(0);
+    }
+    30%,
+    85% {
+      transform: scaleX(1);
+    }
+    100% {
+      transform: scaleX(0);
+    }
+  }
+
+  .wt-label {
+    font: 600 12px var(--mono);
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 700px) {
+    .wt-label {
+      font-size: 10px;
+    }
+  }
+</style>
