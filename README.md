@@ -8,6 +8,8 @@ receives finished HTML and almost no JavaScript. No framework, no hydration,
 no virtual DOM, no rehydration waterfall - just bytes, ready the moment they
 arrive.
 
+![Twithor](docs/gif/trade-offs.webp)
+
 ![Twithor home feed](docs/png/home.png)
 
 ## Why Twithor is sooo cool ?
