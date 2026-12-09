@@ -2096,7 +2096,8 @@ a.avatar:hover {
   padding: 2px 5px;
   border: 1px solid var(--border);
   border-radius: 5px;
-  background: var(--surface-hover);
+  background: #fff;
+  color: #000;
   font-family: var(--mono);
   font-size: 0.86em;
 }
@@ -2124,6 +2125,36 @@ a.avatar:hover {
 
 .article-figure {
   margin: 26px 0;
+}
+
+/* Картинки статьи кликабельны: зум-курсор и лайтбокс (открывает скрипт
+   на странице поста: оверлей на весь экран с затемнением) */
+.article-body .article-figure img {
+  cursor: zoom-in;
+}
+
+.article-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* ниже админ-бара (9999), выше контента */
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 92%);
+  cursor: zoom-out;
+}
+
+.article-lightbox[hidden] {
+  display: none;
+}
+
+.article-lightbox img {
+  max-width: 92vw;
+  max-height: 90vh;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 50%);
 }
 
 .article-figure img,

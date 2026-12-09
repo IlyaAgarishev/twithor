@@ -245,19 +245,20 @@ import Box from '../shared/Box.astro';
   }
 
   @media (max-width: 700px) {
+    /* тайтл над дорожкой, дорожка — на всю ширину: текст в полосах виден весь */
     .pf-lane {
-      grid-template-columns: 78px 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .pf-name {
+      place-items: start;
     }
     .pf-click {
-      left: calc(88px + (100% - 88px) * 0.52);
+      left: 52%;
     }
     .pf-bar i,
     .pf-name {
       font-size: 9.5px;
-    }
-    .pf-chip-cache {
-      display: none; /* на узких экранах чип «0 ms» справа важнее */
     }
   }
 </style>

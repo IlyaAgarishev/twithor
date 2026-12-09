@@ -4,31 +4,40 @@ lead: "Этот блог выглядит как соцсеть, но весь �
 pubDate: 2026-12-08
 category: "Разработка"
 draft: false
+trend: true
 snippet:
-  text: "Вся «социальная сеть» - лента, закладки, модалки, лайтбокс - за 6.7 KB JavaScript в gzip. Это меньше одной кнопки на React. Показываю, как это устроено."
+  text: "Весь блог - лента, закладки, модалки - за 6.7 KB JavaScript в gzip. Это меньше одной кнопки на React... Давай разберемся как !"
   media:
     type: image
     image: "../../assets/video/thor_poster.webp"
     alt: "Тор сжимает молнию, как я сжимаю JavaScript"
 ---
-import AnimatedVideo from '../../components/AnimatedVideo.astro';
+
+import AnimatedVideo from "../../components/AnimatedVideo.astro";
 // Анимации этого поста: каждая — отдельный компонент рядом с постом,
 // общая рамка (Box) внутри них, всё чисто на CSS
-import WeightAnim from '../../components/anims/why-twithor-is-so-fast/Weight.astro';
-import FontTable from '../../components/anims/why-twithor-is-so-fast/FontTable.astro';
-import PipelineAnim from '../../components/anims/why-twithor-is-so-fast/Pipeline.astro';
-import PrefetchAnim from '../../components/anims/why-twithor-is-so-fast/Prefetch.astro';
-import MediaAnim from '../../components/anims/why-twithor-is-so-fast/Media.astro';
-import CacheAnim from '../../components/anims/why-twithor-is-so-fast/Cache.astro';
-import thorVideo from '../../assets/video/thor.mp4';
-import thorPoster from '../../assets/video/thor_poster.webp';
+import WeightAnim from "../../components/anims/why-twithor-is-so-fast/Weight.astro";
+import FontTable from "../../components/anims/why-twithor-is-so-fast/FontTable.astro";
+import PipelineAnim from "../../components/anims/why-twithor-is-so-fast/Pipeline.astro";
+import PrefetchAnim from "../../components/anims/why-twithor-is-so-fast/Prefetch.astro";
+import MediaAnim from "../../components/anims/why-twithor-is-so-fast/Media.astro";
+import CacheAnim from "../../components/anims/why-twithor-is-so-fast/Cache.astro";
+import thorVideo from "../../assets/video/thor.mp4";
+import thorPoster from "../../assets/video/thor_poster.webp";
 // Скриншоты Network с локального прод-билда (снимаются скриптом
 // scripts/network-waterfall.mjs: реальный CDP-трейс, отрендеренный в PNG)
-import waterfall from '../../assets/media/network-waterfall.webp';
-import waterfallRepeat from '../../assets/media/network-waterfall-repeat.webp';
+import waterfall from "../../assets/media/network-waterfall.webp";
+import waterfallRepeat from "../../assets/media/network-waterfall-repeat.webp";
 
 <figure class="article-figure" style="max-width: 520px;">
-  <AnimatedVideo src={thorVideo} poster={thorPoster} width={thorPoster.width} height={thorPoster.height} alt="Тор сжимает молнию" eager />
+  <AnimatedVideo
+    src={thorVideo}
+    poster={thorPoster}
+    width={thorPoster.width}
+    height={thorPoster.height}
+    alt="Тор сжимает молнию"
+    eager
+  />
   <figcaption>:D</figcaption>
 </figure>
 
@@ -53,7 +62,7 @@ import waterfallRepeat from '../../assets/media/network-waterfall-repeat.webp';
 ```json
 {
   "desktop": { "ttfb": 2, "fcp": 264, "lcp": 264, "cls": 0 },
-  "mobile":  { "ttfb": 150, "fcp": 932, "lcp": 932, "cls": 0 }
+  "mobile": { "ttfb": 150, "fcp": 932, "lcp": 932, "cls": 0 }
 }
 ```
 
@@ -74,8 +83,19 @@ CLS - ноль: ни один элемент не прыгает, потому �
 Вот настоящий Network-waterfall первого захода на эту страницу (локальный прод-билд с продовыми заголовками кэша; снимок сделан скриптом через CDP - те же данные, что показывает Chrome DevTools):
 
 <figure class="article-figure">
-  <img src={waterfall.src} width={waterfall.width} height={waterfall.height} alt="Network-waterfall первого захода: HTML, шрифты, JS-чанки и видео" loading="lazy" />
-  <figcaption>Первый заход: 20 запросов, 249 KB на проводе. Разбор: шрифты - 4 переменных файла (118 KB), видео Тора - 86 KB, HTML - 12 KB, CSS - 8.5 KB, картинки (лого и постер) - 18 KB, весь JavaScript - 7 KB на проводе (4.2 KB сжатого кода + заголовки запросов).</figcaption>
+  <img
+    src={waterfall.src}
+    width={waterfall.width}
+    height={waterfall.height}
+    alt="Network-waterfall первого захода: HTML, шрифты, JS-чанки и видео"
+    loading="lazy"
+  />
+  <figcaption>
+    Первый заход: 20 запросов, 249 KB на проводе. Разбор: шрифты - 4 переменных
+    файла (118 KB), видео Тора - 86 KB, HTML - 12 KB, CSS - 8.5 KB, картинки
+    (лого и постер) - 18 KB, весь JavaScript - 7 KB на проводе (4.2 KB сжатого
+    кода + заголовки запросов).
+  </figcaption>
 </figure>
 
 А вот что после сборки лежит на диске - весь клиентский JavaScript сайта целиком (имена чанков Astro сокращены для читаемости, размеры настоящие):
@@ -146,8 +166,17 @@ dist/
 «Почти ноль» - это буквально один запрос. Вот Network той же страницы на повторном визите (локальный прод-билд с продовыми заголовками кэша): HTML сверил свой ETag (304 на 230 байт), а всё остальное - шрифты, стили, скрипты, видео - отдал дисковый кэш без единого обращения к сети:
 
 <figure class="article-figure">
-  <img src={waterfallRepeat.src} width={waterfallRepeat.width} height={waterfallRepeat.height} alt="Network повторного визита: один запрос на 230 байт" loading="lazy" />
-  <figcaption>Повторный визит: 1 запрос на 230 B (ревалидация HTML), DOMContentLoaded за 22 ms.</figcaption>
+  <img
+    src={waterfallRepeat.src}
+    width={waterfallRepeat.width}
+    height={waterfallRepeat.height}
+    alt="Network повторного визита: один запрос на 230 байт"
+    loading="lazy"
+  />
+  <figcaption>
+    Повторный визит: 1 запрос на 230 B (ревалидация HTML), DOMContentLoaded за
+    22 ms.
+  </figcaption>
 </figure>
 
 ## Почему нет CDN

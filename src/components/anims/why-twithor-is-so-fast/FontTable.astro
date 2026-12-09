@@ -65,7 +65,8 @@ const rows = [
 
 <style>
   .ft-wrap {
-    overflow-x: auto;
+    /* без overflow: тень 3D обрезается скролл-контейнером; перенос текста
+       уже работает, так что горизонтальный скролл не нужен */
   }
 
   .ft-table {
@@ -155,13 +156,14 @@ const rows = [
 
   @media (max-width: 700px) {
     .ft-table {
+      min-width: 0;
       font-size: 11px;
-      min-width: 480px;
     }
 
     .ft-table th,
     .ft-table td {
       padding: 8px 10px;
+      overflow-wrap: anywhere;
     }
   }
 </style>

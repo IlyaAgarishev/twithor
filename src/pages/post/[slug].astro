@@ -108,8 +108,36 @@ const shareLinks = buildShareLinks(new URL(`/post/${post.id}/`, Astro.site), pos
 
   <script>
     import { copyToClipboard, flashLabel } from '../../scripts/clipboard';
-    import { initOverlayClose } from '../../scripts/overlay';
+    import { initOverlayClose, lockBodyScroll, unlockBodyScroll } from '../../scripts/overlay';
     import { t } from '../../lib/i18n';
+
+    // Лайтбокс картинок статьи: клик — на весь экран (фон затемнён),
+    // закрытие — клик по оверлею или Esc
+    const lbOverlay = document.createElement('div');
+    lbOverlay.className = 'article-lightbox';
+    lbOverlay.hidden = true;
+    const lbImg = document.createElement('img');
+    lbOverlay.appendChild(lbImg);
+    document.body.appendChild(lbOverlay);
+
+    document.querySelectorAll<HTMLImageElement>('.article-body .article-figure img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt;
+        lbOverlay.hidden = false;
+        lockBodyScroll();
+      });
+    });
+
+    const closeLightbox = () => {
+      lbOverlay.hidden = true;
+      unlockBodyScroll();
+    };
+
+    lbOverlay.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !lbOverlay.hidden) closeLightbox();
+    });
 
     // «Поделиться»: тоггл поповера свой, закрытие по Esc/клику мимо/скроллу -
     // общие сигналы из scripts/overlay.ts
