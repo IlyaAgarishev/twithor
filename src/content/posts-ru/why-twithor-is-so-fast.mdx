@@ -18,6 +18,7 @@ import AnimatedVideo from "../../components/AnimatedVideo.astro";
 // общая рамка (Box) внутри них, всё чисто на CSS
 import WeightAnim from "../../components/anims/why-twithor-is-so-fast/Weight.astro";
 import FontTable from "../../components/anims/why-twithor-is-so-fast/FontTable.astro";
+import Vitals from "../../components/anims/why-twithor-is-so-fast/Vitals.astro";
 import PipelineAnim from "../../components/anims/why-twithor-is-so-fast/Pipeline.astro";
 import PrefetchAnim from "../../components/anims/why-twithor-is-so-fast/Prefetch.astro";
 import MediaAnim from "../../components/anims/why-twithor-is-so-fast/Media.astro";
@@ -57,14 +58,9 @@ import waterfallRepeat from "../../assets/media/network-waterfall-repeat.webp";
 - **Нативные возможности браузера**: лайтбокс работает на CSS `scroll-snap`, а вместо тяжелых анимаций используются обычные `<video>` без звука.
 - **Никакого общего стейта**: модули (закладки, модалки, копирование кода) изолированы друг от друга.
 
-На прод-билде это даёт 0 ms Total Blocking Time. Вот лабораторный замер этой самой статьи (медиана трёх прогонов в headless Chrome, mobile - эмуляция Moto G Power с троттлингом CPU x4 и Fast 3G):
+На прод-билде это даёт 0 ms Total Blocking Time:
 
-```json
-{
-  "desktop": { "ttfb": 2, "fcp": 264, "lcp": 264, "cls": 0 },
-  "mobile": { "ttfb": 150, "fcp": 932, "lcp": 932, "cls": 0 }
-}
-```
+<Vitals figcaption="Лабораторный замер этой самой статьи: медиана трёх прогонов в headless Chrome; mobile - эмуляция Moto G Power с троттлингом CPU x4 и Fast 3G." />
 
 CLS - ноль: ни один элемент не прыгает, потому что текст рендерится сразу с предзагруженными шрифтами. Чтобы случайно не затащить в проект тяжелую зависимость в будущем, в CI стоит жесткий лимит: если бандл перевалит за 8 KB в gzip, сборка просто упадет.
 

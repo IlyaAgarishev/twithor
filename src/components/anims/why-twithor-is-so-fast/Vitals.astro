@@ -1,0 +1,137 @@
+---
+/**
+ * WEB VITALS: большие цифры лабораторного замера (desktop / mobile) вместо
+ * JSON-кода. Стиль статейных анимаций: белый фон, чёрные рамки 2px,
+ * жёсткая тень, минимум текста — название метрики + крупное значение.
+ *
+ * figcaption прокидывается из MDX пропсом: тексты подписей правятся в статье,
+ * а не в компоненте (в dev правятся инплейс через /api/admin).
+ */
+interface Props {
+  figcaption?: string;
+}
+
+const { figcaption } = Astro.props;
+
+const groups = [
+  {
+    label: 'Desktop · 1280×800',
+    color: '#e87100',
+    metrics: [
+      { name: 'TTFB', value: '2 ms' },
+      { name: 'LCP', value: '264 ms' },
+      { name: 'CLS', value: '0' },
+    ],
+  },
+  {
+    label: 'Mobile · 4x CPU + Fast 3G',
+    color: '#a72131',
+    metrics: [
+      { name: 'TTFB', value: '150 ms' },
+      { name: 'LCP', value: '932 ms' },
+      { name: 'CLS', value: '0' },
+    ],
+  },
+];
+---
+
+<figure class="article-figure">
+  <div class="vt-wrap">
+    <div class="vt-head">Web Vitals</div>
+    {groups.map((g) => (
+      <div class="vt-group">
+        <div class="vt-label" style={`color:${g.color}`}>{g.label}</div>
+        <div class="vt-metrics">
+          {g.metrics.map((m) => (
+            <div class="vt-metric">
+              <span class="vt-name">{m.name}</span>
+              <b class="vt-value">{m.value}</b>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  {figcaption && <figcaption>{figcaption}</figcaption>}
+</figure>
+
+<style>
+  .vt-wrap {
+    border: 2px solid #000;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 6px 6px 0 #000;
+  }
+
+  .vt-head {
+    padding: 10px 16px;
+    background: #000;
+    color: #fff;
+    font: 700 12px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .vt-group {
+    padding: 14px 16px 16px;
+  }
+
+  .vt-group + .vt-group {
+    border-top: 2px solid #000;
+  }
+
+  .vt-label {
+    font: 700 11px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .vt-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .vt-metric {
+    display: grid;
+    gap: 4px;
+    place-items: center;
+    padding: 12px 8px;
+    border: 2px solid #000;
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .vt-name {
+    font: 800 13px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text);
+  }
+
+  .vt-value {
+    font: 800 34px var(--mono);
+    letter-spacing: -1px;
+    color: #000;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 700px) {
+    .vt-metrics {
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .vt-metric {
+      padding: 10px 4px;
+    }
+    .vt-value {
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+    .vt-name {
+      font-size: 10px;
+    }
+  }
+</style>
