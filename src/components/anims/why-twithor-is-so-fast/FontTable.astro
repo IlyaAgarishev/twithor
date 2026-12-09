@@ -3,10 +3,19 @@
  * Таблица «шрифты: было/стало» для поста «Почему Twithor такой быстрый».
  * Нео-брутализм сайта: чёрные рамки, жёсткие тени, градиент #F59336 → #A72131.
  * Бары — доля от самого тяжёлого профиля (171.9 KB = 100%), чистый CSS.
+ *
+ * figcaption прокидывается из MDX пропсом: тексты подписей правятся в статье,
+ * а не в компоненте (в dev правятся инплейс через /api/admin).
  */
+interface Props {
+  figcaption?: string;
+}
+
+const { figcaption } = Astro.props;
+
 const rows = [
   {
-    page: 'статья «почему быстрый»',
+    page: 'Почему Twithor такой быстрый ?',
     was: { kb: '171.9 KB', files: '12 файлов', bar: 100 },
     now: { kb: '118.3 KB', files: '4 файла', bar: 69 },
     win: '−31%',
@@ -17,22 +26,17 @@ const rows = [
     now: { kb: '67 KB', files: '2 файла', bar: 39 },
     win: '−57%',
   },
-  {
-    page: 'страница без кода',
-    was: { kb: '~157 KB', files: '10 файлов', bar: 91 },
-    now: { kb: '67 KB', files: '2 файла', bar: 39 },
-    win: '−57%',
-  },
 ];
 ---
 
-<div class="ft-wrap">
-  <table class="ft-table">
+<figure class="article-figure">
+  <div class="ft-wrap">
+    <table class="ft-table">
     <thead>
       <tr>
         <th>страница</th>
-        <th>было · статичные веса</th>
-        <th>стало · variable</th>
+        <th>было</th>
+        <th>стало</th>
         <th>выигрыш</th>
       </tr>
     </thead>
@@ -55,11 +59,12 @@ const rows = [
       ))}
     </tbody>
   </table>
-</div>
+  </div>
+  {figcaption && <figcaption>{figcaption}</figcaption>}
+</figure>
 
 <style>
   .ft-wrap {
-    margin: 20px 0 24px;
     overflow-x: auto;
   }
 
@@ -141,7 +146,7 @@ const rows = [
     padding: 4px 11px;
     border: 2px solid #000;
     border-radius: 999px;
-    background: linear-gradient(135deg, #f59336, #a72131);
+    background: #000;
     color: #fff;
     font: 800 12px var(--mono);
     box-shadow: 3px 3px 0 #000;

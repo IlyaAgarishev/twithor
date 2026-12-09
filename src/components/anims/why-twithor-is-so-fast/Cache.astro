@@ -16,7 +16,6 @@ import Box from '../shared/Box.astro';
   </div>
   <div class="cs-row">
     <span class="cs-file">/post/why-twithor-is-so-fast/</span>
-    <span class="cs-chip">must-revalidate</span>
     <span class="cs-chip cs-blue">новое - сразу</span>
   </div>
 </Box>
@@ -42,7 +41,7 @@ import Box from '../shared/Box.astro';
 
   .cs-file i {
     font-style: normal;
-    color: var(--accent);
+    color: #f59336;
     font-weight: 700;
   }
 
@@ -57,25 +56,25 @@ import Box from '../shared/Box.astro';
   }
 
   .cs-good {
-    background: #e7f9f2;
-    border-color: var(--green);
-    color: var(--green);
+    background: #fdeede;
+    border-color: #f59336;
+    color: #f59336;
     animation: cs-pulse 2.8s ease-in-out infinite;
   }
 
   .cs-blue {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent);
+    background: #f9e5e8;
+    border-color: #a72131;
+    color: #a72131;
   }
 
   @keyframes cs-pulse {
     0%,
     100% {
-      box-shadow: 0 0 0 0 rgba(0, 186, 124, 0);
+      box-shadow: 0 0 0 0 rgba(245, 147, 54, 0);
     }
     50% {
-      box-shadow: 0 0 0 4px rgba(0, 186, 124, 0.18);
+      box-shadow: 0 0 0 4px rgba(245, 147, 54, 0.18);
     }
   }
 </style>

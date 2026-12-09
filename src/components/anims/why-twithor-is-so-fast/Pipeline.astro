@@ -1,39 +1,58 @@
 ---
 /**
- * Анимация «пайплайн»: билд-чеклист astro build дотягивается до «HTML собран»
- * (Shiki → WebP → шрифты → HTML — ровно пункты из текста раздела), и только
- * после «деплоя» карточки юзеров получают готовую страницу с нулём JS.
- * Иллюстрация к разделу о билд-времени в посте «Почему Twithor такой быстрый».
+ * Анимация «пайплайн»: чипы задач astro build подсвечиваются по очереди
+ * (ffmpeg → Astro sharp → Shiki → pre-rendered HTML), затем зелёная
+ * кнопка «деплой» с бегущим пунктиром, и карточки юзеров получают готовую
+ * страницу с нулём JS. Иллюстрация к разделу о билд-времени в посте
+ * «Почему Twithor такой быстрый».
  *
  * Ничего не вылетает за пределы сцены: все появления — на месте
- * (чек в клетке, подсветка карточек), цикл 7.2s, чистый CSS.
+ * (подсветка чипов, кнопки, карточек), цикл 7.2s, чистый CSS.
+ *
+ * figcaption прокидывается из MDX пропсом: тексты подписей правятся в статье,
+ * а не в компоненте (в dev правятся инплейс через /api/admin).
  */
 import Box from '../shared/Box.astro';
+
+interface Props {
+  figcaption?: string;
+}
+
+const { figcaption } = Astro.props;
 ---
 
-<Box caption="ноутбук пашет один раз на деплое - браузер юзера только красит">
-  <div class="pl-build">
-    <div class="pl-head">
-      <b>ноутбук · astro build</b>
-      <span class="pl-once">×1</span>
+<figure class="article-figure">
+  <Box caption="ноутбук пашет один раз на деплое - браузер юзера только красит pre-rendered HTML">
+    <div class="pl-build">
+      <div class="pl-head">
+        <b>💻 ноутбук · astro build (pre-rendered HTML)</b>
+      </div>
+      <div class="pl-tasks">
+        <span class="pl-task pl-t1"><b>ffmpeg</b> · гифки → mp4 (−81%)</span>
+        <span class="pl-task pl-t2"><b>Astro sharp</b> · jpeg → webp (−99%)</span>
+        <span class="pl-task pl-t3"><b>Shiki</b> · код → подсветка</span>
+        <span class="pl-task pl-t4">pre-rendered HTML pages</span>
+      </div>
     </div>
-    <div class="pl-tasks">
-      <span class="pl-task pl-t1"><i></i>Shiki · подсветка кода</span>
-      <span class="pl-task pl-t2"><i></i>картинки · WebP</span>
-      <span class="pl-task pl-t3"><i></i>шрифты · preload</span>
-      <span class="pl-task pl-t4"><i></i>HTML · собран</span>
+    <div class="pl-wire">
+      <span class="pl-deploy">
+        <svg class="pl-ants-svg" aria-hidden="true">
+          <rect class="pl-ants-rect" x="1" y="1" rx="12" />
+        </svg>
+        деплой →
+      </span>
     </div>
-  </div>
-  <div class="pl-wire"><span>деплой →</span></div>
-  <div class="pl-readers">
-    <div class="pl-reader pl-r1">юзер #1<b>0 ms JS</b></div>
-    <div class="pl-reader pl-r2">юзер #2<b>0 ms JS</b></div>
-    <div class="pl-reader pl-r3">юзер #3<b>0 ms JS</b></div>
-  </div>
-</Box>
+    <div class="pl-readers">
+      <div class="pl-reader pl-r1">юзер #1<b>0 ms JS</b></div>
+      <div class="pl-reader pl-r2">юзер #2<b>0 ms JS</b></div>
+      <div class="pl-reader pl-r3">юзер #3<b>0 ms JS</b></div>
+    </div>
+  </Box>
+  {figcaption && <figcaption>{figcaption}</figcaption>}
+</figure>
 
 <style>
-  /* ---- билд: чеклист задач ---- */
+  /* ---- билд: чипы задач astro build ---- */
   .pl-build {
     display: grid;
     gap: 8px;
@@ -43,25 +62,8 @@ import Box from '../shared/Box.astro';
     background: var(--surface);
   }
 
-  .pl-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
   .pl-head b {
     font: 700 12.5px var(--mono);
-  }
-
-  /* ×1 — «вся работа происходит один раз», бейдж вспыхивает после чеклиста */
-  .pl-once {
-    margin-left: auto;
-    padding: 2px 9px;
-    border: 2px solid var(--border);
-    border-radius: 999px;
-    background: #fff;
-    font: 800 11px var(--mono);
-    animation: pl-once 7.2s ease-in-out infinite;
   }
 
   .pl-tasks {
@@ -70,57 +72,23 @@ import Box from '../shared/Box.astro';
     gap: 6px;
   }
 
+  .pl-task b {
+    font-weight: 800;
+  }
+
+  /* задачи подсвечиваются по очереди и держатся до конца цикла */
   .pl-task {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
     padding: 6px 10px;
     border: 2px solid var(--border);
     border-radius: 8px;
     background: #fff;
     font: 600 11px var(--mono);
     white-space: nowrap;
-  }
-
-  /* клетка чекбокса: галочка появляется и остаётся до конца цикла */
-  .pl-task i {
-    position: relative;
-    width: 12px;
-    height: 12px;
-    border: 2px solid var(--border);
-    border-radius: 3px;
-    background: #fff;
-  }
-
-  .pl-task i::after {
-    content: '✓';
-    position: absolute;
-    inset: -3px;
-    font: 700 10px/1 var(--mono);
-    color: var(--green);
-    text-align: center;
-    opacity: 0;
-    transform: scale(0.4);
-    animation: pl-check 7.2s ease-out infinite;
-  }
-
-  /* задачи отмечаются по очереди; чип подсвечивается вместе со своей галочкой */
-  .pl-t1 i::after {
-    animation-delay: 0s;
-  }
-  .pl-t2 i::after {
-    animation-delay: 0.5s;
-  }
-  .pl-t3 i::after {
-    animation-delay: 1s;
-  }
-  .pl-t4 i::after {
-    animation-delay: 1.5s;
-  }
-
-  .pl-task {
     animation: pl-task-done 7.2s ease-in-out infinite;
   }
+
   .pl-t2 {
     animation-delay: 0.5s;
   }
@@ -131,15 +99,18 @@ import Box from '../shared/Box.astro';
     animation-delay: 1.5s;
   }
 
-  /* ---- провод «деплой»: загорается, когда билд собран ---- */
+  /* ---- кнопка «деплой»: зелёная подсветка + бегущий пунктир ---- */
   .pl-wire {
     display: flex;
     justify-content: center;
-    margin: 2px 0;
+    margin: 20px 0;
   }
 
-  .pl-wire span {
-    padding: 3px 14px;
+  .pl-deploy {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 14px;
     border: 2px dashed var(--border);
     border-radius: 999px;
     background: #fff;
@@ -148,7 +119,31 @@ import Box from '../shared/Box.astro';
     animation: pl-wire 7.2s ease-in-out infinite;
   }
 
-  /* ---- читатели: получают готовый HTML, по очереди ---- */
+  /* бегущий пунктир: svg-контур поверх рамки, виден только в зелёном окне */
+  .pl-ants-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    opacity: 0;
+    animation: pl-ants-vis 7.2s ease-in-out infinite;
+  }
+
+  .pl-ants-rect {
+    x: 1px;
+    y: 1px;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+    fill: none;
+    stroke: #00ba7c;
+    stroke-width: 2;
+    stroke-dasharray: 6 5;
+    animation: pl-ants 0.8s linear infinite;
+  }
+
+  /* ---- юзеры: получают готовый HTML, по очереди ---- */
   .pl-readers {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -171,15 +166,14 @@ import Box from '../shared/Box.astro';
     padding: 2px 8px;
     border: 2px solid var(--border);
     border-radius: 6px;
-    background: #fff;
+    background: #000;
+    color: #fff;
     font-size: 10px;
-    color: var(--text);
     opacity: 0;
     transform: scale(0.7);
   }
 
-  /* каждый читатель «приходит» в свой момент, подсветка держится до конца цикла;
-     бейдж «0 ms JS» вспыхивает в ту же секунду */
+  /* подсветка карточек и бейджей — своими анимациями, задержки общие */
   .pl-reader {
     animation: pl-reader 7.2s ease-in-out infinite;
   }
@@ -202,19 +196,6 @@ import Box from '../shared/Box.astro';
     animation-delay: 1.1s;
   }
 
-  @keyframes pl-check {
-    0%,
-    4% {
-      opacity: 0;
-      transform: scale(0.4);
-    }
-    7%,
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
-
   @keyframes pl-task-done {
     0%,
     4% {
@@ -223,30 +204,12 @@ import Box from '../shared/Box.astro';
     }
     7%,
     96% {
-      border-color: var(--green);
-      background: #e7f9f2;
+      border-color: #f59336;
+      background: #fdeede;
     }
     100% {
       border-color: var(--border);
       background: #fff;
-    }
-  }
-
-  @keyframes pl-once {
-    0%,
-    22% {
-      background: #fff;
-      box-shadow: none;
-    }
-    26%,
-    44% {
-      background: var(--accent-soft);
-      box-shadow: 2px 2px 0 var(--border);
-    }
-    50%,
-    100% {
-      background: #fff;
-      box-shadow: none;
     }
   }
 
@@ -257,17 +220,41 @@ import Box from '../shared/Box.astro';
       border-color: var(--border);
       background: #fff;
     }
+    /* в окне рамка отдаётся бегущему пунктиру — статичная прозрачна */
     32%,
     42% {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: var(--accent-soft);
+      color: #00ba7c;
+      border-color: transparent;
+      background: #e7f9f2;
     }
     48%,
     100% {
       color: var(--muted);
       border-color: var(--border);
       background: #fff;
+    }
+  }
+
+  /* пунктир «едет» по контуру, пока кнопка активна */
+  @keyframes pl-ants {
+    to {
+      stroke-dashoffset: -22;
+    }
+  }
+
+  /* видимость пунктира = то же зелёное окно, что у кнопки */
+  @keyframes pl-ants-vis {
+    0%,
+    30% {
+      opacity: 0;
+    }
+    34%,
+    44% {
+      opacity: 1;
+    }
+    48%,
+    100% {
+      opacity: 0;
     }
   }
 
@@ -280,8 +267,8 @@ import Box from '../shared/Box.astro';
     }
     50%,
     96% {
-      border-color: var(--green);
-      background: #e7f9f2;
+      border-color: #f59336;
+      background: #fdeede;
       color: var(--text);
     }
     100% {
@@ -291,7 +278,6 @@ import Box from '../shared/Box.astro';
     }
   }
 
-  /* бейдж «0 ms JS» на карточке читателя: появляется вместе с подсветкой */
   @keyframes pl-badge {
     0%,
     46% {

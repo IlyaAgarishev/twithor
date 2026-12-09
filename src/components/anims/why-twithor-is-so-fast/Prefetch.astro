@@ -52,7 +52,7 @@ import Box from '../shared/Box.astro';
     top: 4px;
     bottom: -6px;
     left: calc(112px + (100% - 112px) * 0.52);
-    border-left: 2px dashed var(--red);
+    border-left: 2px dashed #a72131;
     pointer-events: none;
     animation: pf-click-pulse 6.4s ease-in-out infinite;
   }
@@ -85,7 +85,7 @@ import Box from '../shared/Box.astro';
   }
 
   .pf-name-blue {
-    color: var(--accent);
+    color: #e87100;
   }
 
   .pf-track {
@@ -119,22 +119,22 @@ import Box from '../shared/Box.astro';
   /* без prefetch: после клика пустой ожидание, затем короткая покраска */
   .pf-wait {
     left: 52%;
-    background: #fde7f1;
-    color: var(--red);
+    background: #f9e5e8;
+    color: #a72131;
     animation: pf-wait 6.4s linear infinite;
   }
 
   .pf-paint {
     left: 86%;
-    background: #e7f9f2;
-    color: var(--green);
+    background: #fdeede;
+    color: #f59336;
     animation: pf-paint 6.4s linear infinite;
   }
 
   /* с prefetch: на hover полоса уже идёт к отметке клика */
   .pf-hover {
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: #fdeede;
+    color: #e87100;
     animation: pf-hover 6.4s linear infinite;
   }
 
@@ -154,13 +154,13 @@ import Box from '../shared/Box.astro';
 
   .pf-chip-cache {
     left: calc(52% + 10px);
-    color: var(--accent);
+    color: #a72131;
     animation: pf-pop 6.4s ease-out infinite;
   }
 
   .pf-chip-zero {
     right: 10px;
-    background: var(--green);
+    background: #000;
     color: #fff;
     box-shadow: 2px 2px 0 var(--border);
     animation: pf-pop 6.4s ease-out infinite;
@@ -213,16 +213,16 @@ import Box from '../shared/Box.astro';
   @keyframes pf-click-pulse {
     0%,
     46% {
-      border-color: var(--red);
+      border-color: #a72131;
       opacity: 0.45;
     }
     50%,
     88% {
-      border-color: var(--red);
+      border-color: #a72131;
       opacity: 1;
     }
     100% {
-      border-color: var(--red);
+      border-color: #a72131;
       opacity: 0.45;
     }
   }

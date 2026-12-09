@@ -38,7 +38,7 @@ import Box from '../shared/Box.astro';
     padding: 16px 26px;
     border: 2px solid var(--border);
     border-radius: 10px;
-    background: var(--surface-hover);
+    background: #f9e5e8;
     font: 700 15px var(--mono);
     transform-origin: right center;
     animation: md-squish 3.6s ease-in-out infinite;
@@ -51,7 +51,8 @@ import Box from '../shared/Box.astro';
     padding: 16px 26px;
     border: 2px solid var(--border);
     border-radius: 10px;
-    background: #fff;
+    background: #000;
+    color: #fff;
     font: 700 15px var(--mono);
     animation: md-pop 3.6s ease-in-out infinite;
   }
@@ -86,11 +87,11 @@ import Box from '../shared/Box.astro';
     25%,
     70%,
     100% {
-      transform: scaleX(1) translateX(0);
+      transform: scaleX(1);
       opacity: 1;
     }
     45% {
-      transform: scaleX(0.2) translateX(110px);
+      transform: scaleX(0.2);
       opacity: 0.55;
     }
   }
@@ -99,13 +100,12 @@ import Box from '../shared/Box.astro';
     0%,
     50%,
     100% {
-      background: #fff;
+      background: #000;
       box-shadow: none;
     }
     60%,
     78% {
-      background: #e7f9f2;
-      border-color: var(--green);
+      background: #000;
       box-shadow: var(--shadow-sm);
     }
   }
