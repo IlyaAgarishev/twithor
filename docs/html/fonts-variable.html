@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Twithor - fonts: 4 files instead of 14</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  .org { color: #f59336; }
+  .ftv { display: flex; gap: 18px; margin-top: 28px; }
+  .ftv .box {
+    flex: 1; border: 2.5px solid #000; box-shadow: 6px 6px 0 #000;
+    padding: 18px 20px 16px; background: #fff;
+  }
+  .ftv .box.dark { background: #0d1117; color: #e6edf3; }
+  .ftv .box .m { font: 800 26px var(--mono); letter-spacing: 0.04em; color: #a72131; line-height: 1; }
+  .ftv .box.dark .m { color: #f59336; }
+  .ftv .box .v { font: 800 38px var(--font); margin-top: 10px; white-space: nowrap; }
+  .ftv .box .l { margin-top: 10px; font-size: 18px; color: #57606a; line-height: 1.4; }
+  .ftv .box.dark .l { color: #8b949e; }
+  .punch .hl-org { background: linear-gradient(transparent 55%, #fde3c8 55%); }
+</style>
+</head>
+<body>
+
+<div class="card" id="c-fonts">
+  <h2>Fonts: <span class="org">4 variable files instead of 14.</span></h2>
+  <div class="sub">One variable file per family × subset carries <b>every weight</b> (Inter 100-900, JetBrains Mono 100-800) - no per-weight files to maintain. Only <b>latin + cyrillic</b> subsets ship: greek/vietnamese/ext-variants never reach the build. Preload is <b>2 files</b> instead of 4 - first-screen text (400) and titles (700-800) live in the same two files.</div>
+  <div class="ftv">
+    <div class="box dark">
+      <div class="m">ARTICLE PAGE</div>
+      <div class="v">171.9 → 118.3 KB</div>
+      <div class="l">12 static files → 4 variable (−31%). Fonts cost the same on every repeat visit: zero.</div>
+    </div>
+    <div class="box dark">
+      <div class="m">HOME FEED</div>
+      <div class="v">156.8 → 67 KB</div>
+      <div class="l">10 static files → 2 variable (−57%). No code blocks on the feed - the mono family never downloads.</div>
+    </div>
+    <div class="box">
+      <div class="m">IN THE BUILD</div>
+      <div class="v">14 → 4 files</div>
+      <div class="l">one variable file per family × subset; greek/vietnamese/ext-variants never ship.</div>
+    </div>
+  </div>
+  <div class="rows">
+    <div class="row"><span class="tick-org">✓</span><span><b>Variable = every weight in one file</b>: no per-weight imports to sync with the design, chips and titles get real bold for free</span></div>
+    <div class="row"><span class="tick-org">✓</span><span><b>Subsets trimmed to latin + cyrillic</b>: greek/vietnamese/ext-variants are not in the build at all</span></div>
+    <div class="row"><span class="tick-org">✓</span><span><b>Preload 2 files instead of 4</b>: first-screen text and titles arrive in the same two variable files</span></div>
+  </div>
+  <div class="punch">First-visit font traffic: <span class="hl-org">118 KB on the article page, 67 KB on any page without code blocks</span> - and zero after the first visit.</div>
+</div>
+
+</body>
+</html>

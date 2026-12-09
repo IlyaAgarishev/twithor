@@ -199,10 +199,19 @@ poster that paints instantly - never a gray box on mobile.
 
 ## Fonts and assets that don't cost anything
 
-- **Self-hosted** Inter & JetBrains Mono (Fontsource): no Google Fonts
-  request, no third-party handshake, no render-blocking stylesheet from
-  another origin;
-- WOFF2 files are `preload`-ed, so text renders without a FOUT jump;
+![Fonts: 4 variable files instead of 14](docs/png/fonts-variable.png)
+
+- **Self-hosted variable fonts** - Inter & JetBrains Mono
+  (@fontsource-variable): one file per family × subset carries **every
+  weight**, so per-page font traffic dropped **171.9 → 118.3 KB on the
+  article page (−31%)** and **156.8 → 67 KB on the home feed (−57%)**;
+- no Google Fonts request, no third-party handshake, no render-blocking
+  stylesheet from another origin;
+- only **latin + cyrillic** subsets ship - greek/vietnamese/ext-variants
+  never reach the build (14 files → 4);
+- WOFF2 files are `preload`-ed - **2 files instead of 4**: first-screen
+  text (400) and titles (700-800) live in the same two variable files, so
+  text renders without a FOUT jump;
 - the logo is preloaded with a `srcset` matching the header - no flash on
   page transitions;
 - the favicon is an **inline SVG data-URI**: zero requests.
@@ -324,7 +333,7 @@ What happens when things break - decided in code, not in hope:
 | Interactivity     | **Vanilla TypeScript**                 | ~11 KB of source instead of ~66 KB of framework |
 | Testing           | **Vitest + Playwright**                | Unit layer + E2E on the production build        |
 | Code highlighting | **Shiki**                              | Build-time, pixel-perfect, zero runtime         |
-| Fonts             | **Fontsource (Inter, JetBrains Mono)** | Self-hosted, preloaded                          |
+| Fonts             | **Fontsource Variable (Inter, JetBrains Mono)** | Self-hosted, preloaded - one file per family × subset carries every weight
 | Media             | **sharp + ffmpeg**                     | WebP everywhere, gif-to-mp4 conversions         |
 | Social images     | **Puppeteer pipeline**                 | WYSIWYG OG cards at build                       |
 | Hosting           | **Vercel**                             | Edge CDN + smart caching out of the box         |
