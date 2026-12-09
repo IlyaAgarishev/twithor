@@ -431,7 +431,7 @@ a.avatar:hover {
   gap: 7px;
   color: var(--muted);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .pinned .icon {
@@ -466,7 +466,7 @@ a.avatar:hover {
 .post-title {
   margin: 0;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.3px;
 }
@@ -507,7 +507,7 @@ a.avatar:hover {
 .post-handle {
   overflow: hidden;
   text-overflow: ellipsis;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .post-time:hover {
@@ -625,7 +625,7 @@ a.avatar:hover {
   color: #8b949e;
   font-family: var(--mono);
   font-size: 11px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -721,7 +721,7 @@ a.avatar:hover {
 }
 
 .poll-label {
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .poll-pct {
@@ -798,7 +798,7 @@ a.avatar:hover {
   color: #79c0ff;
   font-family: var(--mono);
   font-size: 48px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -6px;
   text-shadow: 0 0 30px rgba(29, 155, 240, 0.45);
 }
@@ -970,7 +970,7 @@ a.avatar:hover {
   background: transparent;
   color: var(--text);
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 500;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
@@ -1490,7 +1490,7 @@ a.avatar:hover {
     border-radius: 10px;
     color: var(--text);
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
     transition: background-color 0.15s ease;
   }
@@ -1944,7 +1944,7 @@ a.avatar:hover {
   overflow: hidden;
   color: var(--text);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.2px;
   text-overflow: ellipsis;
@@ -2021,7 +2021,7 @@ a.avatar:hover {
 .article-title {
   margin: 22px 0 0;
   font-size: 36px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.15;
   letter-spacing: -1px;
 }
@@ -2213,7 +2213,7 @@ a.avatar:hover {
   align-items: center;
   gap: 12px;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .contacts-email a,

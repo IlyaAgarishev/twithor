@@ -1,14 +1,15 @@
 ---
 import '../styles/global.css';
-// Inter — только 400 (текст) и 700 (заголовки): аудит весов показал, что
-// 500/600/800 либо не используются, либо на глаз не отличаются от соседних.
-// JBM — статичный 400: моно нужно в коде и подписях, жирность чипов браузер
-// строит синтезом. Итог: 6 файлов ~90 KB вместо 12 файлов ~181 KB.
 import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
+import '@fontsource/inter/800.css';
 import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
 // Прелоад woff2 — шрифты качаются параллельно с HTML, без FOUT-скачка текста.
-// Прелоадим все четыре: 400 нужен первому экрану, 700 — заголовку статьи (LCP).
+// Прелоадим только 400 (текст) и 700 (заголовки) — самого верха страницы хватает;
+// 500/600/800 догружаются сами через @font-face, когда попадаются в тексте.
 import interCyr400 from '@fontsource/inter/files/inter-cyrillic-400-normal.woff2?url';
 import interLat400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import interCyr700 from '@fontsource/inter/files/inter-cyrillic-700-normal.woff2?url';
