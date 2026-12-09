@@ -8,10 +8,9 @@
 // Скриншоты делает scripts/generate-og.mjs (npm run og): он сам подставляет
 // заголовок каждого поста (og_img_title из frontmatter, иначе title)
 // и кладёт результат в src/assets/og/<slug>.jpg.
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/700.css';
-import '@fontsource/inter/800.css';
+// Шрифты — те же variable-файлы, что и на сайте (компонент общий):
+// титулы OG — RU/EN текст, рендерятся тем же Inter'ом
+import VariableFonts from '../../components/VariableFonts.astro';
 import '../../styles/global.css';
 import { AUTHOR } from '../../config';
 import logo from '../../assets/media/logo.png';
@@ -27,6 +26,7 @@ export async function getStaticPaths() {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <VariableFonts />
     <title>OG template — post</title>
   </head>
   <body>

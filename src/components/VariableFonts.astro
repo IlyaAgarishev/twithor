@@ -1,0 +1,58 @@
+---
+/**
+ * Подключение шрифтов — VARIABLE: один файл на семейство×сабсет покрывает ВСЕ
+ * веса (Inter 100-900, JBM 100-800). Подключены только сабсеты latin +
+ * cyrillic — греческие/вьетнамские/ext-наборы в билд не попадают вовсе.
+ * Итог: 4 файла ~117 KB на весь сайт; страница качает 2-4 файла вместо 10-12
+ * (unicode-range отдаёт сабсет по глифам). Живёт в <head> Base.astro и в
+ * og-шаблонах (скриншоты Puppeteer'ом рендерят RU/EN титулы тем же Inter'ом).
+ *
+ * @font-face руками, а не через css пакета: пакетный wght.css тянет все
+ * сабсеты (греческий/вьетнамский не нужны), а имена семейств оставляем
+ * статичные ('Inter', 'JetBrains Mono') — CSS сайта (--font/--mono) не меняется.
+ */
+import interVarCyr from '@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2?url';
+import interVarLat from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import jbmVarCyr from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-cyrillic-wght-normal.woff2?url';
+import jbmVarLat from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+
+const fontFace = `
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(${interVarCyr}) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(${interVarLat}) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url(${jbmVarCyr}) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url(${jbmVarLat}) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}`;
+
+/** Файлы для preload: переменный файл покрывает ВСЕ веса — двух хватает и
+ * тексту (400), и заголовкам (700-800). Прелоад стартует до CSS → нет FOUT. */
+export const fontPreloads = [interVarCyr, interVarLat];
+---
+
+<style is:inline set:html={fontFace} />

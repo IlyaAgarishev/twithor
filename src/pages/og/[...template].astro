@@ -3,10 +3,9 @@
 // Роут сделан динамическим [...template] специально: у статических роутов Astro
 // getStaticPaths игнорирует, а у динамических пустой список честно убирает
 // страницу с прод-сборки. Скриншот делает scripts/generate-og.mjs (npm run og).
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/700.css';
-import '@fontsource/inter/800.css';
+// Шрифты — те же variable-файлы, что и на сайте (компонент общий):
+// титулы OG — RU/EN текст, рендерятся тем же Inter'ом
+import VariableFonts from '../../components/VariableFonts.astro';
 import '../../styles/global.css';
 import { Image } from 'astro:assets';
 import avatar from '../../assets/media/media_1.jpg';
@@ -23,6 +22,7 @@ export async function getStaticPaths() {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <VariableFonts />
     <title>OG template — default</title>
   </head>
   <body>

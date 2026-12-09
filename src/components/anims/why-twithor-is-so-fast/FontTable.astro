@@ -1,0 +1,162 @@
+---
+/**
+ * Таблица «шрифты: было/стало» для поста «Почему Twithor такой быстрый».
+ * Нео-брутализм сайта: чёрные рамки, жёсткие тени, градиент #F59336 → #A72131.
+ * Бары — доля от самого тяжёлого профиля (171.9 KB = 100%), чистый CSS.
+ */
+const rows = [
+  {
+    page: 'статья «почему быстрый»',
+    was: { kb: '171.9 KB', files: '12 файлов', bar: 100 },
+    now: { kb: '118.3 KB', files: '4 файла', bar: 69 },
+    win: '−31%',
+  },
+  {
+    page: 'главная (лента)',
+    was: { kb: '156.8 KB', files: '10 файлов', bar: 91 },
+    now: { kb: '67 KB', files: '2 файла', bar: 39 },
+    win: '−57%',
+  },
+  {
+    page: 'страница без кода',
+    was: { kb: '~157 KB', files: '10 файлов', bar: 91 },
+    now: { kb: '67 KB', files: '2 файла', bar: 39 },
+    win: '−57%',
+  },
+];
+---
+
+<div class="ft-wrap">
+  <table class="ft-table">
+    <thead>
+      <tr>
+        <th>страница</th>
+        <th>было · статичные веса</th>
+        <th>стало · variable</th>
+        <th>выигрыш</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <td>{r.page}</td>
+          <td>
+            <b>{r.was.kb}</b>
+            <small>{r.was.files}</small>
+            <i class="ft-bar ft-bar-was" style={`--w:${r.was.bar}%`} />
+          </td>
+          <td class="ft-new">
+            <b>{r.now.kb}</b>
+            <small>{r.now.files}</small>
+            <i class="ft-bar ft-bar-now" style={`--w:${r.now.bar}%`} />
+          </td>
+          <td><span class="ft-badge">{r.win}</span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .ft-wrap {
+    margin: 20px 0 24px;
+    overflow-x: auto;
+  }
+
+  .ft-table {
+    width: 100%;
+    min-width: 560px;
+    border: 2px solid #000;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 6px 6px 0 #000;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #0f1419;
+  }
+
+  .ft-table th {
+    padding: 10px 14px;
+    text-align: left;
+    background: #000;
+    color: #fff;
+    font: 700 11px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .ft-table td {
+    padding: 12px 14px;
+    border-top: 2px solid #000;
+    font: 600 13px var(--mono);
+    vertical-align: middle;
+  }
+
+  .ft-table td small {
+    display: block;
+    margin-top: 2px;
+    font: 500 10.5px var(--mono);
+    color: var(--muted);
+  }
+
+  .ft-table tbody tr:nth-child(even) td {
+    background: var(--surface);
+  }
+
+  .ft-table tbody tr:hover td {
+    background: #fff3e6;
+  }
+
+  /* бары: доля от самого тяжёлого профиля (171.9 KB = 100%) */
+  .ft-bar {
+    display: block;
+    height: 7px;
+    margin-top: 7px;
+    border: 1px solid #000;
+    border-radius: 4px;
+  }
+
+  .ft-bar-was {
+    width: var(--w);
+    background: #a72131;
+  }
+
+  .ft-bar-now {
+    width: var(--w);
+    background: #f59336;
+  }
+
+  .ft-new b {
+    color: #a72131;
+  }
+
+  .ft-new small {
+    color: #f59336;
+    font-weight: 700;
+  }
+
+  .ft-badge {
+    display: inline-block;
+    padding: 4px 11px;
+    border: 2px solid #000;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f59336, #a72131);
+    color: #fff;
+    font: 800 12px var(--mono);
+    box-shadow: 3px 3px 0 #000;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 700px) {
+    .ft-table {
+      font-size: 11px;
+      min-width: 480px;
+    }
+
+    .ft-table th,
+    .ft-table td {
+      padding: 8px 10px;
+    }
+  }
+</style>

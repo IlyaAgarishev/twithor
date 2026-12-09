@@ -1,19 +1,8 @@
 ---
 import '../styles/global.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
-import '@fontsource/inter/800.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-// Прелоад woff2 — шрифты качаются параллельно с HTML, без FOUT-скачка текста.
-// Прелоадим только 400 (текст) и 700 (заголовки) — самого верха страницы хватает;
-// 500/600/800 догружаются сами через @font-face, когда попадаются в тексте.
-import interCyr400 from '@fontsource/inter/files/inter-cyrillic-400-normal.woff2?url';
-import interLat400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
-import interCyr700 from '@fontsource/inter/files/inter-cyrillic-700-normal.woff2?url';
-import interLat700 from '@fontsource/inter/files/inter-latin-700-normal.woff2?url';
+// Шрифты — VARIABLE (см. components/VariableFonts.astro): 4 файла на весь сайт,
+// страница качает 2-4 вместо 10-12 статичных. Прелоад — в fontPreloads ниже.
+import VariableFonts, { fontPreloads } from '../components/VariableFonts.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
@@ -33,13 +22,6 @@ const logoSrcset = (
     }),
   )
 ).join(', ');
-
-const fontPreloads = [
-  interCyr400,
-  interLat400,
-  interCyr700,
-  interLat700,
-];
 
 interface Props {
   title: string;
@@ -112,6 +94,7 @@ const ogImageMeta = image ?? ogDefault;
     {fontPreloads.map((href) => (
       <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />
     ))}
+    <VariableFonts />
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 47 47'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0.63' x2='1' y2='0.37'%3E%3Cstop offset='0' stop-color='%23F59336'/%3E%3Cstop offset='0.5' stop-color='%23F59336'/%3E%3Cstop offset='0.5' stop-color='%23A72131'/%3E%3Cstop offset='1' stop-color='%23A72131'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='5' y='5' width='37' height='37' rx='10' fill='%23000'/%3E%3Crect x='2' y='2' width='37' height='37' rx='10' fill='url(%23g)' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E"

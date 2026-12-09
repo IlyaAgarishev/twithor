@@ -15,6 +15,7 @@ import AnimatedVideo from '../../components/AnimatedVideo.astro';
 // Анимации этого поста: каждая — отдельный компонент рядом с постом,
 // общая рамка (Box) внутри них, всё чисто на CSS
 import WeightAnim from '../../components/anims/why-twithor-is-so-fast/Weight.astro';
+import FontTable from '../../components/anims/why-twithor-is-so-fast/FontTable.astro';
 import PipelineAnim from '../../components/anims/why-twithor-is-so-fast/Pipeline.astro';
 import PrefetchAnim from '../../components/anims/why-twithor-is-so-fast/Prefetch.astro';
 import MediaAnim from '../../components/anims/why-twithor-is-so-fast/Media.astro';
@@ -51,8 +52,8 @@ import waterfallRepeat from '../../assets/media/network-waterfall-repeat.webp';
 
 ```json
 {
-  "desktop": { "ttfb": 2, "fcp": 200, "lcp": 200, "cls": 0 },
-  "mobile":  { "ttfb": 150, "fcp": 776, "lcp": 776, "cls": 0 }
+  "desktop": { "ttfb": 2, "fcp": 264, "lcp": 264, "cls": 0 },
+  "mobile":  { "ttfb": 150, "fcp": 932, "lcp": 932, "cls": 0 }
 }
 ```
 
@@ -66,24 +67,24 @@ CLS - ноль: ни один элемент не прыгает, потому �
 
 - **Подсветка кода**: Shiki генерит готовый HTML с нужными стилями на этапе билда. Никаких рантайм-скриптов и мигания нестилизованного текста.
 - **Картинки**: Astro сам пережимает всё в WebP под нужные размеры экрана. Например, исходная аватарка на 147 KB превращается в 0.3 KB.
-- **Шрифты и иконки**: Inter и JetBrains Mono лежат локально с preload (никаких лишних запросов к Google Fonts), а фавиконка зашита прямо в HTML через inline SVG.
+- **Шрифты и иконки**: Inter и JetBrains Mono - variable-шрифты, лежат локально с preload (никаких лишних запросов к Google Fonts), а фавиконка зашита прямо в HTML через inline SVG.
 
-В итоге в браузер прилетает готовый HTML (38 KB raw, ~11 KB в gzip для этой длинной статьи), который не нужно «оживлять» скриптами.
+В итоге в браузер прилетает готовый HTML (43 KB raw, ~12 KB в gzip для этой длинной статьи), который не нужно «оживлять» скриптами.
 
 Вот настоящий Network-waterfall первого захода на эту страницу (локальный прод-билд с продовыми заголовками кэша; снимок сделан скриптом через CDP - те же данные, что показывает Chrome DevTools):
 
 <figure class="article-figure">
   <img src={waterfall.src} width={waterfall.width} height={waterfall.height} alt="Network-waterfall первого захода: HTML, шрифты, JS-чанки и видео" loading="lazy" />
-  <figcaption>Первый заход: 28 запросов, 325 KB на проводе. Главный тяжеловес - шрифты: 206 KB за 12 файлов Inter и JetBrains Mono. Видео Тора - 86 KB, HTML - 11 KB, весь JavaScript - 4.2 KB сжатого кода (размеры в таблице считаются вместе с HTTP-заголовками, поэтому чанки там чуть «тяжелее»).</figcaption>
+  <figcaption>Первый заход: 20 запросов, 249 KB на проводе. Шрифты - 4 переменных файла на весь сайт (118 KB), видео Тора - 86 KB, HTML - 12 KB, весь JavaScript - 4.2 KB сжатого кода (размеры в таблице считаются вместе с HTTP-заголовками запросов).</figcaption>
 </figure>
 
 А вот что после сборки лежит на диске - весь клиентский JavaScript сайта целиком (имена чанков Astro сокращены для читаемости, размеры настоящие):
 
 ```
 dist/
-├── index.html                    20.5 KB raw / ~5.2 KB gzip
+├── index.html                    21.5 KB raw / ~5.4 KB gzip
 ├── post/why-twithor-is-so-fast/
-│   └── index.html                38.2 KB raw / ~11.3 KB gzip
+│   └── index.html                43.2 KB raw / ~12.5 KB gzip
 └── _astro/                       12.6 KB raw / ~6.7 KB gzip - ВСЁ
     ├── page.DGRhADao.js           2.2 KB
     ├── index.R0HhflsP.js          1.7 KB
@@ -102,6 +103,21 @@ dist/
 ```
 
 Никакого рантайм-фреймворка в списке нет - потому что его нет нигде.
+
+## Шрифты: четыре файла вместо двенадцати
+
+Глифы нельзя «запечь» в HTML на билде - текст остаётся текстом, и браузеру нужны контуры букв, чтобы его нарисовать. Но сам шрифт можно выжать до предела, и я прошёл всю лестницу:
+
+- **Self-host + woff2** - никаких Google Fonts, самый жатый формат.
+- **Сабсеты latin + cyrillic** - греческий и вьетнамский наборы не подключаются вовсе, а `unicode-range` качает сабсет только когда в тексте встретился его глиф.
+- **Variable fonts** - один файл на семейство×сабсет покрывает все веса: Inter несёт 100-900, JetBrains Mono - 100-800. Жирность чипов и заголовков больше не требует отдельного файла под каждый вес.
+- **Preload двух файлов** - переменный Inter уже содержит и текст (400), и заголовки (700-800), так что preload'ятся ровно два файла вместо четырёх.
+
+Что это дало в сумме - замер на живых страницах (первый визит, прод-заголовки кэша):
+
+<FontTable />
+
+После первого визита эта цифра падает до нуля: шрифты кэшируются на год вместе со всем остальным.
 
 ## Предзагрузка по наведению курсора
 
@@ -125,13 +141,13 @@ dist/
 
 Стили, скрипты, шрифты и медиафайлы получают хэш в имени и отдаются с заголовком `Cache-Control: max-age=31536000, immutable`. Браузер сохраняет их на год и больше никогда не перезапрашивает.
 
-Для самого HTML стоит `must-revalidate`, так что новые посты появляются у читателей сразу после деплоя. Первый визит платит один раз - за страницу, шрифты и медиа (для этой статьи это 325 KB со скриншота выше). Всё последующее - почти ноль.
+Для самого HTML стоит `must-revalidate`, так что новые посты появляются у читателей сразу после деплоя. Первый визит платит один раз - за страницу, шрифты и медиа (для этой статьи это 249 KB со скриншота выше). Всё последующее - почти ноль.
 
 «Почти ноль» - это буквально один запрос. Вот Network той же страницы на повторном визите (локальный прод-билд с продовыми заголовками кэша): HTML сверил свой ETag (304 на 230 байт), а всё остальное - шрифты, стили, скрипты, видео - отдал дисковый кэш без единого обращения к сети:
 
 <figure class="article-figure">
   <img src={waterfallRepeat.src} width={waterfallRepeat.width} height={waterfallRepeat.height} alt="Network повторного визита: один запрос на 230 байт" loading="lazy" />
-  <figcaption>Повторный визит: 1 запрос на 230 B (ревалидация HTML), DOMContentLoaded за 29 ms.</figcaption>
+  <figcaption>Повторный визит: 1 запрос на 230 B (ревалидация HTML), DOMContentLoaded за 22 ms.</figcaption>
 </figure>
 
 ## Билд охраняет сам себя
