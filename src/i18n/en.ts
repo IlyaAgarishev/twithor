@@ -81,7 +81,6 @@ export const en = {
   bookmarksMetaDescription: 'Your bookmarks on Twithor.',
   bookmarksSubtitle: 'Only you can see what you save',
   bookmarksEmptyTitle: 'No bookmarks yet.',
-  bookmarksEmptyText: 'Tap the bookmark icon under a post in the feed, and it will appear here.',
 
   // Страница 404
   notFoundMetaTitle: 'Page not found — Twithor',

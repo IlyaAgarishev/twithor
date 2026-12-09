@@ -81,7 +81,6 @@ export const ru = {
   bookmarksMetaDescription: 'Твои закладки на Twithor.',
   bookmarksSubtitle: 'Сохранённое видишь только ты',
   bookmarksEmptyTitle: 'Закладок пока нет.',
-  bookmarksEmptyText: 'Ткни в иконку закладки под постом в ленте — и он появится здесь.',
 
   // Страница 404
   notFoundMetaTitle: 'Страница не найдена — Twithor',
