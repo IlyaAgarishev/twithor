@@ -219,7 +219,7 @@ poster that paints instantly - never a gray box on mobile.
 - **Self-hosted variable fonts** - Inter & JetBrains Mono
   (@fontsource-variable): one file per family × subset carries **every
   weight**, so per-page font traffic dropped **171.9 → 118.3 KB on the
-  article page (−31%)** and **156.8 → 67 KB on the home feed (−57%)**;
+  article page (-31%)** and **156.8 → 67 KB on the home feed (-57%)**;
 - no Google Fonts request, no third-party handshake, no render-blocking
   stylesheet from another origin;
 - only **latin + cyrillic** subsets ship - greek/vietnamese/ext-variants
