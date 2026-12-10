@@ -15,6 +15,8 @@ const lang = process.env.PUBLIC_LANG === 'ru' ? 'ru' : 'en';
 
 // Фирменная тема подсветки кода: одна на статьи (shikiConfig) и сниппеты (feed.ts)
 import { codeTheme } from './src/lib/code-theme';
+// Шифр акцента ==текст== -> <b class="duo"> (см. docs/DESIGN.md, раздел «Акценты»)
+import remarkDuo from './src/lib/remark-duo';
 
 export default defineConfig({
   site: lang === 'ru' ? 'https://twithor.ru' : 'https://twithor.com',
@@ -35,6 +37,7 @@ export default defineConfig({
     defaultStrategy: 'hover',
   },
   markdown: {
+    remarkPlugins: [remarkDuo],
     shikiConfig: {
       // Фирменная тема подсветки (src/lib/code-theme.ts) — палитра бренда,
       // не сторонний github-dark-default
