@@ -580,7 +580,10 @@ a.avatar:hover {
   object-fit: cover;
   border: 2px solid var(--border);
   border-radius: 14px;
-  background: var(--surface-hover);
+  /* фон чёрный, не surface: на дробной высоте (мобильная ширина / 16:9)
+     браузер округляет бокс вверх, и в суб-пиксельную щель снизу светился
+     светлый фон - «белая линия» перед рамкой. Чёрный сливается с видео */
+  background: #000;
   box-shadow: var(--shadow-sm);
 }
 
@@ -2116,7 +2119,9 @@ a.avatar:hover {
   height: auto;
   border: 2px solid var(--border);
   border-radius: 14px;
-  background: var(--surface-hover);
+  /* чёрный, а не surface: та же история с суб-пиксельной щелью на дробной
+     высоте - у тора в посте она светилась снизу постоянно (480x248 -> дробь) */
+  background: #000;
   box-shadow: var(--shadow-sm);
 }
 
