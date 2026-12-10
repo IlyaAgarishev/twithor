@@ -34,8 +34,6 @@ export const en = {
   share: 'Share',
   copyLink: 'Copy link',
   copied: 'Copied',
-  copy: 'Copy',
-  copyCode: 'Copy code',
   copyEmail: 'Copy email',
   emailCopied: 'Email copied',
   addToBookmarks: 'Add to bookmarks',

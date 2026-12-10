@@ -13,6 +13,9 @@ patchContentStoreGuard();
 // иначе дефолт en → twithor.com. Один код, два билда.
 const lang = process.env.PUBLIC_LANG === 'ru' ? 'ru' : 'en';
 
+// Фирменная тема подсветки кода: одна на статьи (shikiConfig) и сниппеты (feed.ts)
+import { codeTheme } from './src/lib/code-theme';
+
 export default defineConfig({
   site: lang === 'ru' ? 'https://twithor.ru' : 'https://twithor.com',
   devToolbar: {
@@ -33,8 +36,9 @@ export default defineConfig({
   },
   markdown: {
     shikiConfig: {
-      // Тема кода совпадает с палитрой сайта (lib/feed.ts)
-      theme: 'github-dark-default',
+      // Фирменная тема подсветки (src/lib/code-theme.ts) — палитра бренда,
+      // не сторонний github-dark-default
+      theme: codeTheme,
     },
   },
   integrations: [

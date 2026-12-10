@@ -34,8 +34,6 @@ export const ru = {
   share: "Поделиться",
   copyLink: "Копировать ссылку",
   copied: "Скопировано",
-  copy: "Копировать",
-  copyCode: "Копировать код",
   copyEmail: "Скопировать email",
   emailCopied: "Email скопирован",
   addToBookmarks: "В закладки",

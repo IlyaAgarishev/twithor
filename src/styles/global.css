@@ -18,9 +18,8 @@
   --shadow-lg: 8px 8px 0 var(--shadow-color);
   --shadow-sm: 4px 4px 0 var(--shadow-color);
   --header-h: 81px;
-  --code-bg: #0d1117;
-  --code-head: #161b22;
-  --code-text: #e6edf3;
+  --code-bg: #000000;
+  --code-text: #ffffff;
   --green: #00ba7c;
   --red: #f91880;
   --shadow: 0 8px 30px rgba(15, 20, 25, 0.08);
@@ -611,44 +610,6 @@ a.avatar:hover {
   box-shadow: var(--shadow-sm);
 }
 
-.code-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 40px;
-  padding: 5px 10px 5px 16px;
-  border-bottom: 1px solid #30363d;
-  background: var(--code-head);
-}
-
-.code-lang {
-  color: #8b949e;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.code-copy {
-  gap: 6px;
-  min-height: 29px;
-  padding: 0 8px;
-  border-radius: 7px;
-  color: #8b949e;
-  font-size: 11px;
-}
-
-.code-copy:hover {
-  background: #21262d;
-  color: #e6edf3;
-}
-
-.code-copy .icon {
-  width: 14px;
-  height: 14px;
-}
-
 .code-card pre {
   overflow-x: auto;
   margin: 0;
@@ -662,28 +623,6 @@ a.avatar:hover {
   font-size: 12.5px;
   line-height: 1.75;
   tab-size: 2;
-}
-
-.tk-key {
-  color: #ff7b72;
-}
-.tk-op {
-  color: #79c0ff;
-}
-.tk-prop {
-  color: #7ee787;
-}
-.tk-num {
-  color: #d2a8ff;
-}
-.tk-str {
-  color: #a5d6ff;
-}
-.tk-type {
-  color: #ffa657;
-}
-.tk-com {
-  color: #8b949e;
 }
 
 /* Poll */
@@ -1569,10 +1508,6 @@ a.avatar:hover {
 
   .code-card pre code {
     font-size: 11px;
-  }
-
-  .code-copy span {
-    display: none;
   }
 
   .link-media {

@@ -2,6 +2,7 @@ import { codeToHtml } from 'shiki';
 import type { CollectionEntry } from 'astro:content';
 
 import { lang } from './i18n';
+import { codeTheme } from './code-theme';
 
 type Post = CollectionEntry<'postsEn' | 'postsRu'>;
 
@@ -112,16 +113,17 @@ export function snippetTextHtml(text: string): string {
 }
 
 /**
- * Подсветка сниппета Shiki в палитре сайта (github-dark-default = цвета tk-* из global.css).
- * Фон подменяем на прозрачный — дно карточки красит .code-card.
- * Если язык незнакомый — отдаём просто <pre><code> без подсветки, билд не падает.
+ * Подсветка сниппета Shiki в фирменной палитре (src/lib/code-theme.ts,
+ * та же тема, что и у статей). Фон подменяем на прозрачный — дно карточки
+ * красит .code-card. Если язык незнакомый — отдаём просто <pre><code>
+ * без подсветки, билд не падает.
  */
 export async function highlightSnippet(code: string, lang: string): Promise<string> {
   try {
     return await codeToHtml(code.trim(), {
       lang,
-      theme: 'github-dark-default',
-      colorReplacements: { '#0d1117': 'transparent' },
+      theme: codeTheme,
+      colorReplacements: { '#000000': 'transparent' },
     });
   } catch {
     const escaped = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

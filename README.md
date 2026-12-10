@@ -107,6 +107,7 @@ architecture describes:
 | ------------------ | -------------------------------------------------------------------------------- |
 | [`AGENT.md`](AGENT.md) | Entry point for AI agents: document map + hard rules (slugs, media, budget)  |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Full documentation (in Russian): layers, data flows, media pipeline, caching, admin mode |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | Design system: palette, cards, brand code theme, article animations (FontTable as the reference) |
 | [`BACKLOG.md`](BACKLOG.md) | Architecture tasks: current state and what's planned                      |
 | [`DEPLOY.md`](DEPLOY.md) | Deployment                                                                 |
 

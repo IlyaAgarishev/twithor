@@ -183,20 +183,6 @@ const shareLinks = buildShareLinks(new URL(`/post/${post.id}/`, Astro.site), pos
         link.addEventListener('click', close);
       });
     }
-
-    // «Копировать» в карточках кода статей - делегированный клик
-    // (CodeCard рендерится на сервере, живых обработчиков у него нет)
-    document.addEventListener('click', async (event) => {
-      const target = event.target as HTMLElement | null;
-      const button = target?.closest<HTMLButtonElement>('.code-copy');
-      const pre = button?.closest('.code-card')?.querySelector('pre');
-      if (!button || !pre) return;
-      const ok = await copyToClipboard(pre.innerText);
-      if (!ok) return;
-      const label = button.querySelector('span');
-      if (!label) return;
-      flashLabel(label, t.copied, label.textContent ?? t.copy, 2000);
-    });
   </script>
 
   <script type="application/ld+json" set:html={JSON.stringify({

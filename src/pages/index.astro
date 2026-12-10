@@ -125,16 +125,6 @@ const firstMedia = posts.findIndex(
       const label = shareCopy.querySelector('span');
       if (!label) return;
       flashLabel(label, t.copied, t.copyLink, 1200, closeAllPopovers);
-      return;
     }
-
-    const button = target.closest<HTMLButtonElement>('.code-copy');
-    const pre = button?.closest('.code-card')?.querySelector('pre');
-    if (!button || !pre) return;
-    const ok = await copyToClipboard(pre.innerText);
-    if (!ok) return;
-    const label = button.querySelector('span');
-    if (!label) return;
-    flashLabel(label, t.copied, label.textContent ?? t.copy, 2000);
   });
 </script>
