@@ -78,7 +78,7 @@ Real production bytes from `dist/` - reproducible at any time with
 | Framework runtime shipped to the client                | **0 bytes**                       |
 | Hydrated components                                    | **0**                             |
 | HTML per page                                          | **~14 KB raw / ~4 KB gzipped**    |
-| CSS (one hashed file, cached for a year)               | **63.5 KB raw / 22.2 KB gzipped** |
+| CSS (one hashed file, cached for a year)               | **30.7 KB raw / 7.1 KB gzipped**  |
 | Cold-load payload saved by the media pipeline          | **-1.2 MB**                       |
 | Runtime dependencies in the browser                    | **0**                             |
 
@@ -98,9 +98,23 @@ Today all interactivity is hand-written TypeScript:
 - Astro's component model means **what renders is what ships** - the HTML
   leaves the build byte-for-byte identical to what the browser paints.
 
+## Project docs
+
+The project documents itself - by the same scheme its article on agent
+architecture describes:
+
+| Doc                | What's inside                                                                    |
+| ------------------ | -------------------------------------------------------------------------------- |
+| [`AGENT.md`](AGENT.md) | Entry point for AI agents: document map + hard rules (slugs, media, budget)  |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Full documentation (in Russian): layers, data flows, media pipeline, caching, admin mode |
+| [`BACKLOG.md`](BACKLOG.md) | Architecture tasks: current state and what's planned                      |
+| [`DEPLOY.md`](DEPLOY.md) | Deployment                                                                 |
+
 ## Internal architecture
 
-One codebase, five layers, each with a single responsibility:
+One codebase, five high-level layers, each with a single responsibility
+(the full 9-layer map with data flows lives in
+[`ARCHITECTURE.md`](ARCHITECTURE.md)):
 
 | Layer             | What lives there                                                                                                                 |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |

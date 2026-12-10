@@ -54,7 +54,7 @@ export const ru = {
 
   // Страница «Контакты»
   contactsMetaTitle: "Контакты — Twithor",
-  contactsLead: "По рабочим вопросам — сюда:",
+  contactsLead: "По рабочим вопросам:",
   contactsCodeProjects: "Код и проекты —",
 
   // RSS и страница автора
