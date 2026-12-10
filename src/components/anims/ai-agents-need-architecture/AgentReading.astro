@@ -1,0 +1,138 @@
+---
+/**
+ * Анимация «агент читает agent.md»: окно файла, строки вспыхивают по
+ * очереди, затем загораются чеки «документ прочитан». Цикл 10s, infinite.
+ *
+ * Рамки Box нет - карточка живёт в <figure class="article-figure"> как
+ * обычная статьёвая иллюстрация (эталон FontTable), подпись - через
+ * пропс figcaption (правится инплейс в dev).
+ *
+ * Guard prefers-reduced-motion обязан быть здесь (раньше жил в Box):
+ * без него reduce-motion оставлял бы анимацию крутиться.
+ * Дефолтные состояния осмысленны: чеки видны, строки спокойны.
+ */
+interface Props {
+  figcaption?: string;
+}
+
+const { figcaption } = Astro.props;
+---
+
+<figure class="article-figure">
+  <div class="read-window">
+    <div class="read-head">
+      <span class="read-dot"></span>
+      <span>agent.md</span>
+    </div>
+
+    <div class="read-lines">
+      <p class="read-line">## Карта документов</p>
+      <p class="read-line">architecture.md - карта системы</p>
+      <p class="read-line">backlog.md - план работ</p>
+      <p class="read-line">design.md - дизайн-контракт</p>
+    </div>
+
+    <div class="read-checks">
+      <span class="read-check">architecture.md ✓</span>
+      <span class="read-check">backlog.md ✓</span>
+      <span class="read-check">design.md ✓</span>
+    </div>
+  </div>
+  {figcaption && <figcaption>{figcaption}</figcaption>}
+</figure>
+
+<style>
+  .read-window {
+    border: 2px solid #000;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 6px 6px 0 #000;
+    color: #0f1419;
+  }
+
+  .read-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: #000;
+    color: #fff;
+    font: 700 11px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+
+  .read-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f59336;
+  }
+
+  .read-lines {
+    padding: 10px 14px 4px;
+  }
+
+  .read-line {
+    margin: 0;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font: 600 13px var(--mono);
+    /* дефолт спокойный: так fallback без анимаций остаётся осмысленным */
+    animation: read-flash 10s linear infinite;
+  }
+
+  .read-line:nth-child(1) { animation-delay: 0.2s; }
+  .read-line:nth-child(2) { animation-delay: 1s; }
+  .read-line:nth-child(3) { animation-delay: 1.8s; }
+  .read-line:nth-child(4) { animation-delay: 2.6s; }
+
+  .read-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 14px 14px;
+  }
+
+  .read-check {
+    padding: 4px 10px;
+    border: 2px solid #000;
+    border-radius: 999px;
+    background: #000;
+    color: #fff;
+    font: 800 10.5px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    /* дефолт виден: при reduce-motion карточка читается целиком */
+    opacity: 1;
+    animation: read-check 10s linear infinite;
+  }
+
+  .read-check:nth-child(1) { animation-delay: 3.6s; }
+  .read-check:nth-child(2) { animation-delay: 4.4s; }
+  .read-check:nth-child(3) { animation-delay: 5.2s; }
+
+  /* вспышка строки: горит 0.8s из 10s-цикла, фаза задаётся delay */
+  @keyframes read-flash {
+    0% { background: #fff3e6; box-shadow: inset 3px 0 0 #f59336; }
+    8% { background: transparent; box-shadow: none; }
+    100% { background: transparent; box-shadow: none; }
+  }
+
+  /* чек появляется и до конца цикла остаётся */
+  @keyframes read-check {
+    0% { opacity: 0; }
+    6% { opacity: 1; }
+    96% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* guard раньше жил в shared/Box - теперь своя рамка, свой guard */
+  @media (prefers-reduced-motion: reduce) {
+    .read-line,
+    .read-check {
+      animation: none !important;
+    }
+  }
+</style>
