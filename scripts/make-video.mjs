@@ -11,6 +11,13 @@
  * Использование:
  *   npm run video -- me_but            # по имени файла из src/assets/media
  *   npm run video -- me_but --crf 24   # качество mp4 (меньше = лучше/тяжелее)
+ *   npm run video -- cat_fighting --crop 480:270
+ *   #                                  # центр-кроп каждого кадра в W:H (16:9/21:9 -
+ *   #                                  # широкий исходник для сниппета ленты, см.
+ *   #                                  # docs/DESIGN.md: квадратный исходник в
+ *   #                                  # узкой мобильной карточке даёт квадрат)
+ *   #                                  # постер кропается так же - пропорции
+ *   #                                  # видео и постера обязаны совпадать
  *
  * ffmpeg нужен в PATH (проверен: gif читает сам, анимированный webp — нет,
  * поэтому раскадровку делает sharp, видео кодирует ffmpeg).
@@ -35,6 +42,20 @@ const crf = (() => {
   const v = Number(args[i + 1]);
   if (!Number.isFinite(v) || v <= 0) throw new Error('после --crf нужно положительное число');
   return v;
+})();
+// Центр-кроп кадров в широкий формат: --crop 480:270 (или 480x270).
+// Нужен, когда исходник квадратный, а в сниппет ленты нужен широкий баннер
+// (рекомендация ~21:9 / 490×211) - иначе на мобильной карточке бокс квадратный.
+const crop = (() => {
+  const i = args.indexOf('--crop');
+  if (i === -1) return null;
+  const raw = args[i + 1];
+  const m = String(raw ?? '').match(/^(\d+)[:x](\d+)$/i);
+  if (!m) throw new Error('после --crop нужно W:H или WxH, например 480:270');
+  const w = Number(m[1]);
+  const h = Number(m[2]);
+  if (!w || !h) throw new Error('размеры кропа должны быть положительными числами');
+  return { w, h };
 })();
 // Имя без расширения: «me_but» или «me_but.gif»
 const nameArg = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--crf');
@@ -70,7 +91,10 @@ const delays = meta.delay?.length ? meta.delay : [100];
 const avgDelay = delays.reduce((a, b) => a + b, 0) / delays.length; // мс на кадр
 const fps = Math.min(30, Math.max(5, Math.round(1000 / avgDelay)));
 
-console.log(`${rawFile}: ${pages} кадр., ${meta.width}x${frameH}, ~${fps} fps`);
+console.log(
+  `${rawFile}: ${pages} кадр., ${meta.width}x${frameH}, ~${fps} fps` +
+    (crop ? ` -> кроп ${crop.w}x${crop.h} (центр)` : ''),
+);
 
 // --- 2. Раскадровка: каждая страница → png (ffmpeg анимированный webp не читает) ---
 const framesDir = path.join('node_modules', '.cache', 'make-video', base);
@@ -78,7 +102,9 @@ fs.rmSync(framesDir, { recursive: true, force: true });
 fs.mkdirSync(framesDir, { recursive: true });
 for (let i = 0; i < pages; i++) {
   const out = path.join(framesDir, `f${String(i).padStart(4, '0')}.png`);
-  await sharp(src, { page: i }).png().toFile(out);
+  let frame = sharp(src, { page: i });
+  if (crop) frame = frame.resize(crop.w, crop.h, { fit: 'cover', position: 'centre' });
+  await frame.png().toFile(out);
 }
 console.log(`Раскадровка: ${pages} png → ${framesDir}`);
 
@@ -98,7 +124,9 @@ console.log(`mp4: ${base}.mp4 — ${kb(fs.statSync(path.join(VIDEO_DIR, `${base}
 
 // --- 4. Постер: первый кадр → webp (7–15KB, рисуется мгновенно) ---
 const posterFile = path.join(VIDEO_DIR, `${base}_poster.webp`);
-await sharp(src, { page: 0 }).webp({ quality: 85 }).toFile(posterFile);
+let poster = sharp(src, { page: 0 });
+if (crop) poster = poster.resize(crop.w, crop.h, { fit: 'cover', position: 'centre' });
+await poster.webp({ quality: 85 }).toFile(posterFile);
 console.log(`Постер: ${base}_poster.webp — ${kb(fs.statSync(posterFile).size)}`);
 
 // Временные png больше не нужны
