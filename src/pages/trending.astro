@@ -37,7 +37,7 @@ const trends = pickTrends(posts);
       <section class="card trends-card">
         {trends.map((post) => (
           <a class="trend" href={`/post/${post.id}/`}>
-            <span class="trend-cat">{post.data.category}</span>
+            <span class="trend-cat">#{post.data.category}</span>
             <strong class="trend-name">{post.data.title}</strong>
             <span class="trend-time">{readingMinutes(post.body)} {t.minRead}</span>
           </a>
