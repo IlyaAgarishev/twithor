@@ -2113,6 +2113,23 @@ a.avatar:hover {
   color: #7e1623;
 }
 
+/* Двухцветное подчёркивание в статьях (оранжевый → красный, как градиент лого):
+   одна линия, жёсткая граница цветов посередине, в MDX — <b class="duo">текст</b>.
+   Толщина линии = background-size по вертикали (2px). box-decoration-break: clone
+   рисует линию заново на каждой строке, если фраза переносится */
+.article-body b.duo,
+.article-body strong.duo {
+  text-decoration: none;
+  font-weight: 700;
+  background-image: linear-gradient(to right, #F59336 50%, #a72131 50%);
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 0 100%;
+  padding-bottom: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 /* Ссылки внутри статей — акцентные, читаются как ссылки */
 
 .article-body a {

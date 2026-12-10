@@ -24,6 +24,8 @@
  *                            в frontmatter (field: 'title' | 'lead')
  *   POST /api/admin/draft  {slug,expect}        — переключить draft в frontmatter
  *                            (expect — текущее значение boolean, защита от гонки)
+ *   POST /api/admin/trend  {slug,expect}        — переключить trend (блок «В тренде»,
+ *                            максимум 3 поста; expect — текущее значение, как у draft)
  *
  * Статья = frontmatter + «пролог» (import/export — не трогаем) + контент-блоки.
  * Блок — кусок исходника между пустыми строками; заголовок и fence-код
@@ -307,8 +309,9 @@ export function adminApi() {
               const line = findMetaLine(lines, field);
               meta[field] = line ? line.value : null;
             }
-            // текущий draft — для подписи кнопки-переключателя в админ-баре
+            // текущие draft/trend — для подписей кнопок-переключателей в админ-баре
             meta.draft = findBoolMeta(lines, 'draft');
+            meta.trend = findBoolMeta(lines, 'trend');
             return send(res, 200, { blocks: out, meta });
           }
 
@@ -389,6 +392,16 @@ export function adminApi() {
               setBoolMeta(lines, 'draft', !current);
               write();
               return send(res, 200, { ok: true, draft: !current });
+            }
+
+            if (url.pathname === '/api/admin/trend') {
+              const current = findBoolMeta(lines, 'trend');
+              if (current !== Boolean(body.expect)) {
+                return send(res, 409, { error: 'Файл изменился с момента загрузки — обновляю страницу' });
+              }
+              setBoolMeta(lines, 'trend', !current);
+              write();
+              return send(res, 200, { ok: true, trend: !current });
             }
           }
 

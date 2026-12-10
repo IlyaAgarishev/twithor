@@ -14,8 +14,9 @@
  *    быстро сослаться на конкретное медиа в переписке;
  *  - заголовок h1 и lead под ним тоже редактируются кликом — правится
  *    frontmatter (title/lead) своего языка;
- *  - админ-панель справа сверху: тоггл draft (черновик/публикация — правит
- *    frontmatter через /api/admin/draft) и «+ блок» (в конец статьи).
+ *  - админ-панель справа сверху: тоггл draft (черновик/публикация) и тоггл
+ *    trend (пост в блоке «В тренде») — оба правят frontmatter через
+ *    /api/admin/draft и /api/admin/trend.
  *
  * Блоки DOM сопоставляются с блоками исходника по порядку и типу; что не
  * сопоставилось (MDX-пролог, сноски, неожиданные вложенности) — не
@@ -52,14 +53,14 @@ async function init(): Promise<void> {
   const {
     blocks,
     meta,
-  }: { blocks: Block[]; meta: { title: string | null; lead: string | null; draft?: boolean } } = await res.json();
+  }: { blocks: Block[]; meta: { title: string | null; lead: string | null; draft?: boolean; trend?: boolean } } = await res.json();
   bind(bodyEl!, blocks);
   // title/lead — только на странице поста, этот скрипт больше нигде не живёт
   const titleEl = document.querySelector<HTMLElement>('.article-title');
   const leadEl = document.querySelector<HTMLElement>('.article-lead');
   if (meta.title && titleEl) attachMeta(titleEl, 'title', meta.title);
   if (meta.lead && leadEl) attachMeta(leadEl, 'lead', meta.lead);
-  addBar(blocks, meta.draft);
+  addBar(meta.draft, meta.trend);
   addStyles();
 }
 
@@ -249,8 +250,8 @@ function mkBtn(label: string, className: string): HTMLButtonElement {
   return btn;
 }
 
-/** Панель справа сверху: статус, тоггл draft и «+ блок». */
-function addBar(blocks: Block[], draft?: boolean, note?: string): void {
+/** Панель справа сверху: статус, тоггл draft и тоггл trend. */
+function addBar(draft?: boolean, trend?: boolean, note?: string): void {
   const bar = document.createElement('div');
   bar.className = 'admin-bar';
 
@@ -271,29 +272,24 @@ function addBar(blocks: Block[], draft?: boolean, note?: string): void {
     bar.appendChild(draftBtn);
   }
 
-  const addBtn = mkBtn('+ блок', 'admin-bar-btn');
-  // «после последнего блока» — берём последний РЕДАКТИРУЕМЫЙ блок
-  // (в конце файла могут лежать не-редактируемые сноски-определения)
-  const last = [...blocks].reverse().find((b) => b.raw);
-  addBtn.addEventListener('click', () => {
-    const host = document.createElement('div');
-    host.className = 'admin-block';
-    const after = last ? last.i : -1;
-    bodyEl!.appendChild(host);
-    openEditor(host, {
-      raw: '',
-      save: (text) => post('add', { slug, after, text }),
-    });
-    host.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-  bar.appendChild(addBtn);
+  // Тоггл trend: пост попадает в блок «В тренде» (pickTrends берёт максимум 3).
+  if (typeof trend === 'boolean') {
+    const trendBtn = mkBtn('', 'admin-bar-btn');
+    const setLabel = (on: boolean) => {
+      trendBtn.textContent = on ? 'тренд: вкл' : 'тренд: выкл';
+      trendBtn.classList.toggle('admin-bar-btn-trend', on);
+    };
+    setLabel(trend);
+    trendBtn.addEventListener('click', () => post('trend', { slug, expect: trend }));
+    bar.appendChild(trendBtn);
+  }
 
   document.body.appendChild(bar);
 }
 
 function showBar(note: string): void {
   addStyles();
-  addBar([], undefined, note);
+  addBar(undefined, undefined, note);
 }
 
 function addStyles(): void {
@@ -359,6 +355,9 @@ function addStyles(): void {
     /* черновик активен — предупреждающий цвет: на проде пост скрыт */
     .admin-bar-btn-draft { background: #ff7a00; }
     .admin-bar-btn-draft:hover { background: #e06d00; }
+    /* тренд активен — зелёный: пост в блоке «В тренде» */
+    .admin-bar-btn-trend { background: #00ba7c; }
+    .admin-bar-btn-trend:hover { background: #00a06b; }
   `;
   document.head.appendChild(style);
 }
